@@ -3,11 +3,12 @@
 import { TypedH2 } from './Typewriter';
 
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Bell, BriefcaseBusiness, CalendarDays, ChartNoAxesColumn, Check, FileText, Funnel, Gift, HeartPulse, Landmark, Layers, Lock, MessageCircle, Newspaper, Package, Plug, Quote, Radio, Route, Settings, ShieldCheck, Sparkles, SquareKanban, Target, Timer, Umbrella, Users, Workflow, Zap } from 'lucide-react';
+import { ArrowUpRight, Bell, Boxes, BriefcaseBusiness, CalendarDays, Camera, ChartNoAxesColumn, Check, FileText, Funnel, Gift, HeartPulse, Landmark, Layers, Lock, MessageCircle, Newspaper, Package, Plug, Quote, Radio, Route, Settings, ShieldCheck, ShoppingCart, Sparkles, SquareKanban, Tag, Target, Timer, Umbrella, Users, Workflow, Zap } from 'lucide-react';
 import { publicDomains, publicModules, type IconKey, type Lang } from '@/lib/product-map';
 
 export const ICONS: Record<IconKey, React.ComponentType<{ size?: number }>> = {
   briefcase: BriefcaseBusiness, users: Users, target: Target, file: FileText, gift: Gift, message: MessageCircle, chart: ChartNoAxesColumn, layers: Layers, sparkles: Sparkles, kanban: SquareKanban, package: Package, bell: Bell, funnel: Funnel, calendar: CalendarDays, radio: Radio, timer: Timer, zap: Zap, quote: Quote, route: Route, shield: ShieldCheck,
+  camera: Camera, tag: Tag, cart: ShoppingCart, boxes: Boxes,
   settings: Settings, plug: Plug, lock: Lock, workflow: Workflow, heart: HeartPulse, umbrella: Umbrella, landmark: Landmark, newspaper: Newspaper,
 };
 

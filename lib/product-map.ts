@@ -7,7 +7,7 @@ export const LANGS: Lang[] = ['az', 'ru', 'en'];
 export type Localized = Record<Lang, string>;
 export type ModuleStatus = 'confirmed' | 'unverified';
 export type ModuleVisibility = 'public' | 'hidden';
-export type IconKey = 'briefcase' | 'users' | 'target' | 'file' | 'gift' | 'message' | 'chart' | 'layers' | 'sparkles' | 'kanban' | 'package' | 'bell' | 'funnel' | 'calendar' | 'radio' | 'timer' | 'zap' | 'quote' | 'route' | 'shield' | 'settings' | 'plug' | 'lock' | 'workflow' | 'heart' | 'umbrella' | 'landmark' | 'newspaper';
+export type IconKey = 'camera' | 'tag' | 'cart' | 'boxes' | 'briefcase' | 'users' | 'target' | 'file' | 'gift' | 'message' | 'chart' | 'layers' | 'sparkles' | 'kanban' | 'package' | 'bell' | 'funnel' | 'calendar' | 'radio' | 'timer' | 'zap' | 'quote' | 'route' | 'shield' | 'settings' | 'plug' | 'lock' | 'workflow' | 'heart' | 'umbrella' | 'landmark' | 'newspaper';
 
 /** Industry sections seen in the CRM (M14–M18). Rendered as scenarios, not as packaged vertical products. */
 export type IndustryScenario = {
@@ -61,6 +61,7 @@ export const DOMAINS: ProductDomain[] = [
   { id: 'social', order: 8, icon: 'radio', title: l('Социальный мониторинг', 'Sosial monitorinq'), summary: l('Упоминания бренда в соцсетях и новостях: источники, сценарии поиска, AI-черновики ответов и отчёты для клиентов.', 'Sosial şəbəkələrdə və xəbərlərdə brend qeydləri: mənbələr, axtarış ssenariləri, AI cavab qaralamaları və müştərilər üçün hesabatlar.') },
   { id: 'loyalty', order: 7, icon: 'gift', title: l('Лояльность', 'Loyallıq'), summary: l('Программа с уровнями, правилами начисления, наградами и промокодами.', 'Səviyyələr, xal qazanma qaydaları, mükafatlar və promo-kodlarla loyallıq proqramı.') },
   { id: 'platform', order: 12, icon: 'settings', title: l('Платформа и настройки', 'Platforma və parametrlər'), summary: l('Роли и права до уровня поля, безопасность и журнал аудита, свои поля, автоматизации, интеграции и AI-делегирование.', 'Sahə səviyyəsinə qədər rollar və icazələr, təhlükəsizlik və audit jurnalı, öz sahələr, avtomatlaşdırmalar, inteqrasiyalar və AI-yə həvalə.') },
+  { id: 'separate', order: 13, icon: 'boxes', title: l('Отдельные продукты', 'Ayrıca məhsullar'), summary: l('Продукты со своим кабинетом: подключаются отдельно от CRM.', 'Öz kabineti olan məhsullar: CRM-dən ayrı qoşulur.') },
 ];
 
 export const MODULES: ProductModule[] = [
@@ -160,6 +161,9 @@ export const MODULES: ProductModule[] = [
   { id: 'integrations', domainId: 'platform', order: 6, status: 'confirmed', visibility: 'public', icon: 'plug', title: l('Интеграции и каналы', 'İnteqrasiyalar və kanallar'), description: l('Вебхуки и Zapier, уведомления в Slack и Teams, Google Calendar, электронная подпись SİMA и встроенная по ссылке, трекинг сайта, телефония Twilio, 3CX, Asterisk или SIP, почта из коробки или свой SMTP, свой домен для лендингов.', 'Vebhuklar və Zapier, Slack və Teams bildirişləri, Google Calendar, SİMA elektron imzası və link vasitəsilə daxili imza, sayt izləmə, Twilio, 3CX, Asterisk və ya SIP telefoniya, hazır poçt və ya öz SMTP, lendinqlər üçün öz domen.'), capabilities: [l('Вебхуки по событиям', 'Hadisə vebhukları'), l('Телефония и AI-оператор звонков', 'Telefoniya və AI zəng operatoru'), l('Web-трекинг с режимом согласия', 'Razılıq rejimli veb-izləmə')], auditRefs: ['M19-S08', 'M19-S13', 'M19-S14', 'M19-S15'] },
   { id: 'marketplace', domainId: 'platform', order: 7, status: 'confirmed', visibility: 'public', icon: 'package', title: l('Магазин расширений', 'Genişləndirmə mağazası'), description: l('Официальные пакеты LeadDrive: поля, автоматизации и вебхуки под конкретную задачу, например защита от дублей лидов или SLA-эскалация.', 'LeadDrive-ın rəsmi paketləri: konkret tapşırıq üçün sahələr, avtomatlaşdırmalar və vebhuklar, məsələn dublikat lid qoruması və ya SLA eskalasiyası.'), capabilities: [l('14 официальных пакетов', '14 rəsmi paket'), l('Установка в один клик', 'Bir kliklə quraşdırma')], auditRefs: ['M19-S16'] },
   { id: 'team-settings', domainId: 'platform', order: 8, status: 'confirmed', visibility: 'public', icon: 'settings', title: l('Команда и рабочее место', 'Komanda və iş yeri'), description: l('Пользователи с ролями, отделами и навыками, персональные уведомления по модулям, состав и порядок блоков дашборда, лимит минут голосового помощника.', 'Rol, şöbə və bacarıqları olan istifadəçilər, modullar üzrə şəxsi bildirişlər, dashboard bloklarının tərkibi və sırası, səsli köməkçi üçün dəqiqə limiti.'), capabilities: [l('Пользователи и доступность', 'İstifadəçilər və mövcudluq'), l('Уведомления по модулям', 'Modullar üzrə bildirişlər'), l('Настройка дашборда', 'Dashboard tənzimi')], auditRefs: ['M19-S01', 'M19-S07', 'M19-S09', 'M19-S12'] },
+  { id: 'visitor-analytics', domainId: 'separate', order: 1, status: 'confirmed', visibility: 'public', icon: 'camera', title: l('Анализ посетителей', 'Ziyarətçi analitikası'), description: l('Камеры Hikvision, которые у вас уже стоят, считают, сколько людей вошло через каждый вход — по часам и дням. Видео и лица никуда не уходят: на сервер идут только цифры.', 'Mövcud Hikvision kameraları hər girişdən neçə nəfərin girdiyini sayır — saatlar və günlər üzrə. Video və üzlər heç yerə getmir: serverə yalnız rəqəmlər gedir.'), capabilities: [l('Новые камеры не нужны', 'Yeni kamera lazım deyil'), l('Пиковый час, сравнение с прошлой неделей, Excel', 'Pik saat, keçən həftə ilə müqayisə, Excel'), l('Пропуск — «нет данных», а не ноль', 'Boşluq — «məlumat yoxdur», sıfır yox')], auditRefs: ['live-presentation-2026-11'] },
+  { id: 'price-monitoring', domainId: 'separate', order: 2, status: 'confirmed', visibility: 'public', icon: 'tag', title: l('Мониторинг цен', 'Qiymət monitorinqi'), description: l('Каждую ночь собираются цены и ассортимент с сайтов конкурентов, те же товары сопоставляются с вашим сайтом. Каждое утро — письмо с Excel.', 'Hər gecə rəqib saytlarından qiymət və çeşid toplanır, eyni məhsullar sizin saytla tutuşdurulur. Hər səhər — Excel ilə məktub.'), capabilities: [l('Кто дешевле, кто дороже — разница и тренд за 30 дней', 'Kim ucuz, kim baha — fərq və 30 günlük trend'), l('Индекс цен по категориям', 'Kateqoriyalar üzrə qiymət indeksi'), l('Работает в аптечной рознице', 'Aptek pərakəndəsində işləyir')], auditRefs: ['live-presentation-2026-11'] },
+  { id: 'procurement', domainId: 'separate', order: 3, status: 'confirmed', visibility: 'public', icon: 'cart', title: l('Закупки и тендеры', 'Satınalma və tenderlər'), description: l('От заявки до оплаты: тендер или аукцион, договор, заказ, приёмка, проверка счёта и оплата. Поставщики работают в своём кабинете.', 'Sorğudan ödənişə qədər: tender və ya auksion, müqavilə, sifariş, qəbul, hesabın yoxlanması və ödəniş. Təchizatçılar öz kabinetində işləyir.'), capabilities: [l('Способ закупки выбирается по сумме', 'Satınalma üsulu məbləğə görə seçilir'), l('RFQ, RFP, RFI и реверсивный аукцион в реальном времени', 'RFQ, RFP, RFI və real vaxtda reverse auksion'), l('Согласование в 1–3 шага; автор не утверждает свою заявку', '1–3 addımlı təsdiq; müəllif öz sorğusunu təsdiqləyə bilməz')], auditRefs: ['live-presentation-2026-11'] },
 ];
 
 export const INDUSTRIES: IndustryScenario[] = [
@@ -207,11 +211,26 @@ export const TRUST: { id: string; title: Localized; items: Localized[] }[] = [
 ];
 
 /** Numbers derived from the data above, never typed by hand. */
-/** Audit figures (realtime-voice-chat/outputs/leaddrive-product-audit/section-register.json, module-register.json):
- *  19 top-level modules in the CRM navigation; 486 sections registered, 433 opened and confirmed on 6–7 Sep 2026. */
-export const CRM_MODULES = 19;
+/** The product as it is sold: the same tiles, in the same names, as the module map of the /live presentation
+ *  (`MODS` in public/live/index.html; `live` is its scene). The site's module count is this list's length, and
+ *  `scripts/check-lineup.mjs` fails the build when the two lists differ. Owner, 2026-12-04: the presentation's 14
+ *  and the site's 19 (CRM menu groups from the September audit) disagreed; marketing, loyalty and analytics went
+ *  into the presentation and the site counts what the presentation shows. */
+export const PRODUCT_LINEUP: { live: string; name: string; separate?: true }[] = [
+  { live: 'satis', name: 'Satış' }, { live: 'muqavile', name: 'Müqavilələr' }, { live: 'gorus', name: 'Görüşlər' },
+  { live: 'maliyye', name: 'Maliyyə' }, { live: 'loyalliq', name: 'Loyallıq' },
+  { live: 'omni', name: 'Omni-Channel' }, { live: 'zeng', name: 'AI Zəng Mərkəzi' }, { live: 'destek', name: 'AI Help Desk' },
+  { live: 'brend', name: 'Brend monitorinqi' }, { live: 'marketinq', name: 'Marketinq' },
+  { live: 'lovhe', name: 'Tapşırıqlar' }, { live: 'sahe', name: 'Sahə satışı' }, { live: 'tabel', name: 'İş vaxtı uçotu' },
+  { live: 'analitika', name: 'Analitika' },
+  { live: 'ziyaretci', name: 'Ziyarətçi analitikası', separate: true }, { live: 'qiymet', name: 'Qiymət monitorinqi', separate: true },
+  { live: 'satinalma', name: 'Satınalma', separate: true },
+];
+
+/** Audit figures (realtime-voice-chat/outputs/leaddrive-product-audit/section-register.json):
+ *  486 sections registered, 433 opened and confirmed on 6–7 Sep 2026. */
 export const CRM_SECTIONS_CONFIRMED = 433;
-export const siteNumbers = () => ({ domains: publicDomains().length, modules: CRM_MODULES, sections: CRM_SECTIONS_CONFIRMED, screens: publicModules().length, channels: TRUST[0].items.length, autopilot: AUTOPILOT_SCENARIOS.length, industries: publicIndustries().length });
+export const siteNumbers = () => ({ domains: publicDomains().length, modules: PRODUCT_LINEUP.length, sections: CRM_SECTIONS_CONFIRMED, screens: publicModules().length, channels: TRUST[0].items.length, autopilot: AUTOPILOT_SCENARIOS.length, industries: publicIndustries().length });
 
 export const publicModules = (domainId?: string): ProductModule[] =>
   MODULES.filter((m) => m.status === 'confirmed' && m.visibility === 'public' && (!domainId || m.domainId === domainId)).sort((a, b) => a.order - b.order);
