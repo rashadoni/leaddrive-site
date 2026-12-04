@@ -1,0 +1,245 @@
+'use client';
+
+/**
+ * The live first screen (owner, 04.12.2026: «такой статичный», then the mockup approved with «Давай, переноси»):
+ * a working day passes by itself on the right — the clock turns, the sky and the sun or moon follow the hour, and
+ * inside the card the CRM does one job line by line. The track under it lists the seven moments; any one opens on
+ * a tap. The moments come from different trades on purpose (owner: «клиенты будут из разных сфер» — no pharmacy).
+ *
+ * Every moment is something the CRM does in production today; the same list was checked for «One ordinary day»
+ * (OneDay.tsx). Names, numbers and companies are made up and the page says so.
+ */
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import type { Lang } from '@/lib/product-map';
+
+type T3 = Record<Lang, string>;
+const L = (az: string, ru: string, en: string): T3 => ({ az, ru, en });
+type Row =
+  | ['call', T3, T3] | ['in', T3] | ['ai', T3, T3?] | ['mic', T3] | ['big', T3]
+  | ['kv', T3, T3, ('ok' | 'miss')?] | ['tags', T3[]];
+type Sky = 'night' | 'dawn' | 'day' | 'noon' | 'after' | 'dusk' | 'evening';
+type Moment = { t: string; sky: Sky; icon: string; tint: string; when: T3; title: T3; win: [T3, T3]; how: T3; rows: Row[] };
+
+const DUR = 6500; // one moment
+const STEP = 650; // one line of its screen
+/** Gradient stops, the height of the sun or moon (0 low … 1 high) and whether it is the sun. */
+const SKY: Record<Sky, [string, string, number, boolean]> = {
+  night: ['#0b1633', '#1d2f5e', 0.82, false], dawn: ['#3d3a7a', '#f08a5d', 0.35, true], day: ['#2f7fd6', '#7fc0ef', 0.78, true],
+  noon: ['#1a8fd0', '#59b8e8', 0.95, true], after: ['#2f7fd6', '#f0a35a', 0.6, true], dusk: ['#7a3f8f', '#ef7d4e', 0.22, true],
+  evening: ['#1c1d45', '#5b3a82', 0.7, false],
+};
+
+const COPY = {
+  now: L('İndi CRM-də', 'Сейчас в CRM', 'In the CRM now'),
+  sample: L('Ekranlardakı adlar və rəqəmlər uydurmadır', 'Имена и цифры на экранах выдуманы', 'Names and numbers on the screens are made up'),
+  pause: L('Dayandır', 'Пауза', 'Pause'),
+  play: L('Davam et', 'Дальше', 'Play'),
+  day: L('İş günü CRM-də', 'Рабочий день в CRM', 'A working day in the CRM'),
+};
+
+const MOMENTS: Moment[] = [
+  {
+    t: '02:14', sky: 'night', icon: '☎', tint: '#1d7a52', when: L('gecə', 'ночь', 'night'),
+    title: L('Gecə zəng — AI görüşə yazdı', 'Ночной звонок — ИИ записал на встречу', 'A call at night — AI booked a visit'),
+    win: [L('Zənglər', 'Звонки', 'Calls'), L('Gələn · 0:41', 'Входящий · 0:41', 'Incoming · 0:41')],
+    how: L('AI operator boş vaxtı təqvimdən götürür. Yeni nömrədən lid və menecerə tapşırıq yaranır.', 'ИИ-оператор берёт свободное время из календаря. С нового номера создаются лид и задача менеджеру.', 'The AI operator takes a free slot from the calendar. A new number becomes a lead with a task for a manager.'),
+    rows: [
+      ['call', L('+994 55 *** ** 18 · yeni nömrə', '+994 55 *** ** 18 · новый номер', '+994 55 *** ** 18 · new number'), L('AI operator dərhal cavab verdi', 'ИИ-оператор ответил сразу', 'The AI operator answered at once')],
+      ['in', L('Salam! Sabah görüşə yazılmaq olar?', 'Здравствуйте! Можно записаться на завтра?', 'Hello! Can I book for tomorrow?')],
+      ['ai', L('Sabah 11:00 və 15:30 boşdur. Hansı uyğundur?', 'Завтра свободно 11:00 и 15:30. Какое удобно?', 'Tomorrow 11:00 and 15:30 are free. Which suits you?')],
+      ['in', L('Saat on bir. Adım Kamrandır.', 'В одиннадцать. Меня зовут Камран.', 'Eleven. My name is Kamran.')],
+      ['kv', L('Görüş', 'Встреча', 'Visit'), L('sabah 11:00 · Kamran', 'завтра 11:00 · Камран', 'tomorrow 11:00 · Kamran')],
+      ['tags', [L('Lid yaradıldı', 'Лид создан', 'Lead created'), L('Menecerə tapşırıq', 'Задача менеджеру', 'Task for a manager')]],
+    ],
+  },
+  {
+    t: '08:55', sky: 'dawn', icon: '◉', tint: '#14181f', when: L('səhər', 'утро', 'morning'),
+    title: L('Səslə: «Nəyi buraxdım?»', 'Голосом: «Что я пропустил?»', 'Aloud: “What did I miss?”'),
+    win: [L('Səsli köməkçi', 'Голосовой помощник', 'Voice assistant'), L('bu gün', 'сегодня', 'today')],
+    how: L('Köməkçi gecənin CRM məlumatları ilə cavab verir. Hesabatsız və əməkdaşlara zəngsiz.', 'Помощник отвечает по данным CRM за ночь. Без отчётов и звонков сотрудникам.', 'The assistant answers from the night’s CRM data. No reports, no calling around.'),
+    rows: [
+      ['mic', L('«Nəyi buraxdım?»', '«Что я пропустил?»', '“What did I miss?”')],
+      ['kv', L('3 zəng', '3 звонка', '3 calls'), L('AI cavab verdi · 2 görüş', 'ответил ИИ · 2 записи', 'answered by AI · 2 bookings')],
+      ['kv', L('14 mesaj', '14 сообщений', '14 messages'), L('12-sinə AI cavab verdi', 'на 12 ответил ИИ', 'AI answered 12')],
+      ['kv', L('2 yeni lid', '2 новых лида', '2 new leads'), L('tapşırıqlar qoyulub', 'задачи поставлены', 'tasks assigned')],
+      ['kv', L('Sizi gözləyir', 'Ждут вас', 'Waiting for you'), L('2 yazışma', '2 переписки', '2 conversations')],
+      ['tags', [L('CRM məlumatlarından', 'Из данных CRM', 'From CRM data')]],
+    ],
+  },
+  {
+    t: '11:10', sky: 'day', icon: '◎', tint: '#c2459a', when: L('gündüz', 'день', 'midday'),
+    title: L('Instagram-da qiymət — AI sizin siyahıdan', 'Цена в Instagram — ИИ по вашему прайсу', 'A price on Instagram — AI quotes your list'),
+    win: [L('Instagram', 'Instagram', 'Instagram'), L('Direct', 'Direct', 'Direct')],
+    how: L('Qiyməti yalnız sizin məlumatlarınızdan deyir. Olmayan endirimi vəd etmir — insana ötürür.', 'Цену называет только из ваших данных. Скидку, которой нет, не обещает — передаёт человеку.', 'It quotes prices only from your data. A discount that isn’t there it does not promise — it hands over to a person.'),
+    rows: [
+      ['in', L('2 metrlik kupe şkaf neçəyədir?', 'Сколько стоит шкаф-купе на 2 метра?', 'How much is a 2-metre sliding wardrobe?')],
+      ['ai', L('200 sm ağ kupe şkaf — 1 150 ₼, hazırlanma 10 gün. Ölçüyə gələk?', 'Белый шкаф-купе 200 см — 1 150 ₼, изготовление 10 дней. Приехать на замер?', 'White sliding wardrobe, 200 cm — 1,150 ₼, made in 10 days. Shall we come to measure?'), L('AI · qiymət siyahısından', 'ИИ · из прайса', 'AI · from the price list')],
+      ['in', L('Endirim olar?', 'А скидка будет?', 'Any discount?')],
+      ['ai', L('Endirimi menecer deyəcək — sizi ona ötürdüm.', 'Про скидку ответит менеджер — я передал ему.', 'A manager will answer about a discount — I passed you on.'), L('AI · insana ötürdü', 'ИИ · передал человеку', 'AI · handed to a person')],
+      ['tags', [L('Qiymət sizin siyahıdan', 'Цена из вашего прайса', 'Price from your list'), L('Endirim vəd etmədi', 'Скидку не обещал', 'No discount promised')]],
+    ],
+  },
+  {
+    t: '13:30', sky: 'noon', icon: '✆', tint: '#22a06b', when: L('nahar', 'обед', 'lunch'),
+    title: L('WhatsApp-da özü yazılır', 'Клиент сам записывается в WhatsApp', 'A client books themselves on WhatsApp'),
+    win: [L('WhatsApp', 'WhatsApp', 'WhatsApp'), L('bot', 'бот', 'bot')],
+    how: L('Müştəri boş vaxtı özü seçir. Görüş təqvimə düşür, bir gün əvvəl xatırlatma gedir.', 'Клиент сам выбирает свободное время. Запись в календаре, за день уходит напоминание.', 'The client picks a free slot. The booking lands in the calendar and a reminder goes out a day before.'),
+    rows: [
+      ['in', L('Şənbə manikürə yer var?', 'В субботу есть место на маникюр?', 'Any manicure slot on Saturday?')],
+      ['ai', L('Şənbə 12:00 və 16:30 boşdur.', 'В субботу свободно 12:00 и 16:30.', 'Saturday 12:00 and 16:30 are free.')],
+      ['in', L('12:00 olsun.', 'Давайте 12:00.', '12:00, please.')],
+      ['ai', L('Yazdım: şənbə 12:00. Bir gün əvvəl xatırladacağam.', 'Записала: суббота 12:00. Напомню за день.', 'Booked: Saturday 12:00. I will remind you a day before.')],
+      ['kv', L('Təqvim', 'Календарь', 'Calendar'), L('şənbə 12:00 · Günay', 'суббота 12:00 · Гюнай', 'Saturday 12:00 · Günay')],
+      ['tags', [L('Menecersiz', 'Без менеджера', 'No manager needed'), L('Xatırlatma qoyuldu', 'Напоминание поставлено', 'Reminder set')]],
+    ],
+  },
+  {
+    t: '15:20', sky: 'after', icon: '▤', tint: '#f65316', when: L('günortadan sonra', 'после обеда', 'afternoon'),
+    title: L('Müqavilə: VÖEN yazdınız — rekvizitlər özü doldu', 'Договор: ввели VÖEN — реквизиты заполнились сами', 'Contract: type the VÖEN, the details fill in'),
+    win: [L('Yeni müqavilə', 'Новый договор', 'New contract'), L('addım 2 / 4', 'шаг 2 / 4', 'step 2 / 4')],
+    how: L('Şablon — öz Word müqavilənizdən. Rekvizitlər vergi reyestrindən. İmza keçidlə.', 'Шаблон — ваш договор из Word. Реквизиты из налогового реестра. Подпись по ссылке.', 'The template is your own Word contract. Details come from the tax register. Signed by link.'),
+    rows: [
+      ['kv', L('Müştərinin VÖEN-i', 'VÖEN клиента', 'Client’s VÖEN'), L('1402 345 671', '1402 345 671', '1402 345 671')],
+      ['kv', L('Ad', 'Название', 'Name'), L('«Nümunə Servis» MMC', '«Nümunə Servis» MMC', 'Nümunə Servis LLC')],
+      ['kv', L('Direktor', 'Директор', 'Director'), L('Rəşidov Elvin', 'Рашидов Эльвин', 'Elvin Rashidov')],
+      ['kv', L('Bank və hesab', 'Банк и счёт', 'Bank and account'), L('Kapital Bank · …4401', 'Kapital Bank · …4401', 'Kapital Bank · …4401')],
+      ['kv', L('İmza', 'Подпись', 'Signature'), L('keçidlə', 'по ссылке', 'by link')],
+      ['tags', [L('Rekvizitlər reyestrdən', 'Реквизиты из реестра', 'Details from the register'), L('Word şablonunuz', 'Ваш шаблон Word', 'Your Word template')]],
+    ],
+  },
+  {
+    t: '17:45', sky: 'dusk', icon: '⌖', tint: '#14402f', when: L('axşam', 'вечер', 'evening'),
+    title: L('Marşrut bitdi: hər vizitin yeri və şəkli var', 'Маршрут закончен: у каждого визита место и фото', 'Route done: every visit has its place and photo'),
+    win: [L('Marşrut · Rauf', 'Маршрут · Рауф', 'Route · Rauf'), L('10 vizitdən 9-u', '9 из 10 визитов', '9 of 10 visits')],
+    how: L('Vizit GPS ilə təsdiqlənir, şəkil qapıda çəkilir. Hesabatı agent yazmır — CRM özü görür.', 'Визит подтверждён GPS, фото сделано у двери. Отчёт агент не пишет — CRM видит сама.', 'Each visit is confirmed by GPS, the photo taken at the door. The agent writes no report — the CRM sees it.'),
+    rows: [
+      ['kv', L('Market «Bərəkət» · Nərimanov', 'Маркет «Бярякят» · Нариманов', 'Bərəkət market · Narimanov'), L('qapıda · 2 şəkil', 'у двери · 2 фото', 'at the door · 2 photos'), 'ok'],
+      ['kv', L('Ofis · Yasamal', 'Офис · Ясамал', 'Office · Yasamal'), L('qapıda · 1 şəkil', 'у двери · 1 фото', 'at the door · 1 photo'), 'ok'],
+      ['kv', L('Klinika · Nizami küç.', 'Клиника · ул. Низами', 'Clinic · Nizami St.'), L('qapıda · 3 şəkil', 'у двери · 3 фото', 'at the door · 3 photos'), 'ok'],
+      ['kv', L('Mağaza «Ev üçün» · Xətai', 'Магазин «Эв учун» · Хатаи', 'Ev üçün store · Khatai'), L('bağlı idi, keçirildi', 'закрыто, перенёс', 'closed, moved'), 'miss'],
+      ['tags', [L('9 vizit GPS ilə təsdiqlənib', '9 визитов подтверждены GPS', '9 visits confirmed by GPS')]],
+    ],
+  },
+  {
+    t: '19:05', sky: 'evening', icon: '₼', tint: '#7c5ce0', when: L('günün sonu', 'конец дня', 'end of day'),
+    title: L('Kartla ödədi: borc bağlandı, xal yazıldı', 'Оплатил картой: долг закрыт, баллы начислены', 'Paid by card: debt closed, points added'),
+    win: [L('Hesab HF-118', 'Счёт HF-118', 'Invoice HF-118'), L('kartla ödəniş', 'оплата картой', 'card payment')],
+    how: L('Hesab ödəniş keçidi ilə gedir. Ödənilməyənə qədər CRM özü xatırladır.', 'Счёт уходит со ссылкой на оплату. Пока не оплачен, CRM сама напоминает клиенту.', 'The invoice goes out with a payment link. Until it is paid, the CRM reminds the client itself.'),
+    rows: [
+      ['kv', L('Səbinə Kərimova', 'Сабина Керимова', 'Sabina Karimova'), L('2 300 ₼', '2 300 ₼', '2,300 ₼')],
+      ['big', L('Ödənildi ✓', 'Оплачено ✓', 'Paid ✓')],
+      ['kv', L('Borc', 'Долг', 'Debt'), L('0 ₼', '0 ₼', '0 ₼'), 'ok'],
+      ['kv', L('Loyallıq xalları', 'Баллы лояльности', 'Loyalty points'), L('+23', '+23', '+23')],
+      ['tags', [L('Xatırlatmanı CRM özü göndərdi', 'Напоминание отправила сама CRM', 'The CRM sent the reminder itself')]],
+    ],
+  },
+];
+
+function line(r: Row, lang: Lang): ReactNode {
+  switch (r[0]) {
+    case 'call': return <div className="lh-call"><span className="lh-ring" aria-hidden="true">☎</span><div><b>{r[1][lang]}</b><small>{r[2][lang]}</small></div><span className="lh-wave" aria-hidden="true">{Array.from({ length: 8 }, (_, j) => <i key={j} style={{ animationDelay: `${j * 0.1}s` }} />)}</span></div>;
+    case 'in': return <div className="lh-bub">{r[1][lang]}</div>;
+    case 'ai': return <div className="lh-bub ai">{r[1][lang]}{r[2] && <small>{r[2][lang]}</small>}</div>;
+    case 'mic': return <div className="lh-mic">● {r[1][lang]}</div>;
+    case 'big': return <div className="lh-big">{r[1][lang]}</div>;
+    case 'kv': return <div className="lh-kv"><span>{r[1][lang]}</span><b className={r[3] ?? ''}>{r[2][lang]}</b></div>;
+    case 'tags': return <div className="lh-tags">{r[1].map((x) => <span key={x.az}>{x[lang]}</span>)}</div>;
+  }
+}
+const minutes = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const hhmm = (v: number) => `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`;
+
+export function HeroDay({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const [cur, setCur] = useState(0);
+  const [step, setStep] = useState(99); // server and first paint show the whole screen
+  const [run, setRun] = useState(0); // replays the current screen line by line
+  const [cycle, setCycle] = useState(0); // restarts the wait before the next moment
+  const [stopped, setStopped] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [clock, setClock] = useState(MOMENTS[0].t);
+  const reduce = useRef(false);
+  const railRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(minutes(MOMENTS[0].t));
+  const paused = stopped || hover;
+  const m = MOMENTS[cur];
+
+  useEffect(() => {
+    reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce.current) setStopped(true); else setRun(1);
+  }, []);
+
+  // The screen of the current moment, line by line.
+  useEffect(() => {
+    if (!run || reduce.current) return;
+    setStep(-1);
+    const ids = m.rows.map((_, k) => window.setTimeout(() => setStep(k), 300 + k * STEP));
+    return () => ids.forEach(clearTimeout);
+  }, [cur, run, m.rows]);
+
+  // The next moment after DUR, round the day again after the evening.
+  useEffect(() => {
+    if (paused || !run) return;
+    const id = window.setTimeout(() => { setCur((c) => (c + 1) % MOMENTS.length); setRun((r) => r + 1); }, DUR);
+    return () => clearTimeout(id);
+  }, [paused, run, cycle, cur]);
+
+  // The clock runs to the new time instead of jumping.
+  useEffect(() => {
+    const to = minutes(m.t), from = shown.current;
+    shown.current = to;
+    if (reduce.current) { setClock(m.t); return; }
+    let raf = 0; const t0 = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - t0) / 700);
+      setClock(hhmm(Math.round(from + (to - from) * (1 - (1 - k) ** 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [m.t]);
+
+  // On a phone the track scrolls sideways: keep the current moment in view.
+  useEffect(() => {
+    const r = railRef.current, on = r?.children[cur] as HTMLElement | undefined;
+    if (r && on && r.scrollWidth > r.clientWidth) r.scrollTo({ left: on.offsetLeft - r.offsetLeft, behavior: reduce.current ? 'auto' : 'smooth' });
+  }, [cur]);
+
+  const pick = (i: number) => { setCur(i); setRun((r) => r + 1); setCycle((c) => c + 1); };
+  const sky = SKY[m.sky];
+  const hoverable = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
+
+  return (
+    <>
+      <div className="lh-grid">
+        <div className="lh-copy">
+          {children}
+          <p className="lh-now" aria-live="polite"><b>{COPY.now[lang]}</b><span key={cur}>{m.title[lang]}</span></p>
+        </div>
+        <div className="lh-day" role="group" aria-label={COPY.day[lang]}
+          onMouseEnter={() => { if (hoverable()) { setHover(true); setStep(99); } }}
+          onMouseLeave={() => { setHover(false); setCycle((c) => c + 1); }}>
+          {(Object.keys(SKY) as Sky[]).map((k) => <div key={k} className="lh-sky" style={{ background: `linear-gradient(160deg, ${SKY[k][0]} 0%, ${SKY[k][1]} 100%)`, opacity: k === m.sky ? 1 : 0 }} />)}
+          <div className="lh-stars" aria-hidden="true" style={{ opacity: sky[3] ? 0 : 1 }}>{[[38, 9], [52, 20], [64, 6], [74, 16], [86, 8], [93, 22], [46, 13]].map(([x, y]) => <i key={x} style={{ left: `${x}%`, top: `${y}%` }} />)}</div>
+          <div className={`lh-orb ${sky[3] ? 'sun' : 'moon'}`} aria-hidden="true" style={{ '--p': cur / 6, top: `${110 - sky[2] * 84}px` } as CSSProperties} />
+          <div className="lh-head"><span className="lh-clock">{clock}</span><span className="lh-when">{m.when[lang]}</span></div>
+          <div className="lh-scr">
+            <div className="lh-sh"><i style={{ background: m.tint }} aria-hidden="true">{m.icon}</i>{m.win[0][lang]}<small>{m.win[1][lang]}</small></div>
+            <div className="lh-sb">{m.rows.map((r, k) => <div key={`${cur}-${k}`} className={`lh-it${step >= k ? ' in' : ''}`}>{line(r, lang)}</div>)}</div>
+          </div>
+          <div className="lh-foot"><p>{m.how[lang]}</p>
+            <button type="button" className="lh-pp" aria-label={stopped ? COPY.play[lang] : COPY.pause[lang]} onClick={() => { setStopped(!stopped); setStep(99); setCycle((c) => c + 1); }}>{stopped ? '▶' : '❚❚'}</button>
+          </div>
+        </div>
+      </div>
+      <div className={`lh-track${paused ? ' paused' : ''}`} ref={railRef}>
+        {MOMENTS.map((x, i) => (
+          <button key={x.t} type="button" className={`lh-st${i < cur ? ' done' : ''}${i === cur ? ' on' : ''}`} aria-current={i === cur} onClick={() => pick(i)}>
+            <i key={i === cur ? `${cur}-${cycle}` : 'x'} style={i === cur && !stopped ? { animationDuration: `${DUR}ms` } : undefined} />
+            <b>{x.t}</b><span>{x.title[lang]}</span>
+          </button>
+        ))}
+      </div>
+      <p className="lh-note">{COPY.sample[lang]}</p>
+    </>
+  );
+}

@@ -248,7 +248,9 @@ const INDEX: Record<string, { name: T3; line: T3; href: (lang: Lang) => string }
 
 const MAP_HASH = (h: string) => h === '#product-map' || h.startsWith('#map-');
 
-export function OneDay({ lang, demoHref, children }: { lang: Lang; demoHref: string; children: ReactNode }) {
+/** `day={false}`: the home page plays the day in its first screen (HeroDay.tsx), so only the index, the map and the
+ * closing call stay here. */
+export function OneDay({ lang, demoHref, children, day = true }: { lang: Lang; demoHref: string; children: ReactNode; day?: boolean }) {
   const [cur, setCur] = useState(0);
   const [step, setStep] = useState(99); // before hydration everything is shown: the whole day is in the HTML
   const [run, setRun] = useState(0); // bumps every time a moment should play its screen from the start
@@ -357,7 +359,7 @@ export function OneDay({ lang, demoHref, children }: { lang: Lang; demoHref: str
 
   return (
     <>
-      <section className="od wrap" id="one-day" ref={sectionRef} aria-labelledby="one-day-h">
+      {day && <section className="od wrap" id="one-day" ref={sectionRef} aria-labelledby="one-day-h">
         <div className="section-heading">
           <div><TypedH2 a={COPY.a[lang]} b={COPY.b[lang]} /></div>
           <p>{COPY.intro[lang]} <span className="od-sample">{COPY.sample[lang]}.</span></p>
@@ -381,7 +383,7 @@ export function OneDay({ lang, demoHref, children }: { lang: Lang; demoHref: str
           </ol>
           <div className="od-stage-d" ref={stageRef} onMouseEnter={() => setPlaying(false)}>{stage}</div>
         </div>
-      </section>
+      </section>}
 
       <section className="od-index wrap" aria-labelledby="od-idx-h">
         <h2 id="od-idx-h">{COPY.idxA[lang]}</h2>
