@@ -638,18 +638,12 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 @media (min-width:981px) and (max-height:820px){.od-stage-d{top:92px}.od-stage{min-height:0;padding:22px 28px;gap:14px}.od-clock b{font-size:54px}.od-win{min-height:360px}.od-win-b{padding:14px;gap:12px}}
 @media (min-width:981px) and (max-height:700px){.od-stage-d{position:relative;top:auto}}
 
-/* Short home page (04.12.2026): hero text and facts, then «One ordinary day» right under it; price box next to the start steps. */
-.hs-hero{padding:44px 0 36px;overflow:clip}
-.hs-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:end}
-.hs-hero h1{font-size:clamp(38px,5vw,66px);line-height:1.06;margin-top:18px;letter-spacing:-.05em;text-wrap:balance}
+/* Short home page (04.12.2026): the live first screen (lh-*, below) and the price box next to the start steps. */
+.hs-hero{padding:40px 0 8px;overflow:clip}
+.hs-hero h1{font-size:clamp(38px,5vw,66px);line-height:1.06;margin-top:0;letter-spacing:-.05em;text-wrap:balance}
 .hs-hero h1 em{font-style:normal;color:var(--orange)}
 .hs-lead{margin-top:20px;font-size:18px;line-height:1.6;color:var(--text-muted);max-width:60ch}
 .hs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
-.hs-facts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.hs-facts li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;background:var(--muted)}
-.hs-facts b{display:block;font-size:15px;color:var(--ink)}
-.hs-facts li span:not(.hs-ic){font-size:14px;color:var(--text-muted)}
-.hs-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#fff;font-weight:800;font-size:13px;color:var(--orange)}
 .hs-start-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:10px}
 .hs-start-grid .start-steps{grid-template-columns:1fr;gap:18px;margin-top:20px}
 .hs-price{border-radius:18px;background:var(--peach);padding:26px;display:flex;flex-direction:column;gap:12px;margin-top:20px}
@@ -657,6 +651,79 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 .hs-price p{color:#5b3d2c}
 .hs-price ul{margin:0;padding-left:18px;color:#5b3d2c;display:grid;gap:6px}
 .hs-price .text-link{align-self:flex-start;margin-top:6px;color:var(--orange-dark)}
-@media(max-width:960px){.hs-grid{grid-template-columns:minmax(0,1fr);gap:28px}.hs-start-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:960px){.hs-start-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(max-width:680px){.hs-hero{padding-top:28px}.hs-lead{font-size:16px}}
 
+
+/* Live first screen (HeroDay.tsx, 04.12.2026): text left, a working day passing on the right, the day's track below. */
+.lh-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,60px);align-items:center}
+.lh-trust{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--text-muted);font-size:14.5px;font-weight:600}
+.lh-trust li{display:flex;align-items:center;gap:8px}
+.lh-trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.lh-now{margin-top:32px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.lh-now b{font-size:15px;color:var(--orange-dark);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.lh-now b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);animation:lh-ping 1.6s ease-out infinite}
+.lh-now span{font-size:19px;font-weight:700;letter-spacing:-.02em;animation:lh-up .5s ease both}
+.lh-day{position:relative;border-radius:28px;overflow:hidden;padding:26px 26px 22px;color:#fff;min-height:560px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px #14181f66;isolation:isolate}
+.lh-sky{position:absolute;inset:0;z-index:-2;transition:opacity 1.2s ease}
+.lh-stars{position:absolute;inset:0;z-index:-1;transition:opacity 1.2s;pointer-events:none}
+.lh-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7}
+.lh-orb{position:absolute;z-index:-1;left:calc(52% + var(--p,0)*40%);width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);transition:left 1.4s cubic-bezier(.4,0,.2,1),top 1.4s cubic-bezier(.4,0,.2,1),background-color 1.2s,box-shadow 1.2s}
+.lh-orb.sun{background:#ffd27a;box-shadow:0 0 0 14px #ffd27a26,0 0 60px 20px #ffd27a55}
+.lh-orb.moon{background:transparent;box-shadow:inset -11px -5px 0 0 #eef2ff}
+.lh-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.lh-clock{font-size:clamp(56px,6.4vw,92px);font-weight:800;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
+.lh-when{font-weight:700;font-size:15px;opacity:.85;padding-bottom:8px}
+.lh-scr{margin-top:22px;background:#fff;color:var(--foreground);border-radius:18px;flex:1;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 40px -18px #0006}
+.lh-sh{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid #e6e8ec;font-size:14px;font-weight:700}
+.lh-sh i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.lh-sh small{margin-left:auto;color:var(--text-muted);font-weight:600;font-size:13px}
+.lh-sb{padding:16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.lh-it{display:flex;flex-direction:column;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.lh-it.in{opacity:1;transform:none}
+.lh-it:has(.lh-tags){margin-top:auto}
+.lh-bub{max-width:82%;padding:10px 14px;border-radius:16px 16px 16px 5px;background:#f4f5f7;font-size:15px;line-height:1.45}
+.lh-bub.ai{align-self:flex-end;background:#fff1e9;border-radius:16px 16px 5px 16px}
+.lh-bub small{display:block;color:var(--orange-dark);font-size:12px;font-weight:700;margin-top:3px}
+.lh-call{display:flex;align-items:center;gap:12px;background:#f4f5f7;border-radius:14px;padding:12px 14px}
+.lh-call b{display:block;font-size:15px}
+.lh-call small{color:var(--text-muted);font-size:13px}
+.lh-ring{width:38px;height:38px;border-radius:50%;background:#1d7a52;display:grid;place-items:center;color:#fff;flex:none;animation:lh-ring 1.6s ease-out infinite}
+.lh-wave{margin-left:auto;display:flex;gap:3px;align-items:center;height:22px}
+.lh-wave i{width:3px;border-radius:3px;background:var(--orange);animation:lh-w 1s ease-in-out infinite}
+.lh-kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #f0f1f3;font-size:15px}
+.lh-kv span{color:var(--text-muted)}
+.lh-kv b{text-align:right;font-weight:700}
+.lh-kv b.ok{color:#127a3e}
+.lh-kv b.miss{color:#b3321b}
+.lh-big{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#127a3e}
+.lh-mic{align-self:flex-start;display:flex;align-items:center;gap:10px;background:var(--foreground);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
+.lh-tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:6px}
+.lh-tags span{background:#e7f6ee;color:#127a3e;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.lh-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;font-size:14.5px}
+.lh-foot p{opacity:.92;max-width:34em;line-height:1.5}
+.lh-pp{border:1px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:999px;width:40px;height:40px;font-size:14px;flex:none}
+.lh-pp:hover{background:#ffffff38}
+.lh-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:28px}
+.lh-st{background:none;text-align:left;color:inherit;padding:14px 4px 0;position:relative;display:flex;flex-direction:column;align-self:start}
+.lh-st::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:#e6e8ec}
+.lh-st i{position:absolute;left:0;top:0;height:3px;border-radius:3px;background:var(--orange);width:0}
+.lh-st.done i{width:100%}
+.lh-st.on i{animation:lh-fill linear forwards}
+.lh-track.paused .lh-st.on i{animation-play-state:paused}
+.lh-st b{font-size:14px;font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.lh-st span{font-size:14px;font-weight:600;line-height:1.35;color:var(--text-muted);margin-top:2px}
+.lh-st.on b{color:var(--orange-dark)}
+.lh-st.on span,.lh-st:hover span{color:var(--foreground)}
+.lh-note{color:var(--text-muted);font-size:13px;margin-top:16px}
+@keyframes lh-fill{to{width:100%}}
+@keyframes lh-ring{0%{box-shadow:0 0 0 0 #1d7a5266}100%{box-shadow:0 0 0 14px #1d7a5200}}
+@keyframes lh-ping{0%{box-shadow:0 0 0 0 #f6531666}100%{box-shadow:0 0 0 8px #f6531600}}
+@keyframes lh-w{0%,100%{height:5px}50%{height:20px}}
+@keyframes lh-up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:1060px){.lh-grid{grid-template-columns:minmax(0,1fr)}.lh-day{min-height:520px}}
+@media(max-width:720px){.lh-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:6px;scrollbar-width:none}.lh-st{flex:0 0 62%;scroll-snap-align:start}.lh-now{display:none}}
+@media(max-width:520px){.lh-day{padding:18px 16px 16px;border-radius:22px;min-height:500px}.lh-sb{padding:14px}.lh-bub{font-size:14.5px}.lh-foot p{font-size:13.5px}.lh-trust{flex-direction:column;gap:6px}}
+/* On a phone the clock takes half the card: the sun and moon travel the right half only. */
+@media(max-width:520px){.lh-orb{left:calc(64% + var(--p,0)*26%);width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.lh-it{transition:none}.lh-ring,.lh-wave i,.lh-now b::before,.lh-now span{animation:none}.lh-st.on i{animation:none;width:100%}.lh-orb,.lh-sky,.lh-stars{transition:none}}
