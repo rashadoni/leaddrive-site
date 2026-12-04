@@ -1,0 +1,12 @@
+/* Every live scene's styles, imported once from app/globals.css. */
+@import './scenes.css';
+@import './field.css';
+@import './inbox.css';
+@import './booking.css';
+@import './sales.css';
+@import './support.css';
+@import './contract.css';
+@import './invoice.css';
+@import './marketing.css';
+@import './ai.css';
+@import './orders.css';
