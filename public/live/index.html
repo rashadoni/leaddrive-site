@@ -118,10 +118,10 @@ h2 { font-size: 58px; line-height: 1.1; }
 @keyframes spin { to { rotate: 360deg; } }
 
 /* module map */
-.groups { position: absolute; left: 128px; right: 128px; top: 300px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.groups { position: absolute; left: 128px; right: 128px; top: 286px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
 .grp h3 { margin: 0 0 18px; font: 700 22px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.grp .mods { display: flex; flex-direction: column; gap: 14px; }
-.mod { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); cursor: pointer; transition: border-color .3s, background .3s; }
+.grp .mods { display: flex; flex-direction: column; gap: 12px; }
+.mod { display: flex; align-items: center; gap: 18px; padding: 16px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); cursor: pointer; transition: border-color .3s, background .3s; }
 .mod:hover { border-color: var(--hot); }
 .mod .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--soft); color: var(--hot-ink); display: grid; place-items: center; flex: none; }
 .mod .ico svg { width: 28px; height: 28px; }
@@ -387,7 +387,7 @@ h2 { font-size: 58px; line-height: 1.1; }
     <p class="eyebrow" data-a="up"><span><span lang="en">LeadDrive</span> · Modullar</span></p>
     <h1 style="--d:120">Bütün biznesiniz<br><span class="acc">bir platformada</span></h1>
     <p class="lead" data-a="up" style="--d:320; max-width:900px;">Satış, müştəri ilə ünsiyyət, zənglər, komanda, sahə və maliyyə. Hər modul ayrıca qoşulur — sizə lazım olanı seçirsiniz.</p>
-    <div data-a="up" style="--d:520; margin-top:44px; display:flex; gap:16px; flex-wrap:wrap;"><span class="chip on"><span data-mod-count>17</span> modul</span><span class="chip">az · ru · en</span><span class="chip">Da Vinci AI</span></div>
+    <div data-a="up" style="--d:520; margin-top:44px; display:flex; gap:16px; flex-wrap:wrap;"><span class="chip on"><span data-mod-count>18</span> modul</span><span class="chip">az · ru · en</span><span class="chip">Da Vinci AI</span></div>
   </div>
   <div class="orbit" data-a="pop" style="--d:200">
     <div class="ring-line"></div>
@@ -399,9 +399,9 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 2 -->
 <section class="scene" data-name="xerite" data-note="1 минута. Карта: четыре группы. Последняя — отдельные продукты со своим кабинетом, не внутри CRM.&#10;На любую плитку можно нажать — откроется сцена модуля. Спроси: «Что из этого у вас сейчас в Excel или в WhatsApp?» — и иди сразу туда.">
   <p class="eyebrow" data-a="up">Xəritə</p>
-  <h2 style="--d:80"><span data-mod-count>17</span> modul — <span class="acc">bir baxışda</span></h2>
+  <h2 style="--d:80"><span data-mod-count>18</span> modul — <span class="acc">bir baxışda</span></h2>
   <div class="groups" id="groups"></div>
-  <p class="label" data-a="up" style="--d:1600; left:128px; top:930px;">Modula toxunun — həmin səhifəyə keçəcək. Qırıq xətli modullar — ayrıca məhsullar, öz kabineti ilə.</p>
+  <p class="label" data-a="up" style="--d:1600; left:128px; top:950px;">Modula toxunun — həmin səhifəyə keçəcək. Qırıq xətli modullar — ayrıca məhsullar, öz kabineti ilə.</p>
 </section>
 
 <!-- 3 Sales -->
@@ -428,10 +428,42 @@ h2 { font-size: 58px; line-height: 1.1; }
   </div>
 </section>
 
+<!-- 3a Təchizat: buying goods for a deal, the CRM module `procurement`. Not LeadProcure («Satınalma», slide 16). -->
+<section class="scene" data-name="techizat" data-note="1 минута. «Təchizat» — закупки под заказ внутри CRM. Не путать со «Satınalma»: тот — отдельный продукт LeadProcure с тендерами, аукционами и кабинетом поставщика.&#10;Продажник прямо из сделки отправляет заявку на закупку, закупщик вносит предложения поставщиков — по каждой строке подсвечена лучшая цена. Заказ поставщику — PDF на трёх языках письмом, согласование по порогам суммы. Приёмка частями.&#10;Во вкладке сделки продажи видят стадию каждой строки без закупочных цен, руководитель — себестоимость и маржу. Отчёты: расходы, вовремя или с опозданием, маржа, время согласования. Модуль включаем при подключении.&#10;НЕ обещай: уведомления сотрудникам об опоздании поставщика (пока не доходят — опоздание видно только красной меткой), WhatsApp сотрудникам, склад и движение товара, бухгалтерию, кабинет поставщика.">
+  <div class="side">
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="truck"></span>02 · Təchizat</p>
+    <h2 style="--d:80">Sövdələşmədən <span class="acc">təchizatçıya</span></h2>
+    <p class="lead" data-a="up" style="--d:300">Satdığınız mal üçün alış: sövdələşmənin sətirlərindən sorğu, təchizatçı təklifləri, sifariş və marja — CRM-in içində.</p>
+    <ul class="pts">
+      <li data-a="up" style="--d:500">Təchizatçı təklifləri yan-yana: hər sətirdə ən yaxşı qiymət</li>
+      <li data-a="up" style="--d:650">Təchizatçıya sifariş: məbləğə görə təsdiq, az / ru / en PDF e-poçtla</li>
+      <li data-a="up" style="--d:800">Statuslar və hissə-hissə qəbul; gecikən sifariş qırmızı ilə görünür</li>
+      <li data-a="up" style="--d:950">Satış hər sətrin mərhələsini görür, alış qiymətini yox<small>Rəhbər maya dəyərini və marjanı görür</small></li>
+    </ul>
+  </div>
+  <div class="vis" data-a="tilt" style="--d:250">
+    <div class="panel" style="inset:0;">
+      <div class="panel-h"><span class="dots"><i></i><i></i><i></i></span>PR-0042 · təchizatçı təklifləri · AZN</div>
+      <table class="ptab" id="qtab">
+        <thead><tr><th>Sətir</th><th>Təchizatçı A</th><th>Təchizatçı B</th><th>Təchizatçı C</th></tr></thead>
+        <tbody>
+          <tr><td>Kondisioner, 12 000 BTU</td><td>610</td><td class="low">578</td><td>596</td></tr>
+          <tr><td>Montaj dəsti</td><td class="low">42</td><td>45</td><td>44</td></tr>
+          <tr><td>Mis boru, 1 m</td><td>9.40</td><td class="low">8.90</td><td>9.10</td></tr>
+        </tbody>
+      </table>
+      <div class="kpis" style="top:378px;"><div><b>18 600</b><span>AZN · sövdələşmə</span></div><div><b>13 950</b><span>AZN · maya dəyəri</span></div><div><b><em id="tzMargin">25</em><em>%</em></b><span>marja</span></div></div>
+      <div class="tagline" id="tzTags" style="top:564px; bottom:auto;"><span class="chip sm on">Satış görür: mərhələ və tarix, qiymətsiz</span><span class="chip sm ok">Ən yaxşı qiymət — yaşıl</span></div>
+      <div class="porder"><span>PO-0042</span><span class="ar">·</span><span class="st on" id="tz1">Təsdiqləndi</span><span class="ar">→</span><span class="st" id="tz2">Göndərildi</span><span class="ar">→</span><span class="st" id="tz3">Qəbul edildi</span></div>
+    </div>
+    <span class="sample">Nümunə</span>
+  </div>
+</section>
+
 <!-- 3b Contracts -->
 <section class="scene" data-name="muqavile" data-note="1 минута. Договор собирается из шаблона: данные подставляются сами, условные пункты добавляются по правилу.&#10;Согласование по правилам — юрист, финансы, руководитель, с делегатами и эскалацией просрочек. Электронная подпись на отдельной странице, подписанту приходят напоминания.&#10;Потом: оповещение о продлении за 90/60/30/14/7 дней, счёт из договора одной кнопкой, аналитика — MRR, время цикла, % продления. Импорт .docx, PDF, версии.&#10;Новое: VÖEN → реквизиты стороны сами; протокол цены и акт как документы с подписью по ссылке; клиент видит свои документы в портале.&#10;Подпись — SİMA: гражданина и компании (юрлица), VÖEN из сертификата сверяется с договором. Договор с SİMA заключается; простая подпись по ссылке тоже есть.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="log"></span>02 · Müqavilələr</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="log"></span>03 · Müqavilələr</p>
     <h2 style="--d:80">Müqavilə — <span class="acc">şablondan imzaya</span></h2>
     <p class="lead" data-a="up" style="--d:300">Şablon, təsdiq, SİMA ilə elektron imza və yeniləmə — bir yerdə.</p>
     <ul class="pts">
@@ -462,7 +494,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 4 Boards -->
 <section class="scene" data-name="lovhe" data-note="40 секунд. «Привычные доски задач, но связанные с CRM: лид из чата, перезвон, встреча — на одной доске».&#10;Руководителю: видно, кто сколько сделал, и отчёт на планёрку в PowerPoint.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="boards"></span>03 · Tapşırıqlar</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="boards"></span>04 · Tapşırıqlar</p>
     <h2 style="--d:80">Komandanın işi — <span class="acc">bir lövhədə</span></h2>
     <p class="lead" data-a="up" style="--d:300">Lövhələr CRM ilə bağlıdır: çatdan gələn lid, geri zəng, görüş — hamısı eyni yerdə.</p>
     <ul class="pts">
@@ -498,7 +530,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 5 Booking -->
 <section class="scene" data-name="gorus" data-note="1 минута. «Клиент записывается сам, круглосуточно, по ссылке из Instagram, WhatsApp или сайта, и видит только реально свободное время».&#10;Бот в WhatsApp — с надстройкой Da Vinci AI, записывает строго по правилам; сомнительное приходит администратору на подтверждение.&#10;Подходит салонам, клиникам, консультациям, переговорным.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="booking"></span>04 · Görüşlər</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="booking"></span>05 · Görüşlər</p>
     <h2 style="--d:80">Müştəri <span class="acc">özü yazılır</span> — 24/7</h2>
     <p class="lead" data-a="up" style="--d:300">Instagram, WhatsApp və ya saytdakı keçiddən. Yalnız həqiqətən boş vaxtlar görünür.</p>
     <ul class="pts">
@@ -537,7 +569,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 6 Omni -->
 <section class="scene" data-name="omni" data-note="1,5 минуты. Самый сильный модуль для большинства клиентов.&#10;«Все мессенджеры и соцсети в одной ленте, история клиента собрана по всем каналам».&#10;ИИ включается постепенно: сначала учится на ответах ваших сотрудников, потом пишет черновики, потом отвечает сам — процент готовности виден. Цены не выдумывает.&#10;Предупреди: правила Meta — свободно писать в WhatsApp можно 24 часа после сообщения клиента, дальше только шаблоном. Нет Viber и LinkedIn.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="omni"></span><span>05 · <span lang="en">Omni-Channel</span></span></p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="omni"></span><span>06 · <span lang="en">Omni-Channel</span></span></p>
     <h2 style="--d:80">Bütün kanallar — <span class="acc">bir lentdə</span></h2>
     <p class="lead" data-a="up" style="--d:300">Müştərinin bütün kanallardakı tarixçəsi bir kartda. Əməkdaş gedir — yazışmalar şirkətdə qalır.</p>
     <ul class="pts">
@@ -568,7 +600,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 7 Calls -->
 <section class="scene" data-name="zeng" data-note="1,5 минуты. Две разные вещи: телефония в CRM (звонок в один клик, журнал с записями) и ИИ-оператор, который отвечает на входящие по-азербайджански — сразу или если менеджеры не ответили за N гудков.&#10;Живой пример: аптечный дистрибьютор — аптека звонит, ИИ принимает заказ по каталогу 1С, менеджер жмёт «Подтвердить», заказ проведён в 1С. Это настраивается под клиента при подключении.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="calls"></span>06 · AI Zəng Mərkəzi</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="calls"></span>07 · AI Zəng Mərkəzi</p>
     <h2 style="--d:80">Zənglər CRM-də, <span class="acc">AI operator</span> növbədə</h2>
     <p class="lead" data-a="up" style="--d:300">Bir kliklə zəng, yazılar və nəticələr lidin yanında. Menecerlər məşğuldursa, AI zəngə azərbaycanca cavab verir.</p>
     <ul class="pts">
@@ -600,7 +632,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 8 Service Desk -->
 <section class="scene" data-name="destek" data-note="1 минута. «Ни одно обращение не теряется»: из WhatsApp, почты, чата сайта и портала — тикет с SLA.&#10;Каждые 5 минут система проверяет сроки: уведомить, поднять приоритет, переназначить.&#10;Реестр жалоб с Excel и ИИ-оценкой риска. Портал клиента с ИИ-чатом и базой знаний.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="help"></span><span>07 · <span lang="en">Service Desk</span></span></p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="help"></span><span>08 · <span lang="en">Service Desk</span></span></p>
     <h2 style="--d:80">Heç bir müraciət <span class="acc">itmir</span></h2>
     <p class="lead" data-a="up" style="--d:300">WhatsApp, e-poçt, sayt çatı və portaldan gələn müraciətlər SLA ilə tiketə çevrilir.</p>
     <ul class="pts">
@@ -631,7 +663,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 9 Brand -->
 <section class="scene" data-name="brend" data-note="40 секунд. Говори скромно: сейчас реально собираются YouTube (комментарии и речь в видео) и Google Alerts, с тональностью, юридическими кейсами и PDF-отчётами.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="brand"></span>08 · Brend monitorinqi</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="brand"></span>09 · Brend monitorinqi</p>
     <h2 style="--d:80">Brendiniz haqqında <span class="acc">nə danışırlar</span></h2>
     <p class="lead" data-a="up" style="--d:300">İnternetdə qeydlər toplanır, tonallığa görə ayrılır və hesabata çevrilir.</p>
     <ul class="pts">
@@ -658,7 +690,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 09 Marketing -->
 <section class="scene" data-name="marketinq" data-note="40 секунд. Маркетинг в CRM — то, что работает сегодня: рассылка в WhatsApp по одобренному шаблону со статусами «доставлено» и «прочитано», email-рассылка с открытиями, кликами и отказами, отправка по расписанию, NPS сам после закрытого тикета и выигранной сделки, регистрация на мероприятие по ссылке. Главное для владельца бизнеса: CRM сама сообщает Meta и Google Analytics, какие заявки стали продажами, — реклама учится на тех, кто действительно купил.&#10;НЕ обещай: A/B-тест с выбором победителя, цепочки, которые запускаются сами по событию, отчёт ROI кампаний — это ещё доделывается.&#10;Цифры на панели — образец.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="megaphone"></span>09 · Marketinq</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="megaphone"></span>10 · Marketinq</p>
     <h2 style="--d:80">Göndərdiniz — <span class="acc">nəticə görünür</span></h2>
     <p class="lead" data-a="up" style="--d:300">WhatsApp və e-poçt göndərişləri müştəri bazasının yanında: nə çatdı, kim oxudu, kim keçidə klik etdi.</p>
     <ul class="pts">
@@ -688,7 +720,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 10 Loyalty -->
 <section class="scene" data-name="loyalliq" data-note="40 секунд. Лояльность в CRM — то, что работает сегодня: уровни, пороги и награды по своим правилам; баллы начисляются сами за оплаченный счёт (в том числе картой Kapital Bank) и за выигранную сделку, когда включено авто-начисление; на кассе — по QR клиента или номеру карты; у участника — баланс и история, начислить или списать с причиной.&#10;НЕ обещай: баллы ко дню рождения и за рекомендацию, промокоды на кассе, сообщение клиенту о балансе в WhatsApp — это ещё доделывается.&#10;Цифры на панели — образец.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="gift"></span>10 · Loyallıq</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="gift"></span>11 · Loyallıq</p>
     <h2 style="--d:80">Yenidən qayıtmaq üçün <span class="acc">səbəb</span></h2>
     <p class="lead" data-a="up" style="--d:300">Müştəri ödəyən kimi xal özü yazılır. Səviyyələr və mükafatlar — sizin qaydalarınızla.</p>
     <ul class="pts">
@@ -719,7 +751,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 11 Field -->
 <section class="scene" data-name="sahe" data-note="1 минута. «Каждый визит подтверждён GPS и зоной клиента: пришёл не туда — компания решает, запретить или пометить».&#10;Перерыв — личное время сотрудника, координаты не пишутся: это важно для доверия команды.&#10;Совместный визит руководителя с оценкой, которую агент не видит; ссылка клиенту «агент едет к вам», как в такси.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="field"></span>11 · Sahə satışı</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="field"></span>12 · Sahə satışı</p>
     <h2 style="--d:80">Sahədəki komanda — <span class="acc">xəritədə</span></h2>
     <p class="lead" data-a="up" style="--d:300">Marşrut, vizit və hesabat. Hər vizit GPS və müştəri zonası ilə təsdiqlənir.</p>
     <ul class="pts">
@@ -749,7 +781,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 11 Timesheet -->
 <section class="scene" data-name="tabel" data-note="1 минута. «Без биометрии и без фоновой слежки: место берётся только в момент прихода и ухода, с согласия сотрудника».&#10;QR на планшете у входа меняется каждую минуту — отметить за коллегу нельзя.&#10;Форма N-1t и отчёты; закрытый месяц задним числом не меняется. Сотрудник подключается сам — HR не раздаёт пароли.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="clock"></span>12 · İş vaxtı uçotu</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="clock"></span>13 · İş vaxtı uçotu</p>
     <h2 style="--d:80">Kim nə vaxt gəldi — <span class="acc">dəqiq</span></h2>
     <p class="lead" data-a="up" style="--d:300">Biometriya və fon izləməsi olmadan: yer yalnız gəliş və gediş anında, əməkdaşın razılığı ilə.</p>
     <ul class="pts">
@@ -777,7 +809,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 12 Visitor analytics -->
 <section class="scene" data-name="ziyaretci" data-note="1 минута. Отдельный продукт со своим кабинетом.&#10;«Камеры Hikvision, которые у вас уже стоят, считают, сколько людей вошло через каждый вход. Видео и лица никуда не уходят — на сервер идут только цифры».&#10;От клиента: регистратор Hikvision, мини-ПК или кассовый ПК, кабель Ethernet.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="camera"></span>13 · Ziyarətçi analitikası</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="camera"></span>14 · Ziyarətçi analitikası</p>
     <h2 style="--d:80">Mövcud kamera <span class="acc">sayır</span></h2>
     <p class="lead" data-a="up" style="--d:300">Hikvision kameraları hər girişdən neçə nəfərin girib-çıxdığını sayır — saatlar və günlər üzrə.</p>
     <ul class="pts">
@@ -801,7 +833,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 13 Price monitoring -->
 <section class="scene" data-name="qiymet" data-note="40 секунд. Отдельный продукт. «Каждую ночь собираем цены и ассортимент с сайтов конкурентов, сопоставляем те же товары с вашим сайтом; утром — письмо с Excel».&#10;Работает в аптечной рознице (три сайта, полный каталог каждую ночь). Для другой отрасли — свой экземпляр, это настройка под клиента.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="tag"></span>14 · Qiymət monitorinqi</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="tag"></span>15 · Qiymət monitorinqi</p>
     <h2 style="--d:80">Rəqib harada <span class="acc">ucuzdur?</span></h2>
     <p class="lead" data-a="up" style="--d:300">Hər gecə rəqib saytlarından qiymət və çeşid toplanır, eyni məhsullar sizin saytla tutuşdurulur.</p>
     <ul class="pts">
@@ -833,7 +865,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 14 Procurement -->
 <section class="scene" data-name="satinalma" data-note="1 минута. Отдельный продукт LeadProcure: закупка целиком — заявка, тендер или аукцион, договор, заказ, приёмка, сверка счёта, оплата. Поставщики работают в своём кабинете.&#10;Покажи реверс-аукцион: поставщики снижают цену в реальном времени, последняя ставка продлевает время.&#10;Видеоподсказки внутри — на азербайджанском.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="cart"></span>15 · Satınalma</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="cart"></span>16 · Satınalma</p>
     <h2 style="--d:80">Sorğudan <span class="acc">ödənişə</span> qədər</h2>
     <p class="lead" data-a="up" style="--d:300">Tender və ya auksion, müqavilə, sifariş, qəbul, hesabın yoxlanması və ödəniş. Təchizatçılar öz kabinetində işləyir.</p>
     <ul class="pts">
@@ -856,7 +888,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 15 Finance -->
 <section class="scene" data-name="maliyye" data-note="40 секунд. Финансы внутри CRM — отдельная подписка: дебиторка и кредиторка, платёжные поручения с согласованием, фонды, реестр платежей, e-qaimə, прибыльность.&#10;Финансовые уведомления идут в собственный Telegram-бот компании.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="wallet"></span>16 · Maliyyə</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="wallet"></span>17 · Maliyyə</p>
     <h2 style="--d:80">Pul hərəkəti <span class="acc">nəzarətdə</span></h2>
     <p class="lead" data-a="up" style="--d:300">Debitor və kreditor borclar, ödəniş tapşırıqları, fondlar, ödəniş reyestri və gəlirlilik.</p>
     <ul class="pts">
@@ -885,7 +917,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <!-- 17 Analytics -->
 <section class="scene" data-name="analitika" data-note="40 секунд. Отчёты внутри CRM: сводная панель по клиентам, сделкам, лидам, задачам и тикетам с прогнозом продаж; конструктор отчётов с графиками и выгрузкой CSV; KPI Arena — живой рейтинг сотрудников; метрики и стоимость AI-агентов Da Vinci.&#10;Цифры на панели — образец.">
   <div class="side">
-    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="chart"></span>17 · Analitika</p>
+    <p class="eyebrow num-badge" data-a="up"><span class="ico" data-ico="chart"></span>18 · Analitika</p>
     <h2 style="--d:80">Rəqəmlər <span class="acc">bir ekranda</span></h2>
     <p class="lead" data-a="up" style="--d:300">Müştərilər, sövdələşmələr, lidlər, tapşırıqlar və tiketlər üzrə icmal və satış proqnozu.</p>
     <ul class="pts">
@@ -938,7 +970,7 @@ h2 { font-size: 58px; line-height: 1.1; }
 <div id="ui">
   <button class="ctl" id="prev" aria-label="Əvvəlki">‹</button>
   <div id="dots" role="tablist" aria-label="Səhnələr"></div>
-  <span id="count">1 / 17</span>
+  <span id="count">1 / 21</span>
   <button class="ctl" id="next" aria-label="Növbəti">›</button>
   <button class="ctl" id="noteBtn" aria-pressed="false" aria-label="Qeydlər">Qeyd</button>
   <button class="ctl" id="bgBtn" aria-label="Fonu dəyiş">◐ <span id="bgName">Tünd</span></button>
@@ -962,6 +994,7 @@ h2 { font-size: 58px; line-height: 1.1; }
     camera: '<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 10l6-3v10l-6-3"/>',
     tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
     cart: '<path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/>',
+    truck: '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',
     megaphone: '<path d="M3 10v4h3l8 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
     gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1.5-4-6-4-6-1.5S10 8 12 8zM12 8c1.5-4 6-4 6-1.5S14 8 12 8z"/>',
     chart: '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
@@ -976,7 +1009,7 @@ h2 { font-size: 58px; line-height: 1.1; }
   Array.prototype.forEach.call(document.querySelectorAll('[data-ico]'), function (el) { el.innerHTML = svg(el.getAttribute('data-ico')); el.classList.add('ico'); });
 
   var MODS = [
-    ['Satış və müştəri', '', [['sales', 'Satış', 'lid, sövdələşmə, hesab', 'satis'], ['log', 'Müqavilələr', 'şablon, təsdiq, SİMA imza', 'muqavile'], ['booking', 'Görüşlər', 'onlayn yazılış, WhatsApp', 'gorus'], ['wallet', 'Maliyyə', 'borclar, ödənişlər, e-qaimə', 'maliyye'], ['gift', 'Loyallıq', 'səviyyə, xal, mükafat', 'loyalliq']]],
+    ['Satış və müştəri', '', [['sales', 'Satış', 'lid, sövdələşmə, hesab', 'satis'], ['truck', 'Təchizat', 'sövdələşmə üçün alış, marja', 'techizat'], ['log', 'Müqavilələr', 'şablon, təsdiq, SİMA imza', 'muqavile'], ['booking', 'Görüşlər', 'onlayn yazılış, WhatsApp', 'gorus'], ['wallet', 'Maliyyə', 'borclar, ödənişlər, e-qaimə', 'maliyye'], ['gift', 'Loyallıq', 'səviyyə, xal, mükafat', 'loyalliq']]],
     ['Ünsiyyət', '', [['omni', 'Omni-Channel', 'bütün mesajlar bir lentdə', 'omni'], ['calls', 'AI Zəng Mərkəzi', 'telefoniya və AI operator', 'zeng'], ['help', 'Service Desk', 'tiketlər, SLA, portal', 'destek'], ['brand', 'Brend monitorinqi', 'internetdə qeydlər', 'brend'], ['megaphone', 'Marketinq', 'WhatsApp, e-poçt, NPS', 'marketinq']]],
     ['Komanda və nəzarət', '', [['boards', 'Tapşırıqlar', 'lövhələr və vaxt uçotu', 'lovhe'], ['field', 'Sahə satışı', 'marşrut, vizit, GPS', 'sahe'], ['clock', 'İş vaxtı uçotu', 'gəliş-gediş, tabel', 'tabel'], ['chart', 'Analitika', 'hesabat, KPI, proqnoz', 'analitika']]],
     ['Ayrıca məhsullar', 'sep', [['camera', 'Ziyarətçi analitikası', 'kamera ilə giriş sayı', 'ziyaretci'], ['tag', 'Qiymət monitorinqi', 'rəqib qiymətləri hər gecə', 'qiymet'], ['cart', 'Satınalma', 'tender, auksion, təchizatçı', 'satinalma']]]
@@ -1122,6 +1155,14 @@ h2 { font-size: 58px; line-height: 1.1; }
     mv.classList.remove('won'); mv.style.transition = 'none'; place(0); void mv.offsetWidth; mv.style.transition = '';
     Array.prototype.forEach.call(tags, function (t) { t.classList.remove('show'); });
     [1, 2, 3, 4].forEach(function (k) { at(900 + k * 1100, function () { place(k); tags[k - 1].classList.add('show'); if (k === 4) mv.classList.add('won'); }); });
+  };
+  plays.techizat = function () {
+    showSeq($('qtab').tBodies[0].rows, 600, 380);
+    countTo($('tzMargin'), 0, 25, 1200, 1900);
+    showSeq($('tzTags').children, 2700, 450);
+    $('tz2').classList.remove('on'); $('tz3').classList.remove('on');
+    at(3300, function () { $('tz2').classList.add('on'); });
+    at(4300, function () { $('tz3').classList.add('on'); });
   };
   plays.muqavile = function () {
     var vs = document.querySelectorAll('.doc v'), cond = $('cond'), aps = [$('ap1'), $('ap2'), $('ap3')], st = $('cStamp');

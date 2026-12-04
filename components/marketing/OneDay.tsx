@@ -221,13 +221,14 @@ const MOMENTS: Moment[] = [
 /** The module index, keyed by the presentation scene (PRODUCT_LINEUP.live). scripts/check-lineup.mjs fails the build
  * when a lineup module has no place here, so the index always lists the same tiles as the presentation. */
 const GROUPS: { title: T3; sep?: true; live: string[] }[] = [
-  { title: L('Satış və müştəri', 'Продажи и клиенты', 'Sales and clients'), live: ['satis', 'muqavile', 'gorus', 'maliyye', 'loyalliq'] },
+  { title: L('Satış və müştəri', 'Продажи и клиенты', 'Sales and clients'), live: ['satis', 'techizat', 'muqavile', 'gorus', 'maliyye', 'loyalliq'] },
   { title: L('Ünsiyyət', 'Общение', 'Communication'), live: ['omni', 'zeng', 'destek', 'brend', 'marketinq'] },
   { title: L('Komanda və nəzarət', 'Команда и контроль', 'Team and control'), live: ['lovhe', 'sahe', 'tabel', 'analitika'] },
   { title: L('Ayrıca məhsullar', 'Отдельные продукты', 'Separate products'), sep: true, live: ['ziyaretci', 'qiymet', 'satinalma'] },
 ];
 const INDEX: Record<string, { name: T3; line: T3; href: (lang: Lang) => string }> = {
   satis: { name: L('Satış', 'Продажи', 'Sales'), line: L('Satış qıfı, təkliflər, proqnoz və menecer reytinqi', 'Воронка, предложения, прогноз и рейтинг менеджеров', 'Pipeline, proposals, forecast and a manager ranking'), href: sol('sales-crm') },
+  techizat: { name: L('Təchizat', 'Закупки под заказ', 'Purchasing'), line: L('Sövdələşmədən alış sorğusu, təchizatçı təklifləri, sifariş və marja', 'Заявка из сделки, предложения поставщиков, заказ и маржа', 'A request from the deal, supplier quotes, the order and the margin'), href: map('supply') },
   muqavile: { name: L('Müqavilələr', 'Договоры', 'Contracts'), line: L('Öz Word faylınızdan; VÖEN rekvizitləri doldurur; keçidlə imza; müddətlər və uzadılma', 'Из вашего Word; VÖEN заполняет реквизиты; подпись по ссылке; сроки и продление', 'From your own Word file; the VÖEN fills in the details; signing by link; dates and renewals'), href: sol('contract-management') },
   gorus: { name: L('Görüşlər', 'Встречи', 'Bookings'), line: L('Keçidlə və WhatsApp-da onlayn yazılış, xatırlatmalar, zalda ekran', 'Онлайн-запись по ссылке и в WhatsApp, напоминания, экран в зале', 'Online booking by link and on WhatsApp, reminders, a screen in the hall'), href: sol('online-booking') },
   maliyye: { name: L('Maliyyə', 'Финансы', 'Finance'), line: L('Hesablar, borclar və xatırlatmalar, kartla ödəniş, gəlirlilik', 'Счета, долги и напоминания, оплата картой, рентабельность', 'Invoices, debts and reminders, card payment, profitability'), href: sol('invoicing-finance') },
