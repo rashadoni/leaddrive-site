@@ -3,6 +3,9 @@ import type { Lang } from '@/lib/product-map';
 import { LEGAL_PATH } from '@/lib/legal-copy';
 import { langPrefix } from '@/lib/site-paths';
 
+/** The public Google Play listing of LeadDrive Route Field (package com.mtmobileapp). */
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.mtmobileapp';
+
 /**
  * The agents' Android app on the field orders solution page. Facts only: the
  * screenshot is the real app on a tablet with demo data (2026-09-14), and the
@@ -20,7 +23,8 @@ const COPY = {
       'İnternet olmadan işləyir, bağlantı gələndə göndərir',
       'Azərbaycan, rus və ingilis dilləri',
     ],
-    note: 'Yer yalnız aktiv iş günü ərzində toplanır; tətbiq bunu bildirişlə və «Bu gün» ekranında göstərir. Tezliklə Google Play-da.',
+    note: 'Yer yalnız aktiv iş günü ərzində toplanır; tətbiq bunu bildirişlə və «Bu gün» ekranında göstərir. Fasilə şəxsi vaxtdır: bu zaman koordinat yazılmır.',
+    play: 'Google Play-dan yükləyin',
     privacy: 'Tətbiqin məxfilik siyasəti',
     alt: 'LeadDrive Route Field planşetdə: marşrut nöqtələri və «Marşruta başla»',
   },
@@ -34,7 +38,8 @@ const COPY = {
       'Работает без интернета и отправляет, когда связь вернётся',
       'Азербайджанский, русский и английский',
     ],
-    note: 'Местоположение собирается только в активный рабочий день; приложение показывает это уведомлением и на экране «Сегодня». Скоро в Google Play.',
+    note: 'Местоположение собирается только в активный рабочий день; приложение показывает это уведомлением и на экране «Сегодня». Перерыв — личное время: координаты в это время не пишутся.',
+    play: 'Скачать в Google Play',
     privacy: 'Политика конфиденциальности приложения',
     alt: 'LeadDrive Route Field на планшете: точки маршрута и «Начать маршрут»',
   },
@@ -48,7 +53,8 @@ const COPY = {
       'Works offline and sends when the connection returns',
       'Azerbaijani, Russian and English',
     ],
-    note: 'Location is collected only during an active workday; the app shows this in a notification and on the Today screen. Coming soon to Google Play.',
+    note: 'Location is collected only during an active workday; the app shows this in a notification and on the Today screen. A break is personal time: no coordinates are recorded then.',
+    play: 'Get it on Google Play',
     privacy: 'App privacy policy',
     alt: 'LeadDrive Route Field on a tablet: route stops and “Start route”',
   },
@@ -63,7 +69,7 @@ export function FieldAppBlock({ lang }: { lang: Lang }) {
         <h2>{c.title}</h2>
         <p>{c.intro}</p>
         <ul>{c.points.map((p) => (<li key={p}><Check size={16} />{p}</li>))}</ul>
-        <p className="sol-app-note">{c.note} <a href={`${langPrefix(lang)}${LEGAL_PATH['field-app-privacy']}`}>{c.privacy}</a></p>
+        <p className="sol-app-note">{c.note} <a href={PLAY_URL} target="_blank" rel="noopener">{c.play}</a> · <a href={`${langPrefix(lang)}${LEGAL_PATH['field-app-privacy']}`}>{c.privacy}</a></p>
       </div>
       <figure className="sol-app-shot">
         <div className="shot-frame"><img src="/screens/field-app-route.webp" width={1400} height={880} alt={c.alt} loading="lazy" decoding="async" /></div>

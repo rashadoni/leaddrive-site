@@ -73,6 +73,30 @@
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
+    <loc>https://leaddrivecrm.org/solutions/online-booking</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/online-booking"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leaddrivecrm.org/ru/solutions/online-booking</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/online-booking"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leaddrivecrm.org/en/solutions/online-booking</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/online-booking"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/online-booking"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://leaddrivecrm.org/solutions/sales-crm</loc>
     <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/sales-crm"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/sales-crm"/>
@@ -358,6 +382,30 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/crm-for-utilities"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/crm-for-utilities"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/crm-for-utilities"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leaddrivecrm.org/solutions/crm-for-distribution</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/crm-for-distribution"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leaddrivecrm.org/ru/solutions/crm-for-distribution</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/crm-for-distribution"/>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leaddrivecrm.org/en/solutions/crm-for-distribution</loc>
+    <xhtml:link rel="alternate" hreflang="az" href="https://leaddrivecrm.org/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://leaddrivecrm.org/ru/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leaddrivecrm.org/en/solutions/crm-for-distribution"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leaddrivecrm.org/solutions/crm-for-distribution"/>
     <changefreq>monthly</changefreq><priority>0.8</priority>
   </url>
   <url>
