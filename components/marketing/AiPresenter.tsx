@@ -262,7 +262,7 @@ export function AiPresenter({ lang, demoHref }: { lang: Lang; demoHref: string }
   const video = useRef<HTMLVideoElement>(null);
   const [seen, setSeen] = useState(false);
   const [hasVideo, setHasVideo] = useState(true);
-  const [dirId, setDirId] = useState('pharmacy');
+  const [dirId, setDirId] = useState('hotel');
   const [mode, setMode] = useState<'call' | 'chat'>('call');
   // Until a visitor has switched once, the other option carries a pulsing dot: the toggle must read as clickable.
   const [switched, setSwitched] = useState(false);
@@ -276,7 +276,8 @@ export function AiPresenter({ lang, demoHref }: { lang: Lang; demoHref: string }
   const title = useTypewriter([c.h1, c.h2], { active: seen, speed: 55, startDelay: 300 });
   // The presenter's open-palm gesture lands as the conversation appears.
   useEffect(() => { if (title.done && video.current) video.current.play().catch(() => {}); }, [title.done]);
-  const dirs = c.dirs as readonly Dir[];
+  // The pharmacy line is one direction among many, not the headline: it goes last (owner, 2026-12-04).
+  const dirs = [...(c.dirs as readonly Dir[])].sort((a, b) => Number(a.id === 'pharmacy') - Number(b.id === 'pharmacy'));
   const dir = dirs.find((d) => d.id === dirId) ?? dirs[0];
   const showChat = mode === 'chat' && !!dir.msgs;
   return (

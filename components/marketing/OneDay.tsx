@@ -60,26 +60,26 @@ function Wave({ n = 9 }: { n?: number }) {
 const MOMENTS: Moment[] = [
   {
     t: '02:14', sky: 'night', when: L('gecə', 'ночь', 'night'), live: 'zeng', steps: 6,
-    title: L('Aptek gecə zəng edir — sifarişi AI qəbul edir', 'Аптека звонит ночью — ИИ принимает заказ', 'A pharmacy calls at night — AI takes the order'),
-    how: L('AI operator azərbaycanca danışır, malı 1C-dəki kataloq və qalıqlarda tapır və sifarişi yazır. Səhər menecer onu bir düymə ilə təsdiqləyir.', 'ИИ-оператор говорит по-азербайджански, находит товар в каталоге и остатках из 1С и записывает заказ. Утром менеджер подтверждает его одной кнопкой.', 'The AI operator speaks Azerbaijani, finds the item in the catalogue and stock from 1C, and records the order. In the morning a manager confirms it with one button.'),
-    mods: [{ label: L('AI Zəng Mərkəzi', 'ИИ колл-центр', 'AI Call Centre'), href: sol('crm-for-distribution') }],
-    win: [<Phone key="i" size={15} />, L('Zənglər', 'Звонки', 'Calls'), L('Gələn · 0:48', 'Входящий · 0:48', 'Incoming · 0:48')],
+    title: L('Müştəri gecə zəng edir — AI cavab verir və görüşə yazır', 'Клиент звонит ночью — ИИ отвечает и записывает на встречу', 'A client calls at night — AI answers and books a visit'),
+    how: L('AI operator azərbaycanca danışır, boş vaxtı təqvimdən götürür və müştərini yazır. Yeni nömrədən lid və menecerə tapşırıq yaranır — səhər hamısı CRM-dədir.', 'ИИ-оператор говорит по-азербайджански, берёт свободное время из календаря и записывает клиента. С нового номера создаются лид и задача менеджеру — утром всё уже в CRM.', 'The AI operator speaks Azerbaijani, takes a free slot from the calendar and books the client. A new number becomes a lead with a task for a manager — by morning it is all in the CRM.'),
+    mods: [{ label: L('AI Zəng Mərkəzi', 'ИИ колл-центр', 'AI Call Centre'), href: sol('online-booking') }],
+    win: [<Phone key="i" size={15} />, L('Zənglər', 'Звонки', 'Calls'), L('Gələn · 0:41', 'Входящий · 0:41', 'Incoming · 0:41')],
     scene: (lang, at) => {
-      const ai = L('AI', 'ИИ', 'AI')[lang], ph = L('APTEK', 'АПТЕКА', 'PHARMACY')[lang];
+      const ai = L('AI', 'ИИ', 'AI')[lang], cl = L('MÜŞTƏRİ', 'КЛИЕНТ', 'CLIENT')[lang];
       return <>
-        <div className={`od-call ${at(0)}`}><span className="od-av"><Phone size={16} /></span><div><b>{L('Aptek №12 · Yasamal', 'Аптека №12 · Ясамал', 'Pharmacy No. 12 · Yasamal')[lang]}</b><small>{L('AI operator dərhal cavab verdi', 'ИИ-оператор ответил сразу', 'The AI operator answered at once')[lang]}</small></div><Wave /></div>
+        <div className={`od-call ${at(0)}`}><span className="od-av"><Phone size={16} /></span><div><b>+994 55 *** ** 18 · {L('yeni nömrə', 'новый номер', 'new number')[lang]}</b><small>{L('AI operator dərhal cavab verdi', 'ИИ-оператор ответил сразу', 'The AI operator answered at once')[lang]}</small></div><Wave /></div>
         <div className="od-two">
           <div className="od-col">
-            <div className={`od-ln ${at(1)}`}><span className="who ai">{ai}</span><span><Az lang={lang} text="Salam! Sifariş qəbul edirəm. Nə lazımdır?" tr={L('', 'Здравствуйте! Принимаю заказ. Что нужно?', 'Hello! I am taking orders. What do you need?')} /></span></div>
-            <div className={`od-ln ${at(2)}`}><span className="who">{ph}</span><span><Az lang={lang} text="Nurofen 200, on qutu. Bir də Smecta, beş qutu." tr={L('', 'Нурофен 200 — десять коробок. И Смекта — пять.', 'Nurofen 200, ten boxes. And Smecta, five.')} /></span></div>
-            <div className={`od-ln ${at(3)}`}><span className="who ai">{ai}</span><span><Az lang={lang} text="Yazdım: Nurofen 10 qutu, Smecta 5 qutu. Başqa?" tr={L('', 'Записала. Что-нибудь ещё?', 'Noted. Anything else?')} /></span></div>
+            <div className={`od-ln ${at(1)}`}><span className="who">{cl}</span><span><Az lang={lang} text="Salam! Sabah görüşə yazılmaq olar?" tr={L('', 'Здравствуйте! Можно записаться на завтра?', 'Hello! Can I book for tomorrow?')} /></span></div>
+            <div className={`od-ln ${at(2)}`}><span className="who ai">{ai}</span><span><Az lang={lang} text="Sabah 11:00 və 15:30 boşdur. Hansı uyğundur?" tr={L('', 'Завтра свободно 11:00 и 15:30. Какое удобно?', 'Tomorrow 11:00 and 15:30 are free. Which suits you?')} /></span></div>
+            <div className={`od-ln ${at(3)}`}><span className="who">{cl}</span><span><Az lang={lang} text="Saat on bir. Adım Kamrandır." tr={L('', 'В одиннадцать. Меня зовут Камран.', 'Eleven. My name is Kamran.')} /></span></div>
           </div>
           <div className={`od-card ${at(4)}`}>
-            <div className="od-h">{L('Sifariş TS-1042', 'Заказ TS-1042', 'Order TS-1042')[lang]} <em>{L('təsdiq gözləyir', 'ждёт подтверждения', 'awaiting approval')[lang]}</em></div>
-            <div className="od-it"><span>Nurofen 200 {L('mq', 'мг', 'mg')[lang]} №24</span><span>{L('10 qutu', '10 уп.', '10 packs')[lang]} · 52,00 ₼</span></div>
-            <div className="od-it"><span>Smecta №10</span><span>{L('5 qutu', '5 уп.', '5 packs')[lang]} · 31,50 ₼</span></div>
-            <div className="od-sum"><span>{L('Cəmi', 'Итого', 'Total')[lang]}</span><span>83,50 ₼</span></div>
-            <div className={`od-tags ${at(5)}`}><span className="od-tag">{L('Qiymət və qalıq 1C-dən', 'Цены и остатки из 1С', 'Prices and stock from 1C')[lang]}</span></div>
+            <div className="od-h">{L('Görüş yazıldı', 'Запись создана', 'Visit booked')[lang]} <em className="ok">{L('təqvimdə', 'в календаре', 'in the calendar')[lang]}</em></div>
+            <div className="od-it"><span>{L('Sabah', 'Завтра', 'Tomorrow')[lang]}</span><span>11:00</span></div>
+            <div className="od-it"><span>{L('Müştəri', 'Клиент', 'Client')[lang]}</span><span>Kamran · +994 55 *** ** 18</span></div>
+            <div className="od-sum"><span>{L('Mənbə', 'Источник', 'Source')[lang]}</span><span>{L('telefon, AI', 'телефон, ИИ', 'phone, AI')[lang]}</span></div>
+            <div className={`od-tags ${at(5)}`}><span className="od-tag">{L('Lid yaradıldı', 'Лид создан', 'Lead created')[lang]}</span><span className="od-tag">{L('Menecerə tapşırıq', 'Задача менеджеру', 'Task for a manager')[lang]}</span></div>
           </div>
         </div>
       </>;
@@ -88,7 +88,7 @@ const MOMENTS: Moment[] = [
   {
     t: '08:55', sky: 'dawn', when: L('səhər', 'утро', 'morning'), live: 'analitika', steps: 5,
     title: L('Səhər səslə soruşursunuz: «Nəyi buraxdım?»', 'Утром вы спрашиваете голосом: «Что я пропустил?»', 'In the morning you ask aloud: “What did I miss?”'),
-    how: L('Səsli köməkçi gecənin CRM məlumatları ilə cavab verir: zənglər, sifarişlər, yazışmalar, yeni müraciətlər. Hesabatsız və əməkdaşlara zəngsiz.', 'Голосовой помощник отвечает по данным CRM за ночь: звонки, заказы, переписка, новые заявки. Без отчётов и звонков сотрудникам.', 'The voice assistant answers from the night’s CRM data: calls, orders, messages, new leads. No reports, no calling around.'),
+    how: L('Səsli köməkçi gecənin CRM məlumatları ilə cavab verir: zənglər, yazışmalar, yeni müraciətlər, görüşlər. Hesabatsız və əməkdaşlara zəngsiz.', 'Голосовой помощник отвечает по данным CRM за ночь: звонки, переписка, новые заявки, записи. Без отчётов и звонков сотрудникам.', 'The voice assistant answers from the night’s CRM data: calls, messages, new leads, bookings. No reports, no calling around.'),
     mods: [{ label: L('Analitika və Da Vinci', 'Аналитика и Da Vinci', 'Analytics and Da Vinci'), href: map('analytics') }],
     win: [<Mic key="i" size={15} />, L('Səsli köməkçi', 'Голосовой помощник', 'Voice assistant'), L('bu gün, 08:55', 'сегодня, 08:55', 'today, 08:55')],
     scene: (lang, at) => <>
@@ -96,7 +96,7 @@ const MOMENTS: Moment[] = [
       <div className="od-card od-ans">
         <div className={`od-h ${at(1)}`}>{L('Gecə, siz yoxkən', 'За ночь, пока вас не было', 'Overnight, while you were away')[lang]} <em className="ok">{L('CRM məlumatlarından', 'из данных CRM', 'from CRM data')[lang]}</em></div>
         {[
-          [L('3 sifariş', '3 заказа', '3 orders'), L('AI telefonla qəbul etdi, 412 ₼ — təsdiq gözləyir', 'ИИ принял по телефону, на 412 ₼ — ждут подтверждения', 'taken by AI over the phone, 412 ₼ — awaiting approval')],
+          [L('3 zəng', '3 звонка', '3 calls'), L('AI cavab verdi: 2 müştəri görüşə yazıldı, 1 sual menecerə ötürüldü', 'ответил ИИ: 2 клиента записаны на встречу, 1 вопрос передан менеджеру', 'answered by AI: 2 clients booked, 1 question passed to a manager')],
           [L('14 mesaj', '14 сообщений', '14 messages'), L('WhatsApp və Instagram-da: 12-sinə AI cavab verdi, 2-si əməkdaşı gözləyir', 'в WhatsApp и Instagram: на 12 ответил ИИ, 2 ждут сотрудника', 'on WhatsApp and Instagram: AI answered 12, 2 wait for a person')],
           [L('2 müraciət', '2 заявки', '2 leads'), L('zənglərdən yeni lidlər, tapşırıqlar qoyulub', 'новые лиды из звонков, задачи поставлены', 'new leads from calls, tasks assigned')],
         ].map(([n, s], k) => <div key={k} className={`od-it ${at(k + 2)}`}><span className="n">{n[lang]}</span><span>{s[lang]}</span></div>)}
@@ -185,10 +185,10 @@ const MOMENTS: Moment[] = [
       </div>
       <div className="od-col od-visits">
         {[
-          [L('Aptek №7 · Nərimanov', 'Аптека №7 · Наримановский', 'Pharmacy No. 7 · Narimanov'), L('qapıda · 2 şəkil', 'у двери · 2 фото', 'at the door · 2 photos'), true],
-          [L('Aptek №22 · Yasamal', 'Аптека №22 · Ясамал', 'Pharmacy No. 22 · Yasamal'), L('qapıda · 1 şəkil', 'у двери · 1 фото', 'at the door · 1 photo'), true],
+          [L('Market «Bərəkət» · Nərimanov', 'Маркет «Бярякят» · Наримановский', 'Bərəkət market · Narimanov'), L('qapıda · 2 şəkil', 'у двери · 2 фото', 'at the door · 2 photos'), true],
+          [L('Ofis · Yasamal', 'Офис клиента · Ясамал', 'Client office · Yasamal'), L('qapıda · 1 şəkil', 'у двери · 1 фото', 'at the door · 1 photo'), true],
           [L('Klinika · Nizami küç.', 'Клиника · ул. Низами', 'Clinic · Nizami St.'), L('qapıda · 3 şəkil', 'у двери · 3 фото', 'at the door · 3 photos'), true],
-          [L('Aptek №19 · Xətai', 'Аптека №19 · Хатаи', 'Pharmacy No. 19 · Khatai'), L('bağlı idi, keçirdi', 'закрыто, перенёс', 'closed, moved'), false],
+          [L('Mağaza «Ev üçün» · Xətai', 'Магазин «Эв учун» · Хатаи', 'Ev üçün store · Khatai'), L('bağlı idi, keçirdi', 'закрыто, перенёс', 'closed, moved'), false],
         ].map(([a, b, ok], k) => <div key={k} className={`od-it ${at(k + 1)}`}><span>{(a as T3)[lang]}</span><span className={ok ? 'ok' : 'miss'}>{(b as T3)[lang]}</span></div>)}
         <div className={`od-tags ${at(5)}`}><span className="od-tag">{L('9 vizit GPS ilə təsdiqlənib', '9 визитов подтверждены GPS', '9 visits confirmed by GPS')[lang]}</span></div>
       </div>
