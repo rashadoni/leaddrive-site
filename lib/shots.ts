@@ -1,24 +1,24 @@
 import type { Lang } from './product-map';
 
-/** Real CRM screens captured during the audit (names and numbers hidden where needed). */
+/** Drawn CRM screens filled with made-up sample data — no customer data. Same file names and sizes as the old screenshots. */
 export type Shot = { src: string; w: number; h: number; caption: Record<Lang, string> };
 
 export const SHOTS: Record<string, Shot> = {
-  deals: { src: '/screens/deals.webp', w: 1470, h: 614, caption: { az: 'Real ekran: satış boru xətti və sövdələşmələr', ru: 'Реальный экран: воронка и сделки', en: 'Real screen: pipeline and deals' } },
-  inbox: { src: '/screens/inbox.webp', w: 1470, h: 686, caption: { az: 'Real ekran: Gələn qutusu, WhatsApp söhbəti və lid kartı', ru: 'Реальный экран: Inbox, диалог WhatsApp и карточка лида', en: 'Real screen: inbox, a WhatsApp chat and the lead card' } },
-  deal: { src: '/screens/deal.webp', w: 1568, h: 690, caption: { az: 'Real ekran: sövdələşmə kartı və AI proqnozu', ru: 'Реальный экран: карточка сделки и AI-прогноз', en: 'Real screen: deal card and AI forecast' } },
-  forecast: { src: '/screens/forecast.webp', w: 1470, h: 598, caption: { az: 'Real ekran: satış proqnozu və kvotalar', ru: 'Реальный экран: прогноз продаж и квоты', en: 'Real screen: sales forecast and quotas' } },
-  leads: { src: '/screens/leads.webp', w: 1470, h: 596, caption: { az: 'Real ekran: lid analitikası', ru: 'Реальный экран: аналитика лидов', en: 'Real screen: lead analytics' } },
-  contract: { src: '/screens/contract.webp', w: 1470, h: 686, caption: { az: 'Real ekran: müqavilə kartı və Advisor riski', ru: 'Реальный экран: карточка договора и риск от Advisor', en: 'Real screen: contract card and Advisor risk' } },
-  invoices: { src: '/screens/invoices.webp', w: 1568, h: 701, caption: { az: 'Real ekran: hesab-fakturalar', ru: 'Реальный экран: счета', en: 'Real screen: invoices' } },
-  routes: { src: '/screens/routes.webp', w: 1568, h: 701, caption: { az: 'Real ekran: marşrut təqvimi', ru: 'Реальный экран: календарь маршрутов', en: 'Real screen: route calendar' } },
-  map: { src: '/screens/map.webp', w: 1568, h: 701, caption: { az: 'Real ekran: canlı xəritə sahə komandası üçün', ru: 'Реальный экран: живая карта полевой команды', en: 'Real screen: live map of the field team' } },
-  agent: { src: '/screens/agent.webp', w: 1568, h: 701, caption: { az: 'Real ekran: dəstək agentinin masaüstü, SLA və KPI', ru: 'Реальный экран: рабочий стол агента поддержки, SLA и KPI', en: 'Real screen: support agent desktop, SLA and KPI' } },
-  sla: { src: '/screens/sla.webp', w: 1568, h: 701, caption: { az: 'Real ekran: SLA siyasətləri', ru: 'Реальный экран: политики SLA', en: 'Real screen: SLA policies' } },
-  kb: { src: '/screens/kb.webp', w: 1568, h: 701, caption: { az: 'Real ekran: bilik bazası', ru: 'Реальный экран: база знаний', en: 'Real screen: knowledge base' } },
-  campaign: { src: '/screens/campaign.webp', w: 1470, h: 686, caption: { az: 'Real ekran: kampaniya analitikası', ru: 'Реальный экран: аналитика кампаний', en: 'Real screen: campaign analytics' } },
-  advisor: { src: '/screens/advisor.webp', w: 1470, h: 686, caption: { az: 'Real ekran: Da Vinci idarəetmə mərkəzi', ru: 'Реальный экран: центр управления Da Vinci', en: 'Real screen: Da Vinci control centre' } },
-  dashboard: { src: '/screens/dashboard.webp', w: 1470, h: 686, caption: { az: 'Real ekran: idarə paneli', ru: 'Реальный экран: панель управления', en: 'Real screen: dashboard' } },
+  deals: { src: '/screens/deals.webp', w: 1470, h: 614, caption: { az: 'Nümunə ekran: satış boru xətti və sövdələşmələr', ru: 'Пример экрана: воронка и сделки', en: 'Sample screen: pipeline and deals' } },
+  inbox: { src: '/screens/inbox.webp', w: 1470, h: 686, caption: { az: 'Nümunə ekran: Gələn qutusu, WhatsApp söhbəti və lid kartı', ru: 'Пример экрана: Inbox, диалог WhatsApp и карточка лида', en: 'Sample screen: inbox, a WhatsApp chat and the lead card' } },
+  deal: { src: '/screens/deal.webp', w: 1568, h: 690, caption: { az: 'Nümunə ekran: sövdələşmə kartı və AI proqnozu', ru: 'Пример экрана: карточка сделки и AI-прогноз', en: 'Sample screen: deal card and AI forecast' } },
+  forecast: { src: '/screens/forecast.webp', w: 1470, h: 598, caption: { az: 'Nümunə ekran: satış proqnozu və kvotalar', ru: 'Пример экрана: прогноз продаж и квоты', en: 'Sample screen: sales forecast and quotas' } },
+  leads: { src: '/screens/leads.webp', w: 1470, h: 596, caption: { az: 'Nümunə ekran: lid analitikası', ru: 'Пример экрана: аналитика лидов', en: 'Sample screen: lead analytics' } },
+  contract: { src: '/screens/contract.webp', w: 1470, h: 686, caption: { az: 'Nümunə ekran: müqavilə kartı və Advisor riski', ru: 'Пример экрана: карточка договора и риск от Advisor', en: 'Sample screen: contract card and Advisor risk' } },
+  invoices: { src: '/screens/invoices.webp', w: 1568, h: 701, caption: { az: 'Nümunə ekran: hesab-fakturalar', ru: 'Пример экрана: счета', en: 'Sample screen: invoices' } },
+  routes: { src: '/screens/routes.webp', w: 1568, h: 701, caption: { az: 'Nümunə ekran: marşrut təqvimi', ru: 'Пример экрана: календарь маршрутов', en: 'Sample screen: route calendar' } },
+  map: { src: '/screens/map.webp', w: 1568, h: 701, caption: { az: 'Nümunə ekran: canlı xəritə sahə komandası üçün', ru: 'Пример экрана: живая карта полевой команды', en: 'Sample screen: live map of the field team' } },
+  agent: { src: '/screens/agent.webp', w: 1568, h: 701, caption: { az: 'Nümunə ekran: dəstək agentinin masaüstü, SLA və KPI', ru: 'Пример экрана: рабочий стол агента поддержки, SLA и KPI', en: 'Sample screen: support agent desktop, SLA and KPI' } },
+  sla: { src: '/screens/sla.webp', w: 1568, h: 701, caption: { az: 'Nümunə ekran: SLA siyasətləri', ru: 'Пример экрана: политики SLA', en: 'Sample screen: SLA policies' } },
+  kb: { src: '/screens/kb.webp', w: 1568, h: 701, caption: { az: 'Nümunə ekran: bilik bazası', ru: 'Пример экрана: база знаний', en: 'Sample screen: knowledge base' } },
+  campaign: { src: '/screens/campaign.webp', w: 1470, h: 686, caption: { az: 'Nümunə ekran: kampaniya analitikası', ru: 'Пример экрана: аналитика кампаний', en: 'Sample screen: campaign analytics' } },
+  advisor: { src: '/screens/advisor.webp', w: 1470, h: 686, caption: { az: 'Nümunə ekran: Da Vinci idarəetmə mərkəzi', ru: 'Пример экрана: центр управления Da Vinci', en: 'Sample screen: Da Vinci control centre' } },
+  dashboard: { src: '/screens/dashboard.webp', w: 1470, h: 686, caption: { az: 'Nümunə ekran: idarə paneli', ru: 'Пример экрана: панель управления', en: 'Sample screen: dashboard' } },
 };
 
 /** Industry pages keep the illustrated scene: there are no audited screens of the industry modules yet. */
