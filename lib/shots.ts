@@ -22,6 +22,6 @@ export const SHOTS: Record<string, Shot> = {
 };
 
 /** Industry pages keep the illustrated scene: there are no audited screens of the industry modules yet. */
-export const SOLUTION_SHOT: Record<string, string> = { 'whatsapp-crm': 'inbox', 'sales-crm': 'deals', 'support-helpdesk-crm': 'agent', 'field-sales-crm': 'routes', 'contract-management': 'contract', 'invoicing-finance': 'invoices', 'marketing-automation': 'campaign', 'ai-crm': 'advisor' };
+export const SOLUTION_SHOT: Record<string, string> = { 'whatsapp-crm': 'inbox', 'sales-crm': 'deals', 'support-helpdesk-crm': 'agent', 'field-sales-crm': 'routes', 'contract-management': 'contract', 'invoicing-finance': 'invoices', 'ai-crm': 'advisor' };
 
 export const ARTICLE_SHOT: Record<string, string> = { 'what-is-crm': 'dashboard', 'how-to-choose-crm-azerbaijan': 'inbox', 'whatsapp-business-api-crm': 'inbox', 'what-is-sla': 'sla', 'sales-funnel-conversion': 'leads', 'field-sales-control': 'routes', 'crm-implementation-steps': 'deals', 'ai-in-crm': 'advisor', 'why-leads-get-lost': 'leads', 'contract-approval-speed': 'contract', 'receivables-reminders': 'invoices', 'nps-customer-feedback': 'campaign' };
