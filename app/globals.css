@@ -447,7 +447,7 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 @media (prefers-reduced-motion:reduce){.op-msg{animation:none}}
 
 /* ===== «Один день с LeadDrive» (components/marketing/OneDay.tsx): replaces the product map at the top of the home page ===== */
-.od,.od-index{--od-ink:#14181f;--od-muted:#5b6470;--od-line:#e6e8ec;--od-soft:#f4f5f7;--od-orange:#f65316;--od-orange-dark:#c43c08;--od-forest:#14402f;--od-deep:#0a231a;--od-peach:#ffe3d3;--od-mint:#dfeee6;--od-ok:#1d7a52;--od-ease:cubic-bezier(.16,1,.3,1);color:var(--od-ink)}
+.od,.od-index,.od-closing-wrap{--od-ink:#14181f;--od-muted:#5b6470;--od-line:#e6e8ec;--od-soft:#f4f5f7;--od-orange:#f65316;--od-orange-dark:#c43c08;--od-forest:#14402f;--od-deep:#0a231a;--od-peach:#ffe3d3;--od-mint:#dfeee6;--od-ok:#1d7a52;--od-ease:cubic-bezier(.16,1,.3,1);color:var(--od-ink)}
 .od{padding-top:20px;padding-bottom:96px}
 .od .section-heading>p{max-width:380px}
 .od-sample{color:var(--od-muted);font-size:13px;white-space:nowrap}
@@ -582,7 +582,7 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 .od-debt .tr i{display:block;height:100%;background:var(--od-orange);width:100%;transition:width 1.2s var(--od-ease)}
 .od-debt.paid .tr i{width:0}
 
-.od-index{padding-top:84px;padding-bottom:104px;border-top:1px solid var(--od-line)}
+.od-index{padding-top:84px;border-top:1px solid var(--od-line)}
 .od-index h2{font-weight:600;font-size:clamp(30px,3vw,44px);letter-spacing:-.03em;line-height:1.08}
 .od-index-intro{margin:12px 0 40px;color:var(--od-muted);max-width:62ch;font-size:16px}
 .od-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px}
@@ -596,9 +596,13 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 .od-grp li a:hover b svg{transform:translateX(3px);color:var(--od-orange)}
 .od-grp li a span{display:block;color:var(--od-muted);font-size:14px;line-height:1.45;margin-top:3px}
 .od-index-foot{margin-top:28px}
-.od-more{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--od-ink);font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px rgba(20,24,31,.18)}
+.od-more{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--od-ink);font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1px rgba(20,24,31,.18)}
 .od-more:hover{background:var(--od-soft)}
-.od-closing{margin-top:48px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 32px;border-radius:24px;background:var(--od-forest);color:#fff}
+.od-more svg{transition:transform .25s var(--od-ease)}
+.od-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.od-closing-wrap{padding-top:48px;padding-bottom:104px}
+#od-map:not([hidden])+.od-closing-wrap{padding-top:0}
+.od-closing{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:28px 32px;border-radius:24px;background:var(--od-forest);color:#fff}
 .od-closing p{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.35;max-width:36ch}
 .od-closing p span{display:block;font-weight:400;font-size:15px;color:#cfe0d7;margin-top:4px;letter-spacing:0}
 
@@ -623,7 +627,8 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
   .od-cap p{font-size:15px}
   .od-cap .od-btn{margin-top:14px;height:46px}
   .od-rail-foot{display:none}
-  .od-index{padding-top:56px;padding-bottom:72px}
+  .od-index{padding-top:56px}
+  .od-closing-wrap{padding-top:36px;padding-bottom:72px}
   .od-closing{display:block;padding:24px 22px}
   .od-closing .od-btn{margin-top:18px}
   .od-map{min-height:200px}

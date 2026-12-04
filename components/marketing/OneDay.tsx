@@ -10,7 +10,7 @@
  * winner and birthday points that never fired (leaddrive-site#61).
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ArrowRight, CalendarDays, CreditCard, FileText, MapPin, MessageCircle, Mic, Phone } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronDown, CreditCard, FileText, MapPin, MessageCircle, Mic, Phone } from 'lucide-react';
 import { TypedH2 } from './Typewriter';
 import { PRODUCT_LINEUP, publicDomains, type Lang } from '@/lib/product-map';
 import { solutionPath } from '@/lib/solutions';
@@ -297,7 +297,7 @@ export function OneDay({ lang, demoHref, children }: { lang: Lang; demoHref: str
     return () => clearTimeout(id);
   }, [playing, cur]);
 
-  // The detailed map lives folded below the index; every link that points into it opens it.
+  // The detailed map lives folded right under the index; every link that points into it opens it.
   useEffect(() => {
     const apply = () => {
       if (!MAP_HASH(window.location.hash)) return;
@@ -308,6 +308,13 @@ export function OneDay({ lang, demoHref, children }: { lang: Lang; demoHref: str
     window.addEventListener('hashchange', apply);
     return () => window.removeEventListener('hashchange', apply);
   }, []);
+
+  // Open the detailed map right under the button and take the reader to it; closing leaves the button where it is.
+  const toggleMap = () => {
+    const open = !mapOpen;
+    setMapOpen(open);
+    if (open) requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('product-map')?.scrollIntoView({ block: 'start', behavior: reduce.current ? 'instant' : 'smooth' })));
+  };
 
   const pick = (i: number) => {
     setPlaying(false); setCur(i); setRun((r) => r + 1);
@@ -392,14 +399,16 @@ export function OneDay({ lang, demoHref, children }: { lang: Lang; demoHref: str
           ))}
         </div>
         <div className="od-index-foot">
-          <button type="button" className="od-more" aria-expanded={mapOpen} aria-controls="od-map" onClick={() => setMapOpen((o) => !o)}>{mapOpen ? COPY.hide[lang] : COPY.details(domains)[lang]}</button>
+          <button type="button" className="od-more" aria-expanded={mapOpen} aria-controls="od-map" onClick={toggleMap}>{mapOpen ? COPY.hide[lang] : COPY.details(domains)[lang]}<ChevronDown size={18} aria-hidden="true" /></button>
         </div>
+      </section>
+      <div id="od-map" hidden={!mapOpen}>{children}</div>
+      <div className="od-closing-wrap wrap">
         <div className="od-closing">
           <p>{COPY.close1[lang]}<span>{COPY.close2[lang]}</span></p>
           <a className="od-btn main" href={demoHref}>{COPY.demo[lang]}</a>
         </div>
-      </section>
-      <div id="od-map" hidden={!mapOpen}>{children}</div>
+      </div>
     </>
   );
 }
