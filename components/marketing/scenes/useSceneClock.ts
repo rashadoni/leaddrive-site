@@ -1,0 +1,53 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+/**
+ * One looping clock for a live hero scene. The scene draws itself from `t` (ms into the loop), so the
+ * server render, the reduced-motion view and every frame come from the same function.
+ * - `still` is the moment shown before JavaScript runs and when the visitor turned animation off:
+ *   pick a moment where the whole story is visible.
+ * - The clock only runs while the scene is on screen, the pointer is not on it and it is not paused.
+ */
+export function useSceneClock(total: number, still: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [t, setT] = useState(still);
+  const [stopped, setStopped] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const stoppedRef = useRef(false);
+  const hover = useRef(false);
+  const visible = useRef(true);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setReduced(true);
+      return;
+    }
+    let raf = 0;
+    let last = performance.now();
+    let acc = 0;
+    setT(0);
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.1 });
+    if (ref.current) io.observe(ref.current);
+    const tick = (now: number) => {
+      const dt = Math.max(0, Math.min(now - last, 100));
+      last = now;
+      if (visible.current && !hover.current && !stoppedRef.current) {
+        acc = (acc + dt) % total;
+        setT(acc);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); io.disconnect(); };
+  }, [total]);
+
+  const toggle = () => { stoppedRef.current = !stoppedRef.current; setStopped(stoppedRef.current); };
+  const bind = { onMouseEnter: () => { hover.current = true; }, onMouseLeave: () => { hover.current = false; } };
+  return { ref, t, stopped: stopped || reduced, reduced, toggle, bind };
+}
+
+/** 0→1 progress of `t` between `a` and `b`, clamped. */
+export const span = (t: number, a: number, b: number) => (t <= a ? 0 : t >= b ? 1 : (t - a) / (b - a));
+/** Smooth start and stop. */
+export const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);

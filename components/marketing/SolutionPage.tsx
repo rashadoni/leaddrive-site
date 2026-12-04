@@ -12,6 +12,7 @@ import { ICONS } from './ProductMap';
 import { SHOTS, SOLUTION_SHOT } from '@/lib/shots';
 import { Scene } from './Pains';
 import { FieldAppBlock } from './FieldAppBlock';
+import { LIVE_BY_SLUG, LiveScene } from './scenes/LiveScene';
 
 const COPY = {
   ru: { home: 'Главная', pains: 'Что болит сегодня', painsSub: 'Три ситуации, с которыми к нам приходят чаще всего.', modules: 'Какие модули это закрывают', modulesSub: 'Экраны CRM, которые вы увидите на демо.', map: 'Смотреть на карте продукта', faq: 'Вопросы по этому решению', more: 'Другие решения', demo: 'Показать на демо', industry: 'Отраслевой раздел', all: 'Все решения' },
@@ -43,7 +44,8 @@ export function SolutionPage({ solution: s, lang }: { solution: Solution; lang: 
   const industry = s.industryId ? INDUSTRIES.find((i) => i.id === s.industryId) : undefined;
   const mods = s.moduleIds.map((id) => MODULES.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m && m.status === 'confirmed');
   const scene = SCENE_BY_SLUG[s.slug] ?? SCENE_BY_DOMAIN[s.domainId];
-  const shot = SOLUTION_SHOT[s.slug] ? SHOTS[SOLUTION_SHOT[s.slug]] : undefined;
+  const live = LIVE_BY_SLUG[s.slug];
+  const shot = !live && SOLUTION_SHOT[s.slug] ? SHOTS[SOLUTION_SHOT[s.slug]] : undefined;
   const others = SOLUTIONS.filter((x) => x.slug !== s.slug);
   const go = (l: Lang) => { window.location.href = solutionPath(l, s.slug); };
   return (
@@ -52,15 +54,15 @@ export function SolutionPage({ solution: s, lang }: { solution: Solution; lang: 
       <Header t={t} lang={lang} setLang={go} onModuleSelect={() => { window.location.href = `${base}#possibilities`; }} base={base} langHref={(l) => solutionPath(l, s.slug)} />
       <main>
         <section className={`sol-hero ${shot ? 'has-shot' : ''}`}>
-          <div className="wrap sol-hero-grid">
+          <div className={`wrap sol-hero-grid ${live ? 'is-live' : ''}`}>
             <div>
               <nav className="sol-crumbs" aria-label="Breadcrumb"><a href={base}>{w.home}</a><span>/</span><a href={hubPath(lang)}>{SOLUTION_LABEL[lang]}</a>{domain && <><span>/</span><a href={`${base}#map-${domain.id}`}>{domain.title[lang]}</a></>}</nav>
               <h1>{c.h1}<br /><em>{c.h2}</em></h1>
               <p className="sol-intro">{c.intro}</p>
               <div className="sol-actions"><Cta>{w.demo}</Cta><a className="text-link" href={`${base}#product-map`}>{w.map}<ArrowUpRight size={20} /></a></div>
             </div>
-            <div className={`sol-visual ${shot ? 'sol-visual-shot' : ''}`}>
-              {shot ? (
+            <div className={`sol-visual ${shot ? 'sol-visual-shot' : ''} ${live ? 'sol-visual-live' : ''}`}>
+              {live ? <LiveScene kind={live.kind} variant={live.variant} lang={lang} /> : shot ? (
                 <figure className="sol-shot"><div className="shot-frame"><span className="shot-dots" aria-hidden="true"><i /><i /><i /></span><img src={shot.src} width={shot.w} height={shot.h} alt={shot.caption[lang]} fetchPriority="high" decoding="async" /></div><figcaption>{shot.caption[lang]}</figcaption></figure>
               ) : scene ? <Scene kind={scene} lang={lang} /> : (
                 <div className="mini mini-support"><div className="mini-head">LeadDrive<em>AI</em></div>{mods.slice(0, 3).map((m) => (<div className="mini-line" key={m.id}><span className="ok" />{m.title[lang]}</div>))}</div>

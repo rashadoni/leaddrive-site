@@ -1,0 +1,16 @@
+/* Live hero scenes on solution pages: shared frame and footer. Each scene keeps its own file next to this one. */
+.ls{position:relative;width:100%}
+.ls-foot{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:13px;color:#5b6470}
+.ls-steps{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.ls-steps li{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#f4f5f7;color:#5b6470;transition:background .3s,color .3s}
+.ls-steps li.done{color:#14181f}
+.ls-steps li.on{background:#14181f;color:#fff}
+.ls-note{margin-left:auto;font-size:12.5px;white-space:nowrap}
+.ls-pp{width:38px;height:38px;border-radius:50%;border:1px solid #e6e8ec;background:#fff;color:#14181f;cursor:pointer;display:grid;place-items:center;flex:none}
+.ls-pp:hover{border-color:#14181f}
+.ls-pp:focus-visible{outline:2px solid #f65316;outline-offset:2px}
+.sol-hero-grid.is-live{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,4vw,64px)}
+.sol-visual.sol-visual-live{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.sol-visual-live .sol-industry{position:static;display:inline-block;margin-top:10px}
+@media(max-width:960px){.sol-hero-grid.is-live{grid-template-columns:1fr}}
+@media(max-width:560px){.ls-steps{display:none}.ls-note{margin-left:0;white-space:normal}.ls-foot{justify-content:space-between}}
