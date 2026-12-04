@@ -31,6 +31,17 @@ for (const m of live.matchAll(/<span data-mod-count>(\d+)<\/span>/g)) {
   if (Number(m[1]) !== tiles.length) problems.push(`presentation shows ${m[1]} modules before its script runs, but its map has ${tiles.length}`);
 }
 
+// The home page's module index (components/marketing/OneDay.tsx) lists the lineup by the same keys.
+const oneDay = readFileSync(new URL('../components/marketing/OneDay.tsx', import.meta.url), 'utf8');
+const grouped = [...oneDay.matchAll(/live: \[([^\]]*)\] \}/g)].flatMap((m) => [...m[1].matchAll(/'([a-z]+)'/g)].map((x) => x[1]));
+const indexed = new Set([...oneDay.matchAll(/^  ([a-z]+): \{ name: /gm)].map((m) => m[1]));
+if (!grouped.length) problems.push('OneDay.tsx: no GROUPS in the module index');
+for (const key of b.keys()) {
+  if (!grouped.includes(key)) problems.push(`PRODUCT_LINEUP entry "${b.get(key)}" (${key}) is in no group of the home page index (OneDay.tsx GROUPS)`);
+  if (!indexed.has(key)) problems.push(`PRODUCT_LINEUP entry "${b.get(key)}" (${key}) has no line in the home page index (OneDay.tsx INDEX)`);
+}
+for (const key of grouped) if (!b.has(key)) problems.push(`the home page index lists "${key}", which is not in PRODUCT_LINEUP`);
+
 if (problems.length) fail(problems.join('\n'));
 console.log(`lineup: ${tiles.length} modules, the presentation and the site agree`);
 
