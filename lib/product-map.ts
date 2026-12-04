@@ -220,7 +220,7 @@ export const TRUST: { id: string; title: Localized; items: Localized[] }[] = [
 export const PRODUCT_LINEUP: { live: string; name: string; separate?: true }[] = [
   { live: 'satis', name: 'Satış' }, { live: 'muqavile', name: 'Müqavilələr' }, { live: 'gorus', name: 'Görüşlər' },
   { live: 'maliyye', name: 'Maliyyə' }, { live: 'loyalliq', name: 'Loyallıq' },
-  { live: 'omni', name: 'Omni-Channel' }, { live: 'zeng', name: 'AI Zəng Mərkəzi' }, { live: 'destek', name: 'AI Help Desk' },
+  { live: 'omni', name: 'Omni-Channel' }, { live: 'zeng', name: 'AI Zəng Mərkəzi' }, { live: 'destek', name: 'Service Desk' },
   { live: 'brend', name: 'Brend monitorinqi' }, { live: 'marketinq', name: 'Marketinq' },
   { live: 'lovhe', name: 'Tapşırıqlar' }, { live: 'sahe', name: 'Sahə satışı' }, { live: 'tabel', name: 'İş vaxtı uçotu' },
   { live: 'analitika', name: 'Analitika' },
