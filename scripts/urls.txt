@@ -7,6 +7,9 @@ https://leaddrivecrm.org/en/solutions
 https://leaddrivecrm.org/solutions/whatsapp-crm
 https://leaddrivecrm.org/ru/solutions/whatsapp-crm
 https://leaddrivecrm.org/en/solutions/whatsapp-crm
+https://leaddrivecrm.org/solutions/online-booking
+https://leaddrivecrm.org/ru/solutions/online-booking
+https://leaddrivecrm.org/en/solutions/online-booking
 https://leaddrivecrm.org/solutions/sales-crm
 https://leaddrivecrm.org/ru/solutions/sales-crm
 https://leaddrivecrm.org/en/solutions/sales-crm
@@ -43,6 +46,9 @@ https://leaddrivecrm.org/en/solutions/crm-for-media
 https://leaddrivecrm.org/solutions/crm-for-utilities
 https://leaddrivecrm.org/ru/solutions/crm-for-utilities
 https://leaddrivecrm.org/en/solutions/crm-for-utilities
+https://leaddrivecrm.org/solutions/crm-for-distribution
+https://leaddrivecrm.org/ru/solutions/crm-for-distribution
+https://leaddrivecrm.org/en/solutions/crm-for-distribution
 https://leaddrivecrm.org/compare/leaddrive-vs-bitrix24
 https://leaddrivecrm.org/ru/compare/leaddrive-vs-bitrix24
 https://leaddrivecrm.org/en/compare/leaddrive-vs-bitrix24

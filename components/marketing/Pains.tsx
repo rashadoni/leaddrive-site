@@ -15,9 +15,9 @@ const COPY = {
 } as const;
 
 const SCENE: Record<Lang, Record<string, string>> = {
-  az: { s0: 'dəq', s1: 'Qiyməti deyə bilərsiniz?', s2: 'cavabsız', s3: 'AI qaralama', s4: 'Zəng növbəsi', s5: 'Leyla — geri zəng', s6: 'Rauf — təklif', s7: 'Tapşırıq yaradıldı: 2 gün', s8: 'Hüquqşünas', s9: 'Maliyyə', s10: 'Rəhbər', s11: 'İmza', s12: 'Əməkdaşlıq şərtləri', s13: 'Uzadılma: 30 gün', s14: 'Gecikir', s15: 'Xatırlatma göndərildi', s16: 'Gəlirlilik: müştəri üzrə', s17: 'Fotohesabat təsdiqləndi', s18: 'L2-yə eskalasiya', s19: 'Makro: sürətli bağlama', s20: 'Bilik bazası: 22 məqalə' },
-  ru: { s0: 'мин', s1: 'Подскажите цену?', s2: 'без ответа', s3: 'AI-черновик', s4: 'Очередь звонков', s5: 'Лейла — перезвонить', s6: 'Рауф — предложение', s7: 'Задача создана: срок 2 дня', s8: 'Юрист', s9: 'Финансы', s10: 'Руководитель', s11: 'Подпись', s12: 'Условия сотрудничества', s13: 'Продление через 30 дней', s14: 'Просрочен', s15: 'Напоминание отправлено', s16: 'Рентабельность: по клиенту', s17: 'Фотоотчёт подтверждён', s18: 'Эскалация на L2', s19: 'Макрос: быстрое закрытие', s20: 'База знаний: 22 статьи' },
-  en: { s0: 'min', s1: 'Could you tell me the price?', s2: 'unanswered', s3: 'AI draft', s4: 'Call queue', s5: 'Leyla — call back', s6: 'Rauf — proposal', s7: 'Task created: due in 2 days', s8: 'Legal', s9: 'Finance', s10: 'Head', s11: 'Signature', s12: 'Terms of cooperation', s13: 'Renewal in 30 days', s14: 'Overdue', s15: 'Reminder sent', s16: 'Profitability: per customer', s17: 'Photo report approved', s18: 'Escalated to L2', s19: 'Macro: quick close', s20: 'Knowledge base: 22 articles' },
+  az: { s0: 'dəq', s1: 'Qiyməti deyə bilərsiniz?', s2: 'cavabsız', s3: 'AI qaralama', s4: 'Zəng növbəsi', s5: 'Leyla — geri zəng', s6: 'Rauf — təklif', s7: 'Tapşırıq yaradıldı: 2 gün', s8: 'Hüquqşünas', s9: 'Maliyyə', s10: 'Rəhbər', s11: 'İmza', s12: 'Əməkdaşlıq şərtləri', s13: 'Uzadılma: 30 gün', s14: 'Gecikir', s15: 'Xatırlatma göndərildi', s16: 'Gəlirlilik: müştəri üzrə', s17: 'Fotohesabat təsdiqləndi', s18: 'L2-yə eskalasiya', s19: 'Makro: sürətli bağlama', s20: 'Bilik bazası: 22 məqalə', s21: 'Sabah manikür üçün yer var?', s22: 'Yazıldınız: sabah, 11:00', s23: 'Gələn zəng · sifariş', s24: 'qutu', s25: 'Təsdiqləndi — 1C-yə göndərildi' },
+  ru: { s0: 'мин', s1: 'Подскажите цену?', s2: 'без ответа', s3: 'AI-черновик', s4: 'Очередь звонков', s5: 'Лейла — перезвонить', s6: 'Рауф — предложение', s7: 'Задача создана: срок 2 дня', s8: 'Юрист', s9: 'Финансы', s10: 'Руководитель', s11: 'Подпись', s12: 'Условия сотрудничества', s13: 'Продление через 30 дней', s14: 'Просрочен', s15: 'Напоминание отправлено', s16: 'Рентабельность: по клиенту', s17: 'Фотоотчёт подтверждён', s18: 'Эскалация на L2', s19: 'Макрос: быстрое закрытие', s20: 'База знаний: 22 статьи', s21: 'На завтра есть место на маникюр?', s22: 'Вы записаны: завтра, 11:00', s23: 'Входящий звонок · заказ', s24: 'кор.', s25: 'Подтверждён — отправлен в 1С' },
+  en: { s0: 'min', s1: 'Could you tell me the price?', s2: 'unanswered', s3: 'AI draft', s4: 'Call queue', s5: 'Leyla — call back', s6: 'Rauf — proposal', s7: 'Task created: due in 2 days', s8: 'Legal', s9: 'Finance', s10: 'Head', s11: 'Signature', s12: 'Terms of cooperation', s13: 'Renewal in 30 days', s14: 'Overdue', s15: 'Reminder sent', s16: 'Profitability: per customer', s17: 'Photo report approved', s18: 'Escalated to L2', s19: 'Macro: quick close', s20: 'Knowledge base: 22 articles', s21: 'Any slot for a manicure tomorrow?', s22: 'Booked: tomorrow, 11:00', s23: 'Incoming call · order', s24: 'boxes', s25: 'Confirmed — sent to 1C' },
 };
 
 /** Small CSS-only scenes. Copy inside is illustrative, values are not real CRM data. */
@@ -73,6 +73,24 @@ export function Scene({ kind, lang }: { kind: SceneKind; lang: Lang }) {
           <div className="mini-line"><span className="ok" />{w.s18}</div>
           <div className="mini-line"><span className="ok" />{w.s19}</div>
           <div className="mini-line muted">{w.s20}</div>
+        </div>
+      );
+    case 'booking':
+      return (
+        <div className="mini mini-booking" aria-hidden="true">
+          <div className="mini-row"><span className="dot wa" /><b>WhatsApp</b><em>1 {w.s0}</em></div>
+          <div className="mini-bubble">{w.s21}</div>
+          <div className="mini-steps"><span>10:00</span><span className="now">11:00</span><span>14:00</span><span>16:00</span></div>
+          <div className="mini-task"><Check size={12} />{w.s22}</div>
+        </div>
+      );
+    case 'orders':
+      return (
+        <div className="mini mini-orders" aria-hidden="true">
+          <div className="mini-head"><Phone size={13} />{w.s23}<em>AI</em></div>
+          <div className="mini-line"><span className="ok" />Ketonal gel<i>10 {w.s24}</i></div>
+          <div className="mini-line"><span className="ok" />Mezim forte<i>5 {w.s24}</i></div>
+          <div className="mini-task"><Check size={12} />{w.s25}</div>
         </div>
       );
   }

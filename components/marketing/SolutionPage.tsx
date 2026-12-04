@@ -19,7 +19,8 @@ const COPY = {
   en: { home: 'Home', pains: 'What hurts today', painsSub: 'The three situations people most often come to us with.', modules: 'Which modules close it', modulesSub: 'CRM screens you will see on the demo.', map: 'See on the product map', faq: 'Questions about this solution', more: 'Other solutions', demo: 'Show on a demo', industry: 'Industry section', all: 'All solutions' },
 } as const;
 
-const SCENE_BY_DOMAIN: Record<string, SceneKind> = { omni: 'inbox', sales: 'calls', contracts: 'contract', finance: 'invoice', field: 'field', support: 'support' };
+const SCENE_BY_DOMAIN: Record<string, SceneKind> = { omni: 'inbox', sales: 'calls', contracts: 'contract', finance: 'invoice', field: 'field', support: 'support', booking: 'booking' };
+const SCENE_BY_SLUG: Record<string, SceneKind> = { 'crm-for-distribution': 'orders' };
 
 export const shortTitle = (s: Solution, lang: Lang) => s.copy[lang].h1.replace(/[:：]\s*$/, '');
 
@@ -41,7 +42,7 @@ export function SolutionPage({ solution: s, lang }: { solution: Solution; lang: 
   const domain = DOMAINS.find((d) => d.id === s.domainId);
   const industry = s.industryId ? INDUSTRIES.find((i) => i.id === s.industryId) : undefined;
   const mods = s.moduleIds.map((id) => MODULES.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m && m.status === 'confirmed');
-  const scene = SCENE_BY_DOMAIN[s.domainId];
+  const scene = SCENE_BY_SLUG[s.slug] ?? SCENE_BY_DOMAIN[s.domainId];
   const shot = SOLUTION_SHOT[s.slug] ? SHOTS[SOLUTION_SHOT[s.slug]] : undefined;
   const others = SOLUTIONS.filter((x) => x.slug !== s.slug);
   const go = (l: Lang) => { window.location.href = solutionPath(l, s.slug); };
