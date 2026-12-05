@@ -1,300 +1,412 @@
 /**
- * One small looping picture per module of the home page index: what the module does, in miniature.
- * Owner, 2026-12-05: «сделай их интерактивными… мини-анимации, которые давали понять, о чём этот модуль».
+ * One small looping picture per module of the home page index: what the module does, as a little
+ * isometric diorama on its own platform.
+ * Owner, 2026-12-05: «мини-анимации, которые давали понять, о чём этот модуль», then on the first flat
+ * version: «миниатюры какие-то не привлекательные и фон у них неудачный… может без фона… трёхмерно».
  *
  * Rules (modules.css has the keyframes):
- * - viewBox 240×150, drawn with made-up names and figures; no words that need translating.
- * - The markup is the FINISHED picture. `s1`…`s6` make a part arrive in turn, `u2`…`u5` show a part only
- *   until that turn; with animation off (reduced motion) the finished picture is what stays.
- * - The base of every picture stands still: a board with deals, a feed with conversations. Only the new
- *   thing arrives, so a tile caught at any moment of its loop is not half empty.
+ * - The drawing is 240×164, the frame shows its middle (viewBox 28 8 184 150). The ground is a 92×92 square; `pt(x, y, z)` puts a ground point on the screen
+ *   (x runs down-right, y down-left, z up). Draw back to front: smaller x + y first.
+ * - No coloured backdrop: the picture stands on the white tile. Made-up figures, no words to translate.
+ * - The markup is the FINISHED picture. `s1`…`s6` drop a part in turn, `u2`…`u5` show a part only until
+ *   that turn; with animation off (reduced motion) the finished picture is what stays.
+ * - The base of every picture stands still. Only the new thing arrives, so a tile caught at any moment
+ *   of its loop is not half empty.
+ * - Never put an animated class on `Top` / `FaceL` / `FaceR`: CSS transform would replace their matrix.
  * - Keys are PRODUCT_LINEUP.live; scripts/check-lineup.mjs fails the build when a module has no picture.
  */
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
-const INK = '#14181f', MU = '#8a93a0', LINE = '#e1e4e9', OR = '#f65316', OK = '#1d7a55', BLUE = '#2f6fde', RED = '#d6453d';
+const C = 0.866, K = 0.5, OX = 120, OY = 48;
+const n2 = (v: number) => +v.toFixed(2);
+const pt = (x: number, y: number, z = 0): [number, number] => [n2(OX + (x - y) * C), n2(OY + (x + y) * K - z)];
+const poly = (a: [number, number][]) => a.map((p) => p.join(',')).join(' ');
 
-const Card = (p: { x: number; y: number; w: number; h: number; stroke?: string; fill?: string; r?: number; className?: string }) => (
-  <rect x={p.x} y={p.y} width={p.w} height={p.h} rx={p.r ?? 6} fill={p.fill ?? '#fff'} stroke={p.stroke ?? LINE} className={p.className} />
-);
-const Tick = ({ x, y, s = 1, c = OK, className }: { x: number; y: number; s?: number; c?: string; className?: string }) => (
-  <g className={className}><circle cx={x} cy={y} r={7 * s} fill={c} /><path d={`M${x - 3 * s} ${y}l${2.2 * s} ${2.4 * s} ${4 * s}-${4.6 * s}`} fill="none" stroke="#fff" strokeWidth={1.6 * s} strokeLinecap="round" strokeLinejoin="round" /></g>
-);
-const Svg = ({ children }: { children: ReactNode }) => <svg className="mm" viewBox="0 0 240 150" aria-hidden="true" focusable="false">{children}</svg>;
+type Tone = { t: string; l: string; r: string };
+const mix = (a: string, b: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+/** Three faces of one colour: lit top, own colour on the left, shaded right. */
+const tone = (c: string): Tone => ({ t: mix(c, '#ffffff', 0.24), l: c, r: mix(c, '#0b0f16', 0.2) });
 
-/** A deal card of the sales board. */
-const Deal = ({ x, y, name, sum }: { x: number; y: number; name: string; sum: string }) => (
-  <g><Card x={x} y={y} w={64} h={24} r={5} /><text x={x + 6} y={y + 10}>{name}</text><text x={x + 6} y={y + 19} className="mu">{sum}</text></g>
+const INK = '#14181f', ORANGE = '#f65316', GREEN = '#22a672', BLUE = '#3676e8', RED = '#ea4f49', LINE = '#c5cbd4';
+const WH: Tone = { t: '#ffffff', l: '#e6e9ef', r: '#d3d8e0' };
+const GR: Tone = { t: '#e9ecf1', l: '#d3d8e0', r: '#bfc6d0' };
+const PL: Tone = { t: '#e7ebf2', l: '#cdd4de', r: '#b9c2ce' };
+const NK: Tone = { t: '#394150', l: '#1c212b', r: '#10141a' };
+const OR = tone(ORANGE), GN = tone(GREEN), BL = tone(BLUE);
+const YL = tone('#f3b432'), VI = tone('#775fee'), TN = tone('#ddb37c'), LD: Tone = { t: '#dff0e1', l: '#c2dcc7', r: '#abccb2' };
+
+type Part = { className?: string; style?: CSSProperties };
+
+const Box = ({ x, y, z = 0, w, d, h, c, className, style, flat }: { x: number; y: number; z?: number; w: number; d: number; h: number; c: Tone; flat?: boolean } & Part) => (
+  <g className={className} style={style} strokeWidth={1.3} strokeLinejoin="round">
+    {!flat && z === 0 && h >= 2 && <polygon points={poly([pt(x + 3, y + d), pt(x + w + 3.5, y + d + 3.5), pt(x + w + 3.5, y + 3.5), pt(x + w, y)])} fill={INK} opacity={0.1} stroke="none" />}
+    <polygon points={poly([pt(x, y + d, z + h), pt(x + w, y + d, z + h), pt(x + w, y + d, z), pt(x, y + d, z)])} fill={c.l} stroke={c.l} />
+    <polygon points={poly([pt(x + w, y, z + h), pt(x + w, y + d, z + h), pt(x + w, y + d, z), pt(x + w, y, z)])} fill={c.r} stroke={c.r} />
+    <polygon points={poly([pt(x, y, z + h), pt(x + w, y, z + h), pt(x + w, y + d, z + h), pt(x, y + d, z + h)])} fill={c.t} stroke={c.t} />
+  </g>
 );
+
+const Cyl = ({ x, y, z = 0, r, h, c, className, style }: { x: number; y: number; z?: number; r: number; h: number; c: Tone } & Part) => {
+  const [cx, cy] = pt(x, y, z);
+  const rx = n2(r * 1.2247), ry = n2(r * 0.7071);
+  return (
+    <g className={className} style={style}>
+      {z === 0 && <ellipse cx={n2(cx + 2.6)} cy={n2(cy + 3)} rx={rx} ry={ry} fill={INK} opacity={0.1} />}
+      <path d={`M${n2(cx - rx)} ${cy - h}V${cy}A${rx} ${ry} 0 0 0 ${n2(cx + rx)} ${cy}V${cy - h}z`} fill={c.l} />
+      <path d={`M${n2(cx + rx * 0.2)} ${cy - h}H${n2(cx + rx)}V${cy}A${rx} ${ry} 0 0 1 ${n2(cx + rx * 0.2)} ${n2(cy + ry * 0.98)}z`} fill={c.r} />
+      <ellipse cx={cx} cy={cy - h} rx={rx} ry={ry} fill={c.t} />
+    </g>
+  );
+};
+
+/** Draw flat on a horizontal plane: local x runs down-right, local y down-left. */
+const Top = ({ x, y, z = 0, children }: { x: number; y: number; z?: number; children: ReactNode }) => {
+  const [px, py] = pt(x, y, z);
+  return <g transform={`matrix(${C} ${K} ${-C} ${K} ${px} ${py})`}>{children}</g>;
+};
+/** Draw on the left wall of a box: origin is its top-left corner (x, front y, top z). */
+const FaceL = ({ x, y, z, children }: { x: number; y: number; z: number; children: ReactNode }) => {
+  const [px, py] = pt(x, y, z);
+  return <g transform={`matrix(${C} ${K} 0 1 ${px} ${py})`}>{children}</g>;
+};
+/** Draw on the right wall of a box: origin is the top of its front edge (right x, front y, top z). */
+const FaceR = ({ x, y, z, children }: { x: number; y: number; z: number; children: ReactNode }) => {
+  const [px, py] = pt(x, y, z);
+  return <g transform={`matrix(${C} ${-K} 0 1 ${px} ${py})`}>{children}</g>;
+};
+
+/** A label that faces the viewer. */
+const Pill = ({ x, y, w, c, tc = '#fff', children, className, line }: { x: number; y: number; w: number; c: string; tc?: string; children: ReactNode; line?: boolean } & Part) => (
+  <g className={className}>
+    <rect x={x - w / 2} y={y + 2} width={w} height={16} rx={8} fill={INK} opacity={0.13} />
+    <rect x={x - w / 2} y={y} width={w} height={16} rx={8} fill={c} stroke={line ? '#d9dde3' : 'none'} />
+    <text x={x} y={y + 11} textAnchor="middle" fill={tc}>{children}</text>
+  </g>
+);
+/** A map pin standing on a ground point. */
+const Pin = ({ x, y, z = 0, c, label, className }: { x: number; y: number; z?: number; c: string; label?: string } & Part) => {
+  const [px, py] = pt(x, y, z);
+  return (
+    <g className={className}>
+      <ellipse cx={px} cy={py} rx={4} ry={2.3} fill={c} opacity={0.3} />
+      <path d={`M${px} ${py}v-10`} stroke={c} strokeWidth={2} strokeLinecap="round" />
+      <circle cx={px} cy={py - 15} r={6.4} fill={c} />
+      {label ? <text x={px} y={py - 12.4} textAnchor="middle" fill="#fff" className="sm">{label}</text> : <circle cx={px} cy={py - 15} r={2.2} fill="#fff" />}
+    </g>
+  );
+};
+/** A person, board-game style. */
+const Peg = ({ x, y, z = 0, c, className }: { x: number; y: number; z?: number; c: Tone } & Part) => {
+  const [px, py] = pt(x, y, z + 9);
+  return (
+    <g className={className}>
+      <Cyl x={x} y={y} z={z} r={4.2} h={9} c={c} />
+      <circle cx={px} cy={py - 5} r={4.8} fill={c.l} /><circle cx={px - 1.5} cy={py - 6.6} r={1.5} fill="#fff" opacity={0.55} />
+    </g>
+  );
+};
+/** A box that grows out of the ground: the part below the floor is clipped away. */
+const Rise = ({ id, x, y, w, d, h, c, by, delay = 0, className = 'mm-rise' }: { id: string; x: number; y: number; w: number; d: number; h: number; c: Tone; by: number; delay?: number; className?: string }) => {
+  const [lx, ly] = pt(x, y + d), [bx, bY] = pt(x + w, y + d), [rx, ry] = pt(x + w, y);
+  return (
+    <>
+      <clipPath id={id}><path d={`M${n2(lx - 1.2)} ${n2(ly + 0.4)}L${bx} ${bY + 1}L${n2(rx + 1.2)} ${n2(ry + 0.4)}V-80H${n2(lx - 1.2)}z`} /></clipPath>
+      <g clipPath={`url(#${id})`}>
+        <Box x={x} y={y} w={w} d={d} h={h} c={c} className={className} style={{ ['--h' as string]: `${by}px`, animationDelay: `calc(var(--mm-d, 0s) + ${delay}s)` } as CSSProperties} />
+      </g>
+    </>
+  );
+};
+const later = (s: number): CSSProperties => ({ animationDelay: `calc(var(--mm-d, 0s) + ${s}s)` });
+
+const Svg = ({ children }: { children: ReactNode }) => (
+  <svg className="mm" viewBox="28 8 184 150" aria-hidden="true" focusable="false">
+    <ellipse cx={120} cy={147} rx={80} ry={10} fill={INK} opacity={0.08} />
+    <Box x={-3} y={-3} z={-7} w={98} d={98} h={7} c={PL} flat />
+    <Top x={2} y={2}><rect width={88} height={88} rx={3} fill="none" stroke="#fff" strokeWidth={1.3} /></Top>
+    {children}
+  </svg>
+);
+
+const CHANNELS = ['#25d366', '#ee2a7b', '#0a7cff', '#2aabee'];
 
 export const MINI: Record<string, ReactNode> = {
-  // Sales: a deal walks the pipeline and lands in «won»; the plan bar grows.
+  // Sales: a deal climbs the stages of the pipeline and is won on the top step.
   satis: <Svg>
-    {[14, 88, 162].map((x, i) => <g key={x}><text x={x + 1} y={17} className="mu">{['10%', '40%', '100%'][i]}</text><rect x={x} y={21} width={64} height={2.5} rx={1.2} fill={i === 2 ? OK : '#cdd2d9'} /></g>)}
-    <Deal x={14} y={30} name="«Xəzər»" sum="3 400" /><Deal x={14} y={58} name="«Qala»" sum="2 800" />
-    <Deal x={88} y={30} name="«Abşeron»" sum="12 800" />
-    <Deal x={162} y={30} name="«Sahil»" sum="9 650" />
-    <g className="mm-deal">
-      <rect x={162} y={58} width={64} height={24} rx={5} fill="#fff" stroke={OR} strokeWidth={1.4} />
-      <rect x={162} y={58} width={64} height={24} rx={5} fill="#f0f8f3" stroke={OK} strokeWidth={1.4} className="mm-won" />
-      <text x={168} y={68}>«Dəmir»</text><text x={168} y={77} className="mu">6 726</text>
-    </g>
-    <text x={226} y={100} textAnchor="end" fill={OK} className="s5 ok">+6 726</text>
-    <rect x={14} y={124} width={212} height={7} rx={3.5} fill="#dfe3e8" />
-    <rect x={14} y={124} width={115} height={7} rx={3.5} fill={OK} className="mm-plan" />
-    <text x={14} y={143} className="mu">25 650 → 32 376</text>
+    <Box x={6} y={26} w={24} d={42} h={8} c={tone('#a9c0f5')} /><Box x={10} y={30} z={8} w={14} d={10} h={3} c={WH} />
+    <Box x={34} y={26} w={24} d={42} h={20} c={tone('#7399ef')} /><Box x={38} y={30} z={20} w={14} d={10} h={3} c={WH} />
+    <Box x={62} y={26} w={24} d={42} h={32} c={BL} /><Box x={62} y={26} z={32} w={24} d={42} h={3} c={GN} /><Box x={66} y={30} z={35} w={14} d={10} h={3} c={WH} />
+    <g className="mm-hop"><Box x={68} y={52} z={35} w={12} d={12} h={8} c={OR} /><Box x={68} y={52} z={35} w={12} d={12} h={8} c={YL} className="mm-won" /></g>
+    <Pill x={180} y={26} w={48} c={GREEN} className="s5">+6 726</Pill>
   </Svg>,
 
-  // Purchasing: the deal asks suppliers, the best quote wins, the margin is known.
+  // Purchasing: the deal asks suppliers, the best quote wins, the goods and the margin are known.
   techizat: <Svg>
-    <Card x={12} y={40} w={70} h={58} />
-    <path d="M30 62l17-8 17 8v18l-17 8-17-8zM30 62l17 8 17-8M47 70v18" fill="none" stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />
-    <text x={47} y={52} textAnchor="middle" className="mu">12 ×</text>
-    <path d="M86 69h22" stroke={MU} strokeWidth={1.5} strokeDasharray="3 3" className="mm-dash" /><path d="M105 65l5 4-5 4" fill="none" stroke={MU} strokeWidth={1.5} strokeLinecap="round" />
-    {[['A', '4 480', ''], ['B', '3 950', 's2'], ['C', '4 200', '']].map(([n, p, c], i) => <g key={n} className={c}>
-      <Card x={116} y={22 + i * 32} w={112} h={26} r={6} />
-      <circle cx={130} cy={35 + i * 32} r={7} fill="#eef0f3" /><text x={130} y={38 + i * 32} textAnchor="middle">{n}</text>
-      <text x={220} y={38 + i * 32} textAnchor="end">{p}</text>
+    {[0, 1, 2].map((i) => <g key={i} className={i === 2 ? 's2' : undefined}>
+      <Box x={8} y={10 + i * 26} w={34} d={18} h={5} c={WH} />
+      <Top x={8} y={10 + i * 26} z={5}><circle cx={8} cy={9} r={3.6} fill={[BLUE, GREEN, '#f3b432'][i]} /><rect x={15} y={5.5} width={14} height={2.8} rx={1.4} fill={INK} /><rect x={15} y={10.5} width={9} height={2.4} rx={1.2} fill={LINE} /></Top>
+      {i === 1 && <g className="s4"><Box x={8} y={36} w={34} d={18} h={8} c={GN} /><Top x={8} y={36} z={8}><path d="M11 9l4 4.4 8-9" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" /></Top></g>}
     </g>)}
-    <rect x={116} y={54} width={112} height={26} rx={6} fill="none" stroke={OK} strokeWidth={1.6} className="s4" />
-    <Tick x={150} y={67} s={0.8} className="s4" />
-    <g className="s5"><rect x={150} y={120} width={78} height={20} rx={10} fill={OK} /><text x={189} y={133.5} textAnchor="middle" fill="#fff" className="wh">+18% ▲</text></g>
+    <Top x={0} y={0}><path d="M44 45H54" stroke="#aab2bd" strokeWidth={1.8} strokeDasharray="3 3" strokeLinecap="round" className="mm-dash" /></Top>
+    <Box x={56} y={30} w={30} d={30} h={24} c={TN} />
+    <Top x={56} y={30} z={24}><rect x={12} y={0} width={6} height={30} fill={TN.r} /></Top>
+    <FaceL x={56} y={60} z={24}><rect x={12} y={0} width={6} height={9} fill={mix(TN.l, '#0b0f16', 0.16)} /></FaceL>
+    <Pill x={180} y={26} w={44} c={GREEN} className="s5">+18%</Pill>
   </Svg>,
 
-  // Contracts: the document fills in, gets signed and sealed.
+  // Contracts: the document fills in, is signed and gets its seal.
   muqavile: <Svg>
-    <path d="M70 12h74l26 26v100H70z" fill="#fff" stroke={LINE} /><path d="M144 12v26h26" fill="#f4f5f7" stroke={LINE} />
-    <text x={82} y={32}>№ 2026-014</text>
-    {[46, 76, 86].map((y) => <rect key={y} x={82} y={y} width={y === 86 ? 52 : 76} height={2.4} rx={1.2} fill="#d5d9df" />)}
-    <rect x={82} y={54} width={76} height={13} rx={3} fill="#fff4ee" stroke="#ffd2bd" /><text x={86} y={63.5}>VÖEN 1500****41</text>
-    <rect x={82} y={94} width={50} height={13} rx={3} fill="#fff4ee" stroke="#ffd2bd" /><text x={86} y={103.5} className="s1">12 000 AZN</text>
-    <path d="M84 126c6-12 10-12 12-2s8-14 13-6 6 6 12-2 8 6 16 2" fill="none" stroke={BLUE} strokeWidth={1.8} strokeLinecap="round" pathLength={1} className="mm-sign" />
-    <rect x={82} y={130} width={60} height={1} fill="#c9ced6" />
-    <g className="s5"><circle cx={176} cy={112} r={17} fill="#fff" stroke={OK} strokeWidth={1.6} /><circle cx={176} cy={112} r={12.5} fill={OK} /><path d="M170 112l4.4 4.6 8-9" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" /></g>
-    <g className="s2"><rect x={14} y={58} width={46} height={30} rx={8} fill="#25d366" /><text x={37} y={72} textAnchor="middle" fill="#fff" className="wh">4 8 2 1</text><rect x={22} y={77} width={30} height={2} rx={1} fill="#ffffff90" /></g>
+    <Box x={66} y={4} w={10} d={24} h={22} c={VI} /><Box x={78} y={4} w={10} d={24} h={22} c={BL} />
+    <Box x={8} y={12} w={54} d={74} h={2.5} c={WH} />
+    <Top x={8} y={12} z={2.5}>
+      <rect x={6} y={7} width={24} height={3.6} rx={1.8} fill={INK} />
+      {[16, 22].map((y) => <rect key={y} x={6} y={y} width={42} height={2.2} rx={1.1} fill="#d5d9e0" />)}
+      <rect x={6} y={29} width={42} height={9} rx={2} fill="#fff1e9" stroke="#ffc9ae" strokeWidth={0.8} />
+      <rect x={9} y={32} width={26} height={3} rx={1.5} fill={ORANGE} className="s1" />
+      {[43, 49].map((y) => <rect key={y} x={6} y={y} width={y === 49 ? 30 : 42} height={2.2} rx={1.1} fill="#d5d9e0" />)}
+      <path d="M8 66c4-9 7-9 8-2s6-10 9-4 4 4 8-1 6 4 11 1" fill="none" stroke={BLUE} strokeWidth={2} strokeLinecap="round" pathLength={1} className="mm-sign" />
+      <rect x={6} y={68} width={30} height={0.9} fill={LINE} />
+      <g className="s5"><circle cx={44} cy={62} r={7} fill="none" stroke={GREEN} strokeWidth={1.8} /><path d="M40.6 62l2.6 2.9 4.6-5.4" fill="none" stroke={GREEN} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" /></g>
+    </Top>
+    <g className="mm-bob"><Cyl x={78} y={62} r={9} h={6} c={GN} /><Cyl x={78} y={62} z={6} r={4.4} h={12} c={NK} /><Cyl x={78} y={62} z={18} r={6} h={4} c={NK} /></g>
+    <Pill x={180} y={26} w={48} c="#25d366" className="s2">4 8 2 1</Pill>
   </Svg>,
 
-  // Bookings: the client picks a free slot, the reminder goes out.
+  // Bookings: the client picks a free slot in the calendar, the reminder goes out.
   gorus: <Svg>
-    <Card x={22} y={14} w={150} h={122} r={8} />
-    {['8', '9', '10', '11', '12'].map((d, i) => <text key={d} x={45 + i * 26} y={30} textAnchor="middle" className="mu">{d}</text>)}
-    {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => {
-      const busy = [[0, 0], [0, 2], [1, 1], [1, 4], [2, 0], [2, 2], [3, 1], [3, 3], [0, 4], [2, 4]].some(([a, b]) => a === r && b === c);
-      return <rect key={`${r}${c}`} x={34 + c * 26} y={38 + r * 23} width={22} height={18} rx={4} fill={busy ? '#e6e9ed' : '#fff'} stroke={busy ? '#e6e9ed' : '#d5dae0'} />;
+    <Box x={8} y={8} w={76} d={76} h={4} c={WH} /><Box x={8} y={8} z={4} w={76} d={12} h={2.5} c={OR} />
+    {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => {
+      const busy = [[0, 0], [0, 2], [1, 1], [2, 0], [2, 3], [1, 3]].some(([a, b]) => a === r && b === c);
+      const pick = r === 1 && c === 2;
+      return <g key={`${r}${c}`}>
+        <Box x={13 + c * 17.5} y={26 + r * 18.5} z={4} w={13} d={13} h={2.5} c={busy ? tone('#b9c0cb') : GR} />
+        {pick && <g className="s2"><Box x={13 + c * 17.5} y={26 + r * 18.5} z={4} w={13} d={13} h={10} c={OR} /></g>}
+      </g>;
     }))}
-    <g className="s2"><rect x={112} y={61} width={22} height={18} rx={4} fill={OR} /><text x={123} y={73} textAnchor="middle" fill="#fff" className="wh sm">11:00</text></g>
-    <g className="s1"><circle cx={123} cy={70} r={15} fill="none" stroke={OR} strokeWidth={1.4} className="mm-ring" /></g>
-    <g>
-      <rect x={160} y={30} width={66} height={44} rx={10} fill="#fff" stroke={LINE} />
-      <path d="M180 52c0-6 3-9 7-9s7 3 7 9l2 4h-18zM184 58a3 3 0 0 0 6 0" fill="none" stroke={INK} strokeWidth={1.5} strokeLinejoin="round" className="mm-bell" />
-      <text x={212} y={50} textAnchor="middle">−1 h</text><text x={212} y={62} textAnchor="middle" fill={OK} className="ok s4">✓</text>
-    </g>
-    <g className="s5"><rect x={160} y={86} width={66} height={24} rx={12} fill="#25d366" /><text x={193} y={101.5} textAnchor="middle" fill="#fff" className="wh">11:00 ✓</text></g>
+    <Pill x={180} y={26} w={46} c={GREEN} className="s4">11:00 ✓</Pill>
   </Svg>,
 
-  // Finance: the invoice is paid by card, the debt goes to zero.
+  // Finance: the invoice is paid by card, the debt goes to zero, the money lands.
   maliyye: <Svg>
-    <Card x={16} y={18} w={128} h={114} r={8} />
-    <text x={28} y={36}>INV-0148</text><text x={28} y={47} className="mu">«Nümunə Servis»</text>
-    <text x={28} y={72} className="big">320,00</text><text x={103} y={72} className="mu">AZN</text>
-    <rect x={28} y={84} width={104} height={6} rx={3} fill="#e6e9ed" /><rect x={28} y={84} width={104} height={6} rx={3} fill={OR} className="mm-debt" />
-    <text x={28} y={112} fill={OR} className="u4 orr">● 320</text><text x={28} y={112} fill={OK} className="s4 ok">✓ 0,00</text>
-    <text x={132} y={112} textAnchor="end" className="mu s5">+320 ★</text>
-    <g className="mm-bank">
-      <rect x={128} y={48} width={98} height={62} rx={9} fill={INK} />
-      <rect x={140} y={62} width={18} height={13} rx={3} fill="#e9c46a" /><text x={140} y={96} fill="#fff" className="wh">•••• 4417</text>
-      <circle cx={206} cy={66} r={7} fill="#ffffff40" /><circle cx={214} cy={66} r={7} fill="#ffffff40" />
+    <Box x={6} y={22} w={44} d={62} h={2.5} c={WH} />
+    <Top x={6} y={22} z={2.5}>
+      <rect x={6} y={7} width={20} height={3.6} rx={1.8} fill={INK} /><rect x={6} y={14} width={30} height={2.2} rx={1.1} fill="#d5d9e0" />
+      <rect x={6} y={24} width={26} height={7} rx={2} fill={INK} />
+      <rect x={6} y={40} width={32} height={5} rx={2.5} fill="#e3e6eb" /><rect x={6} y={40} width={32} height={5} rx={2.5} fill={ORANGE} className="mm-debt fbl" />
+      <circle cx={10} cy={53} r={3.4} fill={GREEN} className="mm-c5" /><rect x={16} y={51.6} width={16} height={2.8} rx={1.4} fill={GREEN} className="mm-c5" />
+    </Top>
+    <Top x={54} y={12}><rect width={34} height={24} rx={3} fill={INK} opacity={0.1} /></Top>
+    <g className="mm-tap">
+      <Box x={54} y={12} z={12} w={34} d={24} h={2.5} c={NK} />
+      <Top x={54} y={12} z={14.5}><rect x={5} y={5} width={8} height={6.5} rx={1.3} fill="#f3b432" /><rect x={5} y={16} width={20} height={2.2} rx={1.1} fill="#fff" opacity={0.55} /></Top>
     </g>
+    {[0, 1, 2].map((i) => <Cyl key={i} x={72} y={70} z={i * 4.6} r={9} h={4} c={YL} className={['', 's4', 's5'][i] || undefined} />)}
+    <Pill x={180} y={26} w={46} c={GREEN} className="s4">✓ 0,00</Pill>
   </Svg>,
 
-  // Loyalty: points are added by themselves, the tier ring fills; at the till — QR.
+  // Loyalty: the purchase opens the gift, points and coins come by themselves.
   loyalliq: <Svg>
-    <circle cx={74} cy={72} r={44} fill="#fff" stroke={LINE} />
-    <circle cx={74} cy={72} r={36} fill="none" stroke="#e6e9ed" strokeWidth={7} />
-    <circle cx={74} cy={72} r={36} fill="none" stroke={OR} strokeWidth={7} strokeLinecap="round" pathLength={100} strokeDasharray="78 100" transform="rotate(-90 74 72)" className="mm-tier" />
-    <text x={74} y={70} textAnchor="middle" className="big">1 640</text><text x={74} y={84} textAnchor="middle" className="mu">★ ★ ☆</text>
-    <text x={74} y={20} textAnchor="middle" fill={OK} className="mm-float ok">+320</text>
-    <Card x={142} y={28} w={84} h={96} r={8} />
-    {[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2, 3, 4, 5].map((c) => ((r * 7 + c * 5 + (r % 2) * c) % 3 !== 1 || (r < 2 && c < 2) || (r < 2 && c > 3) || (r > 3 && c < 2)) && <rect key={`${r}${c}`} x={154 + c * 10} y={38 + r * 10} width={8} height={8} rx={1.5} fill={INK} />))}
-    <rect x={148} y={36} width={72} height={2.5} rx={1.2} fill={OR} className="mm-scan" />
-    <text x={184} y={115} textAnchor="middle" fill={OK} className="s5 ok">✓ QR</text>
+    {[0, 1, 2].map((i) => <Cyl key={i} x={18} y={30} z={i * 4.6} r={8} h={4} c={YL} className={i === 2 ? 's3' : undefined} />)}
+    <Box x={36} y={36} w={36} d={36} h={22} c={OR} />
+    <FaceL x={36} y={72} z={22}><rect x={15} y={0} width={6} height={22} fill="#f3b432" /></FaceL>
+    <FaceR x={72} y={72} z={22}><rect x={15} y={0} width={6} height={22} fill={YL.r} /></FaceR>
+    {[0, 1, 2].map((i) => { const [px, py] = pt(54 + (i - 1) * 9, 54 - (i - 1) * 9, 30); return <text key={i} x={px} y={py} textAnchor="middle" fill="#f3b432" className="mm-star" style={{ fontSize: 11, ...later(i * 0.35) }}>★</text>; })}
+    <g className="mm-lid">
+      <Box x={34} y={34} z={22} w={40} d={40} h={6} c={tone('#ff7a3d')} />
+      <FaceL x={34} y={74} z={28}><rect x={17} y={0} width={6} height={6} fill="#f3b432" /></FaceL>
+      <FaceR x={74} y={74} z={28}><rect x={17} y={0} width={6} height={6} fill={YL.r} /></FaceR>
+      <Top x={34} y={34} z={28}><rect x={17} y={0} width={6} height={40} fill={YL.t} /><rect x={0} y={17} width={40} height={6} fill={YL.t} /></Top>
+      <Cyl x={54} y={54} z={28} r={4.4} h={3.4} c={YL} />
+    </g>
+    <Pill x={180} y={26} w={40} c={GREEN} className="s3">+320</Pill>
   </Svg>,
 
   // Omnichannel: four channels fall into one feed, AI answers.
   omni: <Svg>
-    {[[24, '#25d366'], [56, 'url(#mm-ig)'], [88, '#0a7cff'], [120, '#2aabee']].map(([y, f], i) => <g key={i}>
-      <path d={`M36 ${y}C70 ${y} 70 ${52 + i * 22} 104 ${52 + i * 22}`} fill="none" stroke="#d5dae0" strokeWidth={1.3} strokeDasharray="3 3" className="mm-dash" />
-      <circle cx={24} cy={Number(y)} r={12} fill={String(f)} />
+    {CHANNELS.map((c, i) => <g key={c}>
+      <Cyl x={12} y={19 + i * 18} r={6.6} h={5} c={tone(c)} />
+      <g className="mm-go" style={later(i * 0.9)}><Box x={22} y={16.5 + i * 18} w={6} d={5} h={2.6} c={tone(c)} /></g>
     </g>)}
-    <defs><linearGradient id="mm-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#f9ce34" /><stop offset=".5" stopColor="#ee2a7b" /><stop offset="1" stopColor="#6228d7" /></linearGradient></defs>
-    <path d="M19 26.5l1.2-3.6a5.6 5.6 0 1 1 2.2 2.2z" fill="none" stroke="#fff" strokeWidth={1.5} strokeLinejoin="round" />
-    <rect x={18.5} y={50.5} width={11} height={11} rx={3.2} fill="none" stroke="#fff" strokeWidth={1.5} /><circle cx={24} cy={56} r={2.6} fill="none" stroke="#fff" strokeWidth={1.5} />
-    <path d="M17.5 91l4-5 3 2.6 4-4.6-3.6 6-3-2.6z" fill="#fff" stroke="#fff" strokeWidth={1} strokeLinejoin="round" />
-    <path d="M17.5 120l13-5.4-2.4 11-3.8-3-2 2.2-.6-3.6z" fill="#fff" />
-    <Card x={104} y={14} w={124} h={122} r={8} />
-    {[['Aysel H.', '#25d366', ''], ['Murad Q.', '#ee2a7b', ''], ['Kamilə R.', '#0a7cff', ''], ['Elnur T.', '#2aabee', 's2']].map(([n, c, k], i) => <g key={n} className={k}>
-      <circle cx={118} cy={33 + i * 24} r={7} fill="#eef0f3" /><circle cx={123} cy={38 + i * 24} r={3.2} fill={c} stroke="#fff" strokeWidth={1} />
-      <text x={131} y={32 + i * 24}>{n}</text><text x={131} y={41 + i * 24} className="mu sm">{['10:31 ✓✓', '10:36 ✓✓', '10:40 ✓✓', '10:44'][i]}</text>
-      {i < 3 && <rect x={112} y={45 + i * 24} width={108} height={0.8} fill="#eef0f3" />}
-    </g>)}
-    <g className="s5"><rect x={176} y={110} width={46} height={18} rx={9} fill={OR} /><text x={199} y={122.5} textAnchor="middle" fill="#fff" className="wh">AI ✓</text></g>
+    <Box x={50} y={6} w={34} d={80} h={7} c={NK} />
+    <Top x={50} y={6} z={7}>
+      <rect x={3} y={3} width={28} height={74} rx={2.6} fill="#fff" />
+      {CHANNELS.map((c, i) => <g key={c} className={i === 3 ? 'mm-c4' : undefined}>
+        <circle cx={9} cy={13 + i * 18} r={3.4} fill={c} /><rect x={15} y={10 + i * 18} width={12} height={2.6} rx={1.3} fill={INK} /><rect x={15} y={14.6 + i * 18} width={9} height={2.2} rx={1.1} fill={LINE} />
+      </g>)}
+    </Top>
+    <Pill x={180} y={26} w={38} c={ORANGE} className="s6">AI ✓</Pill>
   </Svg>,
 
-  // AI call centre: the caller speaks, the operator writes the order down.
+  // AI call centre: the phone rings, the operator writes the order down.
   zeng: <Svg>
-    <circle cx={40} cy={75} r={30} fill="none" stroke={OK} strokeWidth={1.2} className="mm-pulse" />
-    <circle cx={40} cy={75} r={22} fill={INK} />
-    <path d="M32 67c1 8 7 14 15 15l3-4-5-3-2 2c-2-1-4-3-5-5l2-2-3-5z" fill="#fff" />
-    {Array.from({ length: 11 }, (_, i) => <rect key={i} x={76 + i * 6.4} y={75 - [9, 15, 7, 19, 12, 22, 9, 16, 6, 13, 8][i] / 2} width={3.2} height={[9, 15, 7, 19, 12, 22, 9, 16, 6, 13, 8][i]} rx={1.6} fill={OK} className="mm-wave" style={{ animationDelay: `${-i * 0.13}s` }} />)}
-    <Card x={152} y={22} w={76} h={106} r={8} />
-    <text x={160} y={38}>TS-1284</text><text x={220} y={38} textAnchor="end" fill={OR} className="orr">AI</text>
-    {[['Çay × 20', ''], ['Su × 10', 's2'], ['+1 ★', 's4']].map(([t, c], i) => <g key={t} className={c}><rect x={160} y={46 + i * 20} width={60} height={15} rx={4} fill={i === 2 ? '#fff4ee' : '#f4f5f7'} /><text x={165} y={56.5 + i * 20} fill={i === 2 ? OR : INK} className={i === 2 ? 'orr' : ''}>{t}</text></g>)}
-    <text x={160} y={121} className="s5 big2">129,60</text>
-    <Tick x={212} y={117} s={0.85} className="s6" />
+    {[0, 1, 2].map((i) => { const [cx, cy] = pt(40, 56); return <ellipse key={i} cx={cx} cy={cy} rx={17.1} ry={9.9} fill="none" stroke={GREEN} strokeWidth={2} className="mm-ring fb" style={{ animationDelay: `${-i * 0.8}s` }} />; })}
+    <Box x={18} y={42} w={8} d={28} h={46} c={NK} />
+    <FaceR x={26} y={70} z={46}>
+      <rect x={2.5} y={3} width={23} height={40} rx={2.6} fill="#262d3a" />
+      <circle cx={14} cy={15} r={6.6} fill={GREEN} /><path d="M11 12.6c.4 3 2.6 5.2 5.6 5.6l1.1-1.5-1.9-1.1-.7.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.7-1.1-1.9z" fill="#fff" />
+      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={5.5 + i * 3.8} y={28} width={2.2} height={9} rx={1.1} fill="#fff" className="mm-wave fb" style={{ animationDelay: `${-i * 0.17}s` }} />)}
+    </FaceR>
+    <Box x={52} y={20} w={32} d={56} h={3} c={WH} /><Box x={52} y={20} z={3} w={32} d={3} h={2} c={OR} />
+    <Top x={52} y={20} z={3}>
+      <rect x={5} y={8} width={14} height={3.6} rx={1.8} fill={INK} />
+      {[0, 1, 2].map((i) => <g key={i} className={['', 's2', 's4'][i] || undefined}><rect x={5} y={15 + i * 10} width={22} height={7} rx={2} fill={i === 2 ? '#ffe9de' : '#eef0f4'} /><rect x={7.5} y={17.2 + i * 10} width={[13, 10, 8][i]} height={2.6} rx={1.3} fill={i === 2 ? ORANGE : INK} /></g>)}
+      <rect x={5} y={47} width={14} height={4} rx={2} fill={INK} className="mm-c4" />
+    </Top>
+    <Pill x={180} y={26} w={52} c={GREEN} className="s5">129,60 ✓</Pill>
   </Svg>,
 
-  // Service desk: a ticket with a deadline is answered in time and closed.
+  // Service desk: a ticket with a deadline is answered in time and closed with five stars.
   destek: <Svg>
-    <Card x={16} y={18} w={148} h={114} r={8} />
-    <text x={28} y={36}>#2291</text><text x={152} y={36} textAnchor="end" fill={OR} className="u5 orr">●</text><text x={152} y={36} textAnchor="end" fill={OK} className="s5 ok">✓</text>
-    <rect x={28} y={46} width={70} height={22} rx={8} fill="#f1f3f5" /><text x={38} y={60}>Wi-Fi  ✕</text>
-    <g className="s1"><rect x={82} y={76} width={70} height={22} rx={8} fill={INK} /><text x={92} y={90} fill="#fff" className="wh">Wi-Fi  ✓</text></g>
-    <g className="s3"><rect x={28} y={106} width={62} height={16} rx={8} fill="#eaf5ef" /><text x={59} y={117} textAnchor="middle" fill={OK} className="ok">★ ★ ★ ★ ★</text></g>
-    <circle cx={196} cy={62} r={26} fill="#fff" stroke={LINE} />
-    <circle cx={196} cy={62} r={20} fill="none" stroke="#e6e9ed" strokeWidth={5} />
-    <circle cx={196} cy={62} r={20} fill="none" stroke={OR} strokeWidth={5} strokeLinecap="round" pathLength={100} strokeDasharray="100 100" transform="rotate(-90 196 62)" className="mm-sla" />
-    <text x={196} y={65.5} textAnchor="middle">SLA</text>
-    <g className="s5"><rect x={170} y={100} width={52} height={20} rx={10} fill={OK} /><text x={196} y={113.5} textAnchor="middle" fill="#fff" className="wh">0:42 ✓</text></g>
+    <Box x={8} y={24} w={46} d={60} h={3} c={WH} />
+    <Top x={8} y={24} z={3}>
+      <rect x={5} y={8} width={16} height={3.6} rx={1.8} fill={INK} />
+      <circle cx={39} cy={10} r={3.2} fill={RED} className="u5" /><circle cx={39} cy={10} r={3.2} fill={GREEN} className="mm-c4" />
+      <g className="s3">{[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={8 + i * 6.6} cy={52} r={2.5} fill="#f3b432" />)}</g>
+    </Top>
+    <Box x={8} y={24} z={3} w={46} d={3} h={2} c={BL} />
+    <Box x={13} y={38} z={3} w={26} d={11} h={2.6} c={GR} />
+    <Box x={23} y={54} z={3} w={26} d={11} h={2.6} c={NK} className="s1" />
+    <Cyl x={74} y={34} r={16} h={9} c={OR} /><Cyl x={74} y={34} z={9} r={14} h={2} c={WH} />
+    <Top x={74} y={34} z={11}>
+      <circle r={10.5} fill="none" stroke="#e3e6eb" strokeWidth={3.6} />
+      <circle r={10.5} fill="none" stroke={ORANGE} strokeWidth={3.6} strokeLinecap="round" pathLength={100} strokeDasharray="100 100" transform="rotate(-90)" className="mm-sla" />
+      <circle r={2.2} fill={INK} />
+    </Top>
+    <Pill x={180} y={26} w={46} c={GREEN} className="s5">0:42 ✓</Pill>
   </Svg>,
 
   // Brand monitoring: the radar finds mentions and sorts them by tone.
   brend: <Svg>
-    {[52, 36, 20].map((r) => <circle key={r} cx={78} cy={75} r={r} fill={r === 52 ? '#fff' : 'none'} stroke={LINE} />)}
-    <path d="M26 75h104M78 23v104" stroke="#eef0f3" />
-    <path d="M78 75L78 23A52 52 0 0 1 126 55z" fill={OR} opacity={0.16} className="mm-sweep" style={{ transformOrigin: '78px 75px', transformBox: 'view-box' }} />
-    <circle cx={78} cy={75} r={3} fill={INK} />
-    {[[100, 52, OK, ''], [56, 98, MU, ''], [104, 96, RED, 's2'], [52, 50, OK, 's5']].map(([x, y, c, k]) => <g key={`${x}${y}`} className={String(k)}><circle cx={Number(x)} cy={Number(y)} r={8} fill={String(c)} opacity={0.18} className="mm-ping" /><circle cx={Number(x)} cy={Number(y)} r={3.6} fill={String(c)} /></g>)}
-    <g><Card x={146} y={22} w={82} h={46} r={8} /><circle cx={160} cy={36} r={6} fill="url(#mm-ig2)" /><text x={170} y={39}>@leyla.m</text><text x={154} y={58} fill={OK} className="ok">★ ★ ★ ★ ★</text></g>
-    <g className="s3"><Card x={146} y={78} w={82} h={46} r={8} /><circle cx={160} cy={92} r={6} fill="#1877f2" /><text x={170} y={95}>«Nur Market»</text><text x={154} y={114} fill={RED} className="red">★ ★ ☆ ☆ ☆</text></g>
-    <defs><linearGradient id="mm-ig2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#f9ce34" /><stop offset=".5" stopColor="#ee2a7b" /><stop offset="1" stopColor="#6228d7" /></linearGradient></defs>
+    <Cyl x={46} y={46} r={38} h={5} c={NK} /><Cyl x={46} y={46} z={5} r={35} h={1.5} c={WH} />
+    <Top x={46} y={46} z={6.5}>
+      {[12, 23, 33].map((r) => <circle key={r} r={r} fill="none" stroke="#dfe3e9" strokeWidth={1.1} />)}
+      <path d="M-33 0H33M0-33V33" stroke="#eceef2" strokeWidth={1} />
+      <g className="mm-sweep fb"><rect x={-33} y={-33} width={66} height={66} fill="none" /><path d="M0 0L0-33A33 33 0 0 1 23.3-23.3z" fill={ORANGE} opacity={0.24} /></g>
+      <circle r={2.8} fill={INK} />
+    </Top>
+    <Pin x={28} y={30} z={6.5} c={GREEN} className="s5" />
+    <Pin x={64} y={32} z={6.5} c={GREEN} />
+    <Pin x={30} y={62} z={6.5} c="#8a93a0" />
+    <Pin x={62} y={64} z={6.5} c={RED} className="s2" />
+    <Pill x={180} y={20} w={54} c="#fff" tc={GREEN} line>★ ★ ★ ★ ★</Pill>
+    <Pill x={180} y={42} w={54} c="#fff" tc={RED} line className="s3">★ ★ ☆ ☆ ☆</Pill>
   </Svg>,
 
-  // Marketing: a broadcast goes out; delivered, opened and clicked are counted.
+  // Marketing: one broadcast goes out to many people; delivered and opened are counted.
   marketinq: <Svg>
-    <g className="mm-fly"><rect x={18} y={54} width={52} height={38} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} /><path d="M19 57l25 19 25-19" fill="none" stroke={INK} strokeWidth={1.5} strokeLinejoin="round" /></g>
-    <circle cx={66} cy={52} r={9} fill="#25d366" stroke="#fff" strokeWidth={2} /><path d="M62.2 54.6l.9-2.8a4.2 4.2 0 1 1 1.7 1.7z" fill="none" stroke="#fff" strokeWidth={1.2} strokeLinejoin="round" />
-    {[0, 1, 2].map((i) => <path key={i} d={`M78 ${66 + i * 7}h${14 - i * 3}`} stroke={MU} strokeWidth={1.5} strokeLinecap="round" className="mm-dash" strokeDasharray="3 3" />)}
-    {[['3 860', 122, INK, ''], ['1 912', 62, OK, 'mm-g2'], ['604', 22, OR, 'mm-g3']].map(([n, w, c, k], i) => <g key={String(n)}>
-      <rect x={104} y={30 + i * 34} width={122} height={12} rx={6} fill="#e6e9ed" />
-      <rect x={104} y={30 + i * 34} width={Number(w)} height={12} rx={6} fill={String(c)} className={String(k)} />
-      <text x={104} y={25 + i * 34} className={['', 's2', 's4'][i]}>{n}</text><text x={226} y={25 + i * 34} textAnchor="end" className={`mu ${['', 's2', 's4'][i]}`}>{['100%', '49,5%', '15,6%'][i]}</text>
-    </g>)}
-    <text x={104} y={133} className="mu s6">NPS 72</text><Tick x={150} y={130} s={0.7} className="s6" />
+    <Box x={8} y={28} w={26} d={36} h={5} c={WH} />
+    <Top x={8} y={28} z={5}><rect x={1.2} y={1.2} width={23.6} height={33.6} rx={1.6} fill="none" stroke={INK} strokeWidth={1.6} /><path d="M1.5 1.5L13 19 24.5 1.5" fill="none" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" /></Top>
+    <Cyl x={20} y={78} r={6.4} h={4} c={tone('#25d366')} />
+    {[0, 1, 2, 3].map((i) => <g key={i} className="mm-send" style={later(i * 1)}><Box x={38} y={11 + i * 20} w={7} d={6} h={2.4} c={OR} /></g>)}
+    {[0, 1, 2, 3].map((i) => <g key={i}><Peg x={72} y={14 + i * 20} c={tone('#aeb6c2')} /><Peg x={72} y={14 + i * 20} c={GN} className={['', 's3', 's4', 's5'][i] || undefined} /></g>)}
+    <Pill x={180} y={26} w={46} c={GREEN} className="s5">49,5%</Pill>
   </Svg>,
 
-  // Tasks: «My tasks» get ticked off, a task lands on its day in the calendar.
+  // Tasks: «My tasks» get ticked off one by one, done work piles up.
   lovhe: <Svg>
-    <Card x={14} y={16} w={112} h={118} r={8} />
-    {[['«Dəniz Otel»', 's1'], ['«Nur Market»', 's2'], ['«Kaspi L.»', 's3'], ['Sabinə H.', '']].map(([n, k], i) => <g key={n}>
-      <rect x={24} y={28 + i * 26} width={14} height={14} rx={4} fill="#fff" stroke={i < 3 ? OK : '#c3c9d1'} strokeWidth={1.4} />
-      {i < 3 && <g className={k}><rect x={24} y={28 + i * 26} width={14} height={14} rx={4} fill={OK} /><path d={`M27.5 ${35 + i * 26}l2.6 2.8 5-5.6`} fill="none" stroke="#fff" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" /></g>}
-      <text x={45} y={38 + i * 26} className={i < 3 ? 'mu' : ''}>{n}</text>
-      {i < 3 && <rect x={45} y={35 + i * 26} width={62} height={1} fill={MU} className={k} />}
+    <Box x={3} y={5} w={56} d={84} h={2} c={OR} /><Box x={6} y={8} z={2} w={50} d={78} h={1.6} c={WH} /><Box x={22} y={5} z={3.6} w={18} d={7} h={3} c={NK} />
+    {[0, 1, 2, 3].map((i) => <g key={i}>
+      <Box x={11} y={20 + i * 16} z={3.6} w={9} d={9} h={3.4} c={GR} />
+      {i < 3 && <Box x={11} y={20 + i * 16} z={3.6} w={9} d={9} h={3.4} c={GN} className={['', 's2', 's4'][i] || undefined} />}
+      <Top x={6} y={8} z={3.6}><rect x={19} y={15 + i * 16} width={i === 1 ? 18 : 24} height={3} rx={1.5} fill={i < 3 ? LINE : INK} /></Top>
     </g>)}
-    <Card x={136} y={16} w={92} h={118} r={8} />
-    {['B.e', 'Ç.a', 'Ç', 'C.a', 'C'].map((d, i) => <text key={d} x={147 + i * 17.6} y={31} textAnchor="middle" className="mu sm">{i + 8}</text>)}
-    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={140.5 + i * 17.6} y={36} width={13} height={90} rx={4} fill="#f4f5f7" />)}
-    <rect x={140.5} y={42} width={13} height={22} rx={3} fill="#cfd8e6" /><rect x={158.1} y={58} width={13} height={30} rx={3} fill="#cfe6d9" /><rect x={193.3} y={46} width={13} height={18} rx={3} fill="#e6dccf" /><rect x={210.9} y={74} width={13} height={26} rx={3} fill="#cfd8e6" />
-    <rect x={175.7} y={70} width={13} height={28} rx={3} fill={OR} className="mm-drop" />
+    <Box x={64} y={42} w={24} d={30} h={1.6} c={GR} />
+    {[0, 1, 2].map((i) => <Box key={i} x={66} y={45} z={1.6 + i * 4.6} w={20} d={24} h={3.6} c={[BL, YL, OR][i]} className={['', 's2', 's4'][i] || undefined} />)}
+    <Pill x={180} y={26} w={38} c={GREEN} className="s4">3 / 4</Pill>
   </Svg>,
 
-  // Field sales: the agent drives the route, checks in at the point and takes a photo.
+  // Field sales: the agent drives the route through the town and checks in at every point.
   sahe: <Svg>
-    <rect x={12} y={12} width={216} height={126} rx={10} fill="#e9efe6" />
-    <path d="M12 52h216M12 98h216M68 12v126M132 12v126M190 12v126" stroke="#fff" strokeWidth={5} />
-    <path d="M12 118c40-6 60 14 90 20" fill="none" stroke="#cfe0ee" strokeWidth={10} />
-    <path d="M36 98H68V52H132V98H190V52" fill="none" stroke="#f4b79c" strokeWidth={3} strokeDasharray="5 5" strokeLinejoin="round" />
-    <path d="M36 98H68V52H132V98H190V52" fill="none" stroke={OR} strokeWidth={3.4} strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="mm-route" />
-    {[[68, 52, 's2'], [132, 98, 's4']].map(([x, y, k], i) => <g key={i}><circle cx={Number(x)} cy={Number(y)} r={8} fill="#fff" stroke={OR} strokeWidth={1.6} /><text x={Number(x)} y={Number(y) + 3} textAnchor="middle" fill={OR} className="orr">{i + 1}</text><Tick x={Number(x)} y={Number(y)} s={1.15} className={String(k)} /></g>)}
-    <circle cx={190} cy={52} r={8} fill="#fff" stroke={OR} strokeWidth={1.6} /><text x={190} y={55} textAnchor="middle" fill={OR} className="orr">3</text>
-    <circle cx={190} cy={52} r={16} fill="none" stroke={OK} strokeWidth={1.3} strokeDasharray="3 3" className="s5" />
-    <g className="mm-agent"><circle cx={190} cy={52} r={9} fill={INK} stroke="#fff" strokeWidth={2} /><text x={190} y={55} textAnchor="middle" fill="#fff" className="wh sm">ER</text></g>
-    <g className="s6"><rect x={150} y={72} width={44} height={36} rx={5} fill="#fff" stroke={LINE} />{[0, 1, 2, 3].map((i) => <rect key={i} x={155 + i * 9} y={78} width={6} height={18} rx={2} fill={[OR, '#e9c46a', BLUE, OK][i]} />)}<text x={172} y={104.5} textAnchor="middle" className="mu sm">GPS ✓</text></g>
+    <Box x={0} y={0} w={92} d={92} h={2} c={LD} />
+    <Top x={0} y={0} z={2}>
+      <path d="M0 28H92M0 58H92M30 0V92M54 0V92" stroke="#fff" strokeWidth={5.5} />
+      <rect x={35} y={33} width={14} height={20} rx={2.4} fill="#b9dfc1" />
+      <path d="M4 58H30V28H54V58H86" fill="none" stroke="#f9b999" strokeWidth={2.6} strokeDasharray="4 4" strokeLinejoin="round" />
+      <path d="M4 58H30V28H54V58H86" fill="none" stroke={ORANGE} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="mm-route" />
+    </Top>
+    <Box x={6} y={6} z={2} w={18} d={16} h={12} c={WH} /><Box x={60} y={6} z={2} w={22} d={14} h={18} c={WH} />
+    <Pin x={54} y={28} z={2} c={ORANGE} label="2" /><Pin x={54} y={28} z={2} c={GREEN} label="✓" className="s3" />
+    <Pin x={30} y={58} z={2} c={ORANGE} label="1" /><Pin x={30} y={58} z={2} c={GREEN} label="✓" className="s2" />
+    <Pin x={86} y={58} z={2} c={ORANGE} label="3" />
+    <g className="mm-agent"><Cyl x={86} y={58} z={2} r={5.2} h={5} c={NK} /></g>
+    <Box x={8} y={68} z={2} w={14} d={16} h={7} c={WH} /><Box x={64} y={68} z={2} w={18} d={16} h={10} c={WH} />
+    <Pill x={180} y={26} w={44} c={GREEN} className="s6">GPS ✓</Pill>
   </Svg>,
 
-  // Time tracking: arrivals are marked, the timesheet fills in day by day.
+  // Time tracking: people clock in, the timesheet fills in day by day.
   tabel: <Svg>
-    <Card x={14} y={16} w={150} h={118} r={8} />
-    {['8', '9', '10', '11', '12'].map((d, i) => <text key={d} x={67 + i * 19} y={32} textAnchor="middle" className="mu sm">{d}</text>)}
-    {['AK', 'MƏ', 'ER', 'SH'].map((n, r) => <g key={n}>
-      <circle cx={34} cy={49 + r * 22} r={8} fill={['#e4dcf6', '#d9e7fb', '#dcefe4', '#f6e3d5'][r]} /><text x={34} y={52 + r * 22} textAnchor="middle" className="sm">{n}</text>
-      {[0, 1, 2, 3, 4].map((c) => {
-        const late = r === 1 && c === 2, off = r === 3 && c > 2;
-        return <g key={c}><rect x={59 + c * 19} y={41 + r * 22} width={16} height={16} rx={4} fill="#f1f3f5" /><rect x={59 + c * 19} y={41 + r * 22} width={16} height={16} rx={4} fill={off ? '#cfd8e6' : late ? '#ffd9c7' : '#cfe9db'} className={['', '', '', 's2', 's4'][c]} />{late && <text x={67 + c * 19} y={52 + r * 22} textAnchor="middle" fill={OR} className="orr sm">+12</text>}</g>;
-      })}
+    <Cyl x={32} y={30} r={22} h={6} c={WH} />
+    <Top x={32} y={30} z={6}>
+      <circle r={17} fill="none" stroke={INK} strokeWidth={1.8} />
+      <path d="M0-15v3M0 15v-3M-15 0h3M15 0h-3" stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
+      <path d="M0 0H9" stroke={ORANGE} strokeWidth={2.4} strokeLinecap="round" />
+      <g className="mm-hand fb"><rect x={-14} y={-14} width={28} height={28} fill="none" /><path d="M0 0V-12.5" stroke={INK} strokeWidth={2.4} strokeLinecap="round" /></g>
+      <circle r={2.4} fill={INK} />
+    </Top>
+    <Peg x={72} y={20} c={BL} /><Peg x={84} y={34} c={VI} className="s1" />
+    {[0, 1, 2, 3, 4].map((i) => <g key={i}>
+      <Box x={5 + i * 17} y={68} w={13} d={13} h={3.6} c={GR} />
+      <Box x={5 + i * 17} y={68} w={13} d={13} h={3.6} c={i === 2 ? OR : GN} className={['', '', '', 's3', 's5'][i] || undefined} />
     </g>)}
-    <circle cx={198} cy={52} r={24} fill="#fff" stroke={LINE} /><circle cx={198} cy={52} r={18} fill="none" stroke={INK} strokeWidth={1.5} />
-    <path d="M198 52V40" stroke={INK} strokeWidth={2} strokeLinecap="round" className="mm-hand" style={{ transformOrigin: '198px 52px', transformBox: 'view-box' }} /><path d="M198 52h8" stroke={OR} strokeWidth={2} strokeLinecap="round" /><circle cx={198} cy={52} r={2} fill={INK} />
-    <g className="s1"><rect x={172} y={92} width={52} height={20} rx={10} fill={OK} /><text x={198} y={105.5} textAnchor="middle" fill="#fff" className="wh">09:00 ✓</text></g>
-    <text x={198} y={128} textAnchor="middle" className="mu s6">168 h</text>
+    <Pill x={180} y={26} w={48} c={GREEN} className="s2">09:00 ✓</Pill>
   </Svg>,
 
   // Analytics: the bars grow, the forecast continues the line, the ranking gets its winner.
   analitika: <Svg>
-    <Card x={14} y={16} w={136} h={118} r={8} />
-    <path d="M26 118h112" stroke={LINE} />
-    {[34, 52, 44, 70, 60].map((h, i) => <rect key={i} x={30 + i * 21} y={118 - h} width={13} height={h} rx={3} fill={i === 3 ? OR : '#c9d1dc'} className="mm-bar" style={{ animationDelay: `calc(var(--mm-d, 0s) + ${i * 0.12}s)`, transformOrigin: 'center bottom' }} />)}
-    <path d="M36 88L57 70 78 78 99 50" fill="none" stroke={INK} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="mm-line" />
-    <path d="M99 50L120 58 138 34" fill="none" stroke={INK} strokeWidth={1.8} strokeLinecap="round" strokeDasharray="3 4" className="s4" />
-    <text x={26} y={32} className="s4">+18%</text>
-    {[['2', 44, '#c9d1dc', '', 'MƏ'], ['1', 62, OR, 's5', 'AK'], ['3', 30, '#e0c9a6', '', 'ER']].map(([n, h, c, k, who], i) => <g key={String(n)} className={String(k)}>
-      <rect x={160 + i * 24} y={124 - Number(h)} width={20} height={Number(h)} rx={4} fill={String(c)} />
-      <text x={170 + i * 24} y={120} textAnchor="middle" fill={i === 1 ? '#fff' : INK} className={i === 1 ? 'wh' : ''}>{n}</text>
-      <circle cx={170 + i * 24} cy={112 - Number(h)} r={8} fill="#fff" stroke={LINE} /><text x={170 + i * 24} y={115 - Number(h)} textAnchor="middle" className="sm">{who}</text>
-    </g>)}
-    <text x={194} y={30} textAnchor="middle" fill={OR} className="s6 orr">★ KPI</text>
+    {[16, 26, 22, 40, 31].map((h, i) => <Rise key={i} id={`mmc-an${i}`} x={8 + i * 16} y={20} w={11} d={14} h={h} by={n2(h * 0.6)} delay={i * 0.12} c={i === 3 ? OR : tone('#aab7cc')} />)}
+    <path d={`M${[16, 26, 22, 40].map((h, i) => pt(13.5 + i * 16, 27, h + 7).join(' ')).join('L')}`} fill="none" stroke={INK} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="mm-line" />
+    <path d={`M${pt(61.5, 27, 47).join(' ')}L${pt(86, 27, 62).join(' ')}`} fill="none" stroke={INK} strokeWidth={1.9} strokeLinecap="round" strokeDasharray="3 4" className="s4" />
+    <Box x={22} y={62} w={15} d={16} h={8} c={GR} /><Peg x={29.5} y={70} z={8} c={BL} />
+    <Box x={38} y={62} w={15} d={16} h={15} c={YL} /><Peg x={45.5} y={70} z={15} c={OR} className="s5" />
+    <Box x={54} y={62} w={15} d={16} h={5} c={TN} /><Peg x={61.5} y={70} z={5} c={VI} />
+    <Pill x={180} y={26} w={44} c={GREEN} className="s4">+18%</Pill>
   </Svg>,
 
-  // Visitor analytics: the camera counts who came through the door.
+  // Visitor analytics: the camera over the door counts everyone who comes in.
   ziyaretci: <Svg>
-    <rect x={14} y={14} width={140} height={122} rx={10} fill="#fff" stroke={LINE} />
-    <path d="M14 80h44M110 80h44" stroke={INK} strokeWidth={4} strokeLinecap="round" /><path d="M58 80h52" stroke={OR} strokeWidth={2} strokeDasharray="4 4" className="mm-dash" />
-    <path d="M84 30L52 80h64z" fill={BLUE} opacity={0.1} />
-    <rect x={74} y={20} width={20} height={12} rx={4} fill={INK} /><circle cx={84} cy={32} r={4} fill={INK} /><circle cx={84} cy={32} r={1.6} fill="#7fd0ff" />
-    {[[62, 'mm-w1', '#5b8def'], [106, 'mm-w2', '#e58f5a'], [84, 'mm-w3', '#57a67b']].map(([x, k, c]) => <g key={String(k)} className={String(k)}><circle cx={Number(x)} cy={104} r={7.5} fill={String(c)} /><circle cx={Number(x)} cy={104} r={3} fill="#ffffffc0" /></g>)}
-    <Card x={166} y={26} w={62} h={52} r={8} />
-    <text x={197} y={58} textAnchor="middle" className="big u2">126</text><text x={197} y={58} textAnchor="middle" className="big mm-c2">127</text><text x={197} y={58} textAnchor="middle" className="big mm-c3">128</text><text x={197} y={58} textAnchor="middle" className="big s5">129</text>
-    <text x={197} y={70} textAnchor="middle" fill={OK} className="ok sm">▲ 12%</text>
-    {[10, 16, 24, 30, 20, 14].map((h, i) => <rect key={i} x={170 + i * 9.6} y={124 - h} width={6.4} height={h} rx={2} fill={i === 3 ? OR : '#c9d1dc'} />)}
+    <Top x={0} y={0}><path d="M46 43L24 88H68z" fill={BLUE} opacity={0.12} /><path d="M32 54H60" stroke={ORANGE} strokeWidth={1.8} strokeDasharray="3 3" className="mm-dash" /></Top>
+    <Box x={4} y={36} w={28} d={5} h={30} c={WH} />
+    <Box x={32} y={36} z={24} w={28} d={5} h={6} c={NK} />
+    <Box x={43} y={41} z={19} w={6} d={4} h={5} c={OR} />
+    <Box x={60} y={36} w={28} d={5} h={30} c={WH} />
+    <g className="mm-w3"><Peg x={46} y={64} c={GN} /></g>
+    <g className="mm-w1"><Peg x={38} y={70} c={BL} /></g>
+    <g className="mm-w2"><Peg x={54} y={78} c={OR} /></g>
+    <g>
+      <rect x={158} y={22} width={44} height={16} rx={8} fill={INK} opacity={0.13} /><rect x={158} y={20} width={44} height={16} rx={8} fill={INK} />
+      {['126', '127', '128', '129'].map((v, i) => <text key={v} x={180} y={31} textAnchor="middle" fill="#fff" className={['u2', 'mm-c2', 'mm-c3', 'mm-c4'][i]}>{v}</text>)}
+    </g>
+    <Pill x={180} y={42} w={44} c="#fff" tc={GREEN} line>▲ 12%</Pill>
   </Svg>,
 
   // Price monitoring: a competitor drops the price overnight; in the morning you know.
   qiymet: <Svg>
-    <Card x={14} y={16} w={140} h={118} r={8} />
-    {[44, 70, 96].map((y) => <path key={y} d={`M26 ${y}h116`} stroke="#eef0f3" />)}
-    <path d="M26 62L50 60 74 63 98 61 122 62 142 61" fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M26 48L50 50 74 47 98 49 110 52 122 84 142 86" fill="none" stroke={BLUE} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="mm-line2" />
-    <g className="s4"><circle cx={122} cy={84} r={9} fill={RED} opacity={0.16} className="mm-ping" /><circle cx={122} cy={84} r={4} fill={RED} /><rect x={86} y={96} width={48} height={18} rx={9} fill={RED} /><text x={110} y={108.5} textAnchor="middle" fill="#fff" className="wh">−7% ▼</text></g>
-    <text x={26} y={32}>4,80</text><text x={142} y={32} textAnchor="end" fill={BLUE} className="blu u4">4,95</text><text x={142} y={32} textAnchor="end" fill={RED} className="red s4">4,60</text>
-    <g><Card x={166} y={34} w={62} h={76} r={8} /><rect x={176} y={46} width={42} height={30} rx={4} fill="#fff" stroke={INK} strokeWidth={1.4} /><path d="M177 48l20 14 20-14" fill="none" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" /><rect x={176} y={86} width={42} height={14} rx={4} fill="#e3f1e8" /><text x={197} y={96.5} textAnchor="middle" fill={OK} className="ok sm">XLSX</text></g>
-    <text x={197} y={126} textAnchor="middle" className="mu s5">08:00</text>
+    <Box x={12} y={34} w={20} d={20} h={32} c={NK} />
+    <Rise id="mmc-qi" x={42} y={34} w={20} d={20} h={40} by={0} c={BL} className="mm-sink" />
+    <Box x={62} y={62} w={24} d={24} h={2.5} c={WH} />
+    <Top x={62} y={62} z={2.5}><rect x={4} y={4} width={16} height={6} rx={2} fill={GREEN} /><rect x={4} y={13} width={16} height={2.2} rx={1.1} fill={LINE} /><rect x={4} y={17.5} width={11} height={2.2} rx={1.1} fill={LINE} /></Top>
+    <Pill x={98} y={22} w={28} c="#fff" tc={INK} line>4,80</Pill>
+    <g>
+      <rect x={128} y={8} width={28} height={16} rx={8} fill="#fff" stroke="#d9dde3" />
+      <text x={142} y={19} textAnchor="middle" fill={BLUE} className="u4">4,95</text><text x={142} y={19} textAnchor="middle" fill={RED} className="mm-c5">4,60</text>
+    </g>
+    <Pill x={180} y={30} w={46} c={RED} className="s4">−7% ▼</Pill>
+    <Pill x={180} y={52} w={46} c="#fff" tc={INK} line className="s5">08:00</Pill>
   </Svg>,
 
-  // Procurement: request → tender → contract → payment.
+  // Procurement: request → tender → contract → payment; the best bid wins.
   satinalma: <Svg>
-    <rect x={38} y={44} width={164} height={4} rx={2} fill="#dfe3e8" /><rect x={38} y={44} width={164} height={4} rx={2} fill={OK} className="mm-flow" />
-    {[0, 1, 2, 3].map((i) => <g key={i}>
-      <circle cx={38 + i * 54.6} cy={46} r={15} fill="#fff" stroke="#c9ced6" strokeWidth={1.5} />
-      <circle cx={38 + i * 54.6} cy={46} r={15} fill="#eaf5ef" stroke={OK} strokeWidth={1.6} className={['', 's3', 's5', 's6'][i]} />
+    {[30, 23, 16].map((h, i) => <Box key={i} x={18 + i * 20} y={6} w={14} d={14} h={h} c={i === 2 ? GN : tone('#a9c0f5')} className={i === 2 ? 's3' : undefined} />)}
+    <Top x={0} y={0}>
+      <path d="M12 50H80" stroke="#d3d8e0" strokeWidth={3.4} strokeLinecap="round" />
+      <path d="M12 50H80" stroke={GREEN} strokeWidth={3.4} strokeLinecap="round" className="mm-flow fbl" />
+    </Top>
+    {[12, 34.7, 57.3, 80].map((x, i) => <g key={x}>
+      <Cyl x={x} y={50} r={9} h={6} c={WH} />
+      <Cyl x={x} y={50} r={9} h={6} c={GN} className={['', 's3', 's5', 's6'][i] || undefined} />
     </g>)}
-    <path d="M32 39h9l3 3v11H32zM35 46h6M35 49.5h4" fill="none" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
-    <path d="M87 42l6 6M90 39l6 6-3 3-6-6zM91 47l-6 7M96 54h8" fill="none" stroke={INK} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M141 39h9l3 3v11h-12zM143 50c2-4 3-4 4-1s2-3 4-1" fill="none" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round" />
-    <rect x={193} y={40} width={18} height={12} rx={2.5} fill="none" stroke={INK} strokeWidth={1.4} /><path d="M193 44.5h18" stroke={INK} strokeWidth={1.6} />
-    {[['A', 58, ''], ['B', 44, ''], ['C', 34, 's3']].map(([n, w, k], i) => <g key={String(n)} className={String(k)}>
-      <text x={60} y={86 + i * 18}>{n}</text><rect x={72} y={78 + i * 18} width={Number(w)} height={11} rx={5.5} fill={i === 2 ? OK : '#c9d1dc'} />
-      <text x={78 + Number(w)} y={87 + i * 18} fill={i === 2 ? OK : MU} className={i === 2 ? 'ok' : 'mu'}>{['48 200', '45 900', '43 750 ✓'][i]}</text>
-    </g>)}
-    <g className="s6"><rect x={168} y={104} width={60} height={20} rx={10} fill={OK} /><text x={198} y={117.5} textAnchor="middle" fill="#fff" className="wh">43 750 ✓</text></g>
+    <g className="mm-pad"><Box x={76} y={46} z={6} w={8} d={8} h={8} c={OR} /></g>
+    {[0, 1].map((i) => <Cyl key={i} x={66} y={80} z={i * 4.6} r={8} h={4} c={YL} className={i ? 's6' : undefined} />)}
+    <Pill x={180} y={26} w={54} c={GREEN} className="s6">43 750 ✓</Pill>
   </Svg>,
 };
