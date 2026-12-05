@@ -42,6 +42,22 @@ export function useSceneClock(total: number, still: number) {
     return () => { cancelAnimationFrame(raf); io.disconnect(); };
   }, [total]);
 
+  // The scene is drawn on a 640 px canvas and scaled to the column, so its composition is the same at every
+  // desktop width instead of squeezing at 500 px and stretching at 900. Phones get their own layout from CSS.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      const on = window.innerWidth > 560;
+      el.classList.toggle('lz', on);
+      if (on) el.style.setProperty('--lz', String(Math.min(el.clientWidth / 640, 1.15)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const toggle = () => { stoppedRef.current = !stoppedRef.current; setStopped(stoppedRef.current); };
   const bind = { onMouseEnter: () => { hover.current = true; }, onMouseLeave: () => { hover.current = false; } };
   return { ref, t, stopped: stopped || reduced, reduced, toggle, bind };
