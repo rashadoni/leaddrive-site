@@ -387,7 +387,7 @@ export function OneDay({ lang, demoHref, children, day = true }: { lang: Lang; d
         </div>
       </section>}
 
-      <section className="od-index wrap" aria-labelledby="od-idx-h">
+      <section className="od-index wrap" id="modules" aria-labelledby="od-idx-h">
         <h2 id="od-idx-h">{COPY.idxA[lang]}</h2>
         <p className="od-index-intro">{COPY.idxIntro(lineup.length)[lang]}</p>
         <ModuleDeck lang={lang} groups={GROUPS} index={INDEX} lineup={lineup} demoHref={demoHref} />

@@ -14,9 +14,20 @@
  *   AI operator block right here, and the screen follows the recording line by line;
  * - the screen is complete at the first second (it used to open two-thirds empty and fill in);
  * - the buttons and the line of numbers live here, because the listen button needs the player.
+ *
+ * 05.12.2026, later, owner: «в hero указан лишь один модуль, а вдруг кто-то захочет зайти по другому модулю… чтоб
+ * посетитель не ушёл». Fifteen CRM sites were read for this (none of the suites opens with one narrow module; the
+ * ones that sell many modules open with the platform and a visible way to pick your own need). What changed:
+ * - the heading is about the whole platform, and under it six needs stand as buttons that are all visible at once.
+ *   A press shows that need on the screen to the right and the day stops walking: the visitor chose;
+ * - the seven-stop track under the fold is gone: on a 714 px tall laptop window it was never seen, so the first
+ *   screen said «AI operator» and nothing else;
+ * - `?m=sales` (ai, sales, inbox, booking, contracts, field) opens the page on that need, for ads and links;
+ * - every screen has «more about this module», so the visitor who came for contracts has a next step.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PRODUCT_LINEUP, type Lang } from '@/lib/product-map';
+import { solutionPath } from '@/lib/solutions';
 import { CALLS, useCallAudio } from './AiPresenter';
 
 type T3 = Record<Lang, string>;
@@ -25,7 +36,8 @@ type Row =
   | ['call', T3, T3] | ['in', T3] | ['ai', T3, T3?] | ['mic', T3] | ['big', T3]
   | ['kv', T3, T3, ('ok' | 'miss')?] | ['tags', T3[]];
 type Sky = 'night' | 'dawn' | 'day' | 'noon' | 'after' | 'dusk' | 'evening';
-type Moment = { t: string; sky: Sky; icon: string; tint: string; when: T3; title: T3; win: [T3, T3]; how: T3; rows: Row[] };
+/** `key` is the value of `?m=`; `chip` is the need on its button (name, what it means); `more` is a solution slug or an anchor. */
+type Moment = { key: string; chip: [T3, T3]; more: string; t: string; sky: Sky; icon: string; tint: string; when: T3; title: T3; win: [T3, T3]; how: T3; rows: Row[] };
 
 const DUR = 6500; // one moment
 const STEP = 420; // one line of its screen
@@ -41,7 +53,9 @@ const SKY: Record<Sky, [string, string, number, boolean]> = {
 };
 
 const COPY = {
-  now: L('İndi CRM-də', 'Сейчас в CRM', 'In the CRM now'),
+  ask: L('Sizə ilk növbədə nə lazımdır?', 'Что вам нужно в первую очередь?', 'What do you need first?'),
+  all: (n: number) => L(`Bütün ${n} modul`, `Все ${n} модулей`, `All ${n} modules`),
+  more: L('Modul haqqında ətraflı', 'Подробнее о модуле', 'More about this module'),
   sample: L('Ekranlardakı adlar və rəqəmlər uydurmadır', 'Имена и цифры на экранах выдуманы', 'Names and numbers on the screens are made up'),
   pause: L('Dayandır', 'Пауза', 'Pause'),
   play: L('Davam et', 'Дальше', 'Play'),
@@ -65,6 +79,7 @@ const PROOF: [T3, T3][] = [
 
 const MOMENTS: Moment[] = [
   {
+    key: 'ai', more: '#ai-agent', chip: [L('Zənglər 24/7', 'Звонки 24/7', 'Calls 24/7'), L('AI operator cavab verir', 'отвечает ИИ-оператор', 'the AI operator answers')],
     t: '02:14', sky: 'night', icon: '☎', tint: '#1d7a52', when: L('gecə', 'ночь', 'night'),
     title: L('Gecə zəng — AI müştərini özü yazdı', 'Ночной звонок — ИИ сам записал клиента', 'A call at night — the AI booked the client'),
     win: [L('Zənglər', 'Звонки', 'Calls'), L('Gələn · 0:20', 'Входящий · 0:20', 'Incoming · 0:20')],
@@ -79,20 +94,22 @@ const MOMENTS: Moment[] = [
     ],
   },
   {
-    t: '08:55', sky: 'dawn', icon: '◉', tint: '#14181f', when: L('səhər', 'утро', 'morning'),
-    title: L('Səslə: «Nəyi buraxdım?»', 'Голосом: «Что я пропустил?»', 'Aloud: “What did I miss?”'),
-    win: [L('Səsli köməkçi', 'Голосовой помощник', 'Voice assistant'), L('bu gün', 'сегодня', 'today')],
-    how: L('Köməkçi gecənin CRM məlumatları ilə cavab verir. Hesabatsız və əməkdaşlara zəngsiz.', 'Помощник отвечает по данным CRM за ночь. Без отчётов и звонков сотрудникам.', 'The assistant answers from the night’s CRM data. No reports, no calling around.'),
+    key: 'sales', more: 'sales-crm', chip: [L('Satış', 'Продажи', 'Sales'), L('lidlər, sövdələşmələr, təkliflər', 'лиды, сделки, КП', 'leads, deals, quotes')],
+    t: '09:10', sky: 'dawn', icon: '↗', tint: '#2f6fd6', when: L('səhər', 'утро', 'morning'),
+    title: L('Saytdan sorğu — lid, sövdələşmə və növbəti addım', 'Заявка с сайта — лид, сделка и следующий шаг', 'A website request — lead, deal and the next step'),
+    win: [L('Satış', 'Продажи', 'Sales'), L('yeni lid', 'новый лид', 'new lead')],
+    how: L('Sorğu itmir: lid özü yaranır, sövdələşmə mərhələlərlə gedir, növbəti addım tapşırıq kimi qalır.', 'Заявка не теряется: лид создаётся сам, сделка идёт по этапам, следующий шаг остаётся задачей.', 'No request is lost: the lead is created by itself, the deal moves through stages, the next step stays as a task.'),
     rows: [
-      ['mic', L('«Nəyi buraxdım?»', '«Что я пропустил?»', '“What did I miss?”')],
-      ['kv', L('3 zəng', '3 звонка', '3 calls'), L('AI cavab verdi · 2 görüş', 'ответил ИИ · 2 записи', 'answered by AI · 2 bookings')],
-      ['kv', L('14 mesaj', '14 сообщений', '14 messages'), L('12-sinə AI cavab verdi', 'на 12 ответил ИИ', 'AI answered 12')],
-      ['kv', L('2 yeni lid', '2 новых лида', '2 new leads'), L('tapşırıqlar qoyulub', 'задачи поставлены', 'tasks assigned')],
-      ['kv', L('Sizi gözləyir', 'Ждут вас', 'Waiting for you'), L('2 yazışma', '2 переписки', '2 conversations')],
-      ['tags', [L('CRM məlumatlarından', 'Из данных CRM', 'From CRM data')]],
+      ['in', L('Saytdan sorğu: 3 metrlik mətbəx mebeli lazımdır.', 'Заявка с сайта: нужна кухня на заказ, 3 метра.', 'Website request: a 3-metre fitted kitchen.')],
+      ['kv', L('Lid', 'Лид', 'Lead'), L('yaradıldı · mənbə: sayt', 'создан · источник: сайт', 'created · source: website'), 'ok'],
+      ['kv', L('Sövdələşmə', 'Сделка', 'Deal'), L('Mətbəx · 4 200 ₼', 'Кухня · 4 200 ₼', 'Kitchen · 4,200 ₼')],
+      ['kv', L('Mərhələ', 'Этап', 'Stage'), L('Ölçü → Təklif göndərildi', 'Замер → КП отправлено', 'Measuring → Quote sent')],
+      ['kv', L('Növbəti addım', 'Следующий шаг', 'Next step'), L('zəng · sabah 11:00', 'звонок · завтра 11:00', 'call · tomorrow 11:00')],
+      ['tags', [L('Sorğu itmir', 'Заявка не теряется', 'No request is lost'), L('Mərhələlər üzrə satış', 'Воронка по этапам', 'Pipeline by stage')]],
     ],
   },
   {
+    key: 'inbox', more: 'whatsapp-crm', chip: [L('WhatsApp və Instagram', 'WhatsApp и Instagram', 'WhatsApp & Instagram'), L('bütün yazışmalar bir pəncərədə', 'все чаты в одном окне', 'every chat in one window')],
     t: '11:10', sky: 'day', icon: '◎', tint: '#c2459a', when: L('gündüz', 'день', 'midday'),
     title: L('Instagram-da qiymət — AI sizin siyahıdan', 'Цена в Instagram — ИИ по вашему прайсу', 'A price on Instagram — AI quotes your list'),
     win: [L('Instagram', 'Instagram', 'Instagram'), L('Direct', 'Direct', 'Direct')],
@@ -106,6 +123,7 @@ const MOMENTS: Moment[] = [
     ],
   },
   {
+    key: 'booking', more: 'online-booking', chip: [L('Onlayn yazılış', 'Онлайн-запись', 'Online booking'), L('müştəri özü yazılır', 'клиент записывается сам', 'customers book themselves')],
     t: '13:30', sky: 'noon', icon: '✆', tint: '#22a06b', when: L('nahar', 'обед', 'lunch'),
     title: L('WhatsApp-da özü yazılır', 'Клиент сам записывается в WhatsApp', 'A client books themselves on WhatsApp'),
     win: [L('WhatsApp', 'WhatsApp', 'WhatsApp'), L('bot', 'бот', 'bot')],
@@ -120,20 +138,22 @@ const MOMENTS: Moment[] = [
     ],
   },
   {
+    key: 'contracts', more: 'contract-management', chip: [L('Müqavilələr', 'Договоры', 'Contracts'), L('VÖEN, SİMA və DocuSign imzası', 'VÖEN, подпись SİMA и DocuSign', 'VÖEN, SİMA and DocuSign signing')],
     t: '15:20', sky: 'after', icon: '▤', tint: '#f65316', when: L('günortadan sonra', 'после обеда', 'afternoon'),
     title: L('Müqavilə: VÖEN yazdınız — rekvizitlər özü doldu', 'Договор: ввели VÖEN — реквизиты заполнились сами', 'Contract: type the VÖEN, the details fill in'),
     win: [L('Yeni müqavilə', 'Новый договор', 'New contract'), L('addım 2 / 4', 'шаг 2 / 4', 'step 2 / 4')],
-    how: L('Şablon — öz Word müqavilənizdən. Rekvizitlər vergi reyestrindən. İmza keçidlə.', 'Шаблон — ваш договор из Word. Реквизиты из налогового реестра. Подпись по ссылке.', 'The template is your own Word contract. Details come from the tax register. Signed by link.'),
+    how: L('Şablon — öz Word müqavilənizdən. Rekvizitlər vergi reyestrindən. İmza: SİMA, DocuSign və ya keçidlə.', 'Шаблон — ваш договор из Word. Реквизиты из налогового реестра. Подпись: SİMA, DocuSign или по ссылке.', 'The template is your own Word contract. Details come from the tax register. Signing: SİMA, DocuSign or by link.'),
     rows: [
       ['kv', L('Müştərinin VÖEN-i', 'VÖEN клиента', 'Client’s VÖEN'), L('1402 345 671', '1402 345 671', '1402 345 671')],
       ['kv', L('Ad', 'Название', 'Name'), L('«Nümunə Servis» MMC', '«Nümunə Servis» MMC', 'Nümunə Servis LLC')],
       ['kv', L('Direktor', 'Директор', 'Director'), L('Rəşidov Elvin', 'Рашидов Эльвин', 'Elvin Rashidov')],
       ['kv', L('Bank və hesab', 'Банк и счёт', 'Bank and account'), L('Kapital Bank · …4401', 'Kapital Bank · …4401', 'Kapital Bank · …4401')],
-      ['kv', L('İmza', 'Подпись', 'Signature'), L('keçidlə', 'по ссылке', 'by link')],
-      ['tags', [L('Rekvizitlər reyestrdən', 'Реквизиты из реестра', 'Details from the register'), L('Word şablonunuz', 'Ваш шаблон Word', 'Your Word template')]],
+      ['kv', L('İmza', 'Подпись', 'Signature'), L('SİMA · DocuSign · keçidlə', 'SİMA · DocuSign · по ссылке', 'SİMA · DocuSign · by link')],
+      ['tags', [L('Rekvizitlər reyestrdən', 'Реквизиты из реестра', 'Details from the register'), L('SİMA və DocuSign', 'SİMA и DocuSign', 'SİMA and DocuSign')]],
     ],
   },
   {
+    key: 'field', more: 'field-sales-crm', chip: [L('Sahə komandası', 'Команда в поле', 'Field team'), L('marşrutlar, vizitlər, GPS', 'маршруты, визиты, GPS', 'routes, visits, GPS')],
     t: '17:45', sky: 'dusk', icon: '⌖', tint: '#14402f', when: L('axşam', 'вечер', 'evening'),
     title: L('Marşrut bitdi: hər vizitin yeri və şəkli var', 'Маршрут закончен: у каждого визита место и фото', 'Route done: every visit has its place and photo'),
     win: [L('Marşrut · Rauf', 'Маршрут · Рауф', 'Route · Rauf'), L('10 vizitdən 9-u', '9 из 10 визитов', '9 of 10 visits')],
@@ -144,19 +164,6 @@ const MOMENTS: Moment[] = [
       ['kv', L('Klinika · Nizami küç.', 'Клиника · ул. Низами', 'Clinic · Nizami St.'), L('qapıda · 3 şəkil', 'у двери · 3 фото', 'at the door · 3 photos'), 'ok'],
       ['kv', L('Mağaza «Ev üçün» · Xətai', 'Магазин «Эв учун» · Хатаи', 'Ev üçün store · Khatai'), L('bağlı idi, keçirildi', 'закрыто, перенёс', 'closed, moved'), 'miss'],
       ['tags', [L('9 vizit GPS ilə təsdiqlənib', '9 визитов подтверждены GPS', '9 visits confirmed by GPS')]],
-    ],
-  },
-  {
-    t: '19:05', sky: 'evening', icon: '₼', tint: '#7c5ce0', when: L('günün sonu', 'конец дня', 'end of day'),
-    title: L('Kartla ödədi: borc bağlandı, xal yazıldı', 'Оплатил картой: долг закрыт, баллы начислены', 'Paid by card: debt closed, points added'),
-    win: [L('Hesab HF-118', 'Счёт HF-118', 'Invoice HF-118'), L('kartla ödəniş', 'оплата картой', 'card payment')],
-    how: L('Hesab ödəniş keçidi ilə gedir. Ödənilməyənə qədər CRM özü xatırladır.', 'Счёт уходит со ссылкой на оплату. Пока не оплачен, CRM сама напоминает клиенту.', 'The invoice goes out with a payment link. Until it is paid, the CRM reminds the client itself.'),
-    rows: [
-      ['kv', L('Səbinə Kərimova', 'Сабина Керимова', 'Sabina Karimova'), L('2 300 ₼', '2 300 ₼', '2,300 ₼')],
-      ['big', L('Ödənildi ✓', 'Оплачено ✓', 'Paid ✓')],
-      ['kv', L('Borc', 'Долг', 'Debt'), L('0 ₼', '0 ₼', '0 ₼'), 'ok'],
-      ['kv', L('Loyallıq xalları', 'Баллы лояльности', 'Loyalty points'), L('+23', '+23', '+23')],
-      ['tags', [L('Xatırlatmanı CRM özü göndərdi', 'Напоминание отправила сама CRM', 'The CRM sent the reminder itself')]],
     ],
   },
 ];
@@ -188,7 +195,6 @@ export function HeroDay({ lang, children, cta }: { lang: Lang; children: ReactNo
   const [busy, setBusy] = useState(false); // the recording is being fetched
   const audio = useCallAudio(CALL.src, CALL.dur);
   const reduce = useRef(false);
-  const railRef = useRef<HTMLDivElement>(null);
   const dayRef = useRef<HTMLDivElement>(null);
   const tallest = useRef(0);
   const shown = useRef(minutes(MOMENTS[0].t));
@@ -202,6 +208,10 @@ export function HeroDay({ lang, children, cta }: { lang: Lang; children: ReactNo
 
   useEffect(() => {
     reduce.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // `?m=contracts` (an ad or a link about one module) opens the page on that need, and the day does not walk away from it.
+    const want = new URLSearchParams(window.location.search).get('m');
+    const at = want ? MOMENTS.findIndex((x) => x.key === want) : -1;
+    if (at >= 0) { setCur(at); setStopped(true); return; }
     if (reduce.current) setStopped(true); else setRun(1);
   }, []);
 
@@ -258,18 +268,18 @@ export function HeroDay({ lang, children, cta }: { lang: Lang; children: ReactNo
     return () => window.removeEventListener('resize', on);
   }, []);
 
-  // On a phone the track scrolls sideways: keep the current moment in view.
-  useEffect(() => {
-    const r = railRef.current, on = r?.children[cur] as HTMLElement | undefined;
-    if (r && on && r.scrollWidth > r.clientWidth) r.scrollTo({ left: on.offsetLeft - r.offsetLeft, behavior: reduce.current ? 'auto' : 'smooth' });
-  }, [cur]);
-
   const quiet = () => { if (audio.playing) audio.toggle(); setListen(false); setBusy(false); };
-  const pick = (i: number) => { if (listen) quiet(); setStep(99); setCur(i); setRun((r) => r + 1); setCycle((c) => c + 1); };
+  /** The visitor chose a need: show it and stay on it. On a phone the screen is under the buttons — bring it into view. */
+  const pick = (i: number) => {
+    if (listen) quiet();
+    setCur(i); setStopped(true); setRun((r) => Math.max(2, r + 1)); setCycle((c) => c + 1);
+    const el = dayRef.current;
+    if (el && el.getBoundingClientRect().top > window.innerHeight - 220) el.scrollIntoView({ block: 'center', behavior: reduce.current ? 'auto' : 'smooth' });
+  };
   /** Play, pause or replay the call. The first press brings the night call back on screen. */
   const hear = () => {
     if (audio.playing) { audio.toggle(); return; }
-    if (!listen) { setListen(true); setCur(0); }
+    if (!listen) { setListen(true); setCur(0); setStep(99); }
     setBusy(true);
     audio.toggle();
   };
@@ -285,11 +295,43 @@ export function HeroDay({ lang, children, cta }: { lang: Lang; children: ReactNo
     ? <span className="lh-wave live" aria-hidden="true">{Array.from({ length: 8 }, (_, j) => <i key={j} style={{ height: `${Math.round(5 + audio.level * (9 + ((j * 5) % 8) * 1.6))}px` }} />)}</span>
     : <button type="button" className="lh-mini" onClick={hear}>{glyph}{COPY.mini[lang]}</button>;
 
+  const more = m.more.startsWith('#') ? m.more : solutionPath(lang, m.more);
+
   return (
     <>
       <div className="lh-grid">
-        <div className="lh-copy">
+        <div className="lh-top">
           {children}
+          <div className="lh-ask">
+            <div className="lh-ask-h"><p id="lh-ask-h">{COPY.ask[lang]}</p><a href="#modules">{COPY.all(PRODUCT_LINEUP.length)[lang]} <span aria-hidden="true">↓</span></a></div>
+            <div className={`lh-chips${paused ? ' paused' : ''}`} role="group" aria-labelledby="lh-ask-h">
+              {MOMENTS.map((x, i) => (
+                <button key={x.key} type="button" className={`lh-chip${i === cur ? ' on' : ''}`} aria-pressed={i === cur} onClick={() => pick(i)}>
+                  <i style={{ background: x.tint }} aria-hidden="true">{x.icon}</i>
+                  <span><b>{x.chip[0][lang]}</b><small>{x.chip[1][lang]}</small></span>
+                  {i === cur && !stopped && <u key={`${cur}-${cycle}`} style={{ animationDuration: `${DUR}ms` }} aria-hidden="true" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div ref={dayRef} className={`lh-day${live ? ' live' : ''}`} role="group" aria-label={COPY.day[lang]}
+          onMouseEnter={() => { if (hoverable() && !listen) { setHover(true); setStep(99); } }}
+          onMouseLeave={() => { if (!hover) return; setHover(false); setCycle((c) => c + 1); }}>
+          {(Object.keys(SKY) as Sky[]).map((k) => <div key={k} className="lh-sky" style={{ background: `linear-gradient(160deg, ${SKY[k][0]} 0%, ${SKY[k][1]} 100%)`, opacity: k === m.sky ? 1 : 0 }} />)}
+          <div className="lh-stars" aria-hidden="true" style={{ opacity: sky[3] ? 0 : 1 }}>{[[38, 9], [52, 20], [64, 6], [74, 16], [86, 8], [93, 22], [46, 13]].map(([x, y]) => <i key={x} style={{ left: `${x}%`, top: `${y}%` }} />)}</div>
+          <div className={`lh-orb ${sky[3] ? 'sun' : 'moon'}`} aria-hidden="true" style={{ '--p': cur / (MOMENTS.length - 1), top: `${110 - sky[2] * 84}px` } as CSSProperties} />
+          <div className="lh-head"><span className="lh-clock">{clock}</span><span className="lh-when">{m.when[lang]}</span></div>
+          <div className="lh-scr">
+            <div className="lh-sh"><i style={{ background: m.tint }} aria-hidden="true">{m.icon}</i>{m.win[0][lang]}<small>{live && !audio.ended ? <><em className="lh-rec" />{COPY.live[lang]} · {mmss(audio.t)}</> : m.win[1][lang]}</small></div>
+            <div className="lh-sb">{m.rows.map((r, k) => <div key={`${cur}-${k}`} className={`lh-it${upTo >= k ? ' in' : live ? ' soon' : ''}${saying === k ? ' say' : ''}`}>{line(r, lang, cur === 0 ? side : undefined)}</div>)}</div>
+          </div>
+          <div className="lh-foot"><p>{live ? COPY.spoken[lang] : m.how[lang]}</p>
+            <a className="lh-more" href={more}>{COPY.more[lang]} <span aria-hidden="true">→</span></a>
+            <button type="button" className="lh-pp" aria-label={stopped ? COPY.play[lang] : COPY.pause[lang]} onClick={() => { if (listen) { quiet(); return; } setStopped(!stopped); setStep(99); setRun((r) => r || 1); setCycle((c) => c + 1); }}>{stopped ? '▶' : '❚❚'}</button>
+          </div>
+        </div>
+        <div className="lh-bot">
           <div className="hs-acts">
             <button type="button" className={`lh-hear${audio.playing ? ' on' : ''}${busy && !audio.playing ? ' busy' : ''}`} onClick={hear} aria-pressed={audio.playing}>
               <span className="lh-hear-disc">{glyph}</span>
@@ -299,31 +341,7 @@ export function HeroDay({ lang, children, cta }: { lang: Lang; children: ReactNo
             {cta}
           </div>
           <ul className="lh-proof">{PROOF.map(([n, t]) => <li key={t.en}><b>{n[lang]}</b><span>{t[lang]}</span></li>)}</ul>
-          <p className="lh-now" aria-live="polite"><b>{COPY.now[lang]}</b><span key={cur}>{m.title[lang]}</span></p>
         </div>
-        <div ref={dayRef} className={`lh-day${live ? ' live' : ''}`} role="group" aria-label={COPY.day[lang]}
-          onMouseEnter={() => { if (hoverable() && !listen) { setHover(true); setStep(99); } }}
-          onMouseLeave={() => { if (!hover) return; setHover(false); setCycle((c) => c + 1); }}>
-          {(Object.keys(SKY) as Sky[]).map((k) => <div key={k} className="lh-sky" style={{ background: `linear-gradient(160deg, ${SKY[k][0]} 0%, ${SKY[k][1]} 100%)`, opacity: k === m.sky ? 1 : 0 }} />)}
-          <div className="lh-stars" aria-hidden="true" style={{ opacity: sky[3] ? 0 : 1 }}>{[[38, 9], [52, 20], [64, 6], [74, 16], [86, 8], [93, 22], [46, 13]].map(([x, y]) => <i key={x} style={{ left: `${x}%`, top: `${y}%` }} />)}</div>
-          <div className={`lh-orb ${sky[3] ? 'sun' : 'moon'}`} aria-hidden="true" style={{ '--p': cur / 6, top: `${110 - sky[2] * 84}px` } as CSSProperties} />
-          <div className="lh-head"><span className="lh-clock">{clock}</span><span className="lh-when">{m.when[lang]}</span></div>
-          <div className="lh-scr">
-            <div className="lh-sh"><i style={{ background: m.tint }} aria-hidden="true">{m.icon}</i>{m.win[0][lang]}<small>{live && !audio.ended ? <><em className="lh-rec" />{COPY.live[lang]} · {mmss(audio.t)}</> : m.win[1][lang]}</small></div>
-            <div className="lh-sb">{m.rows.map((r, k) => <div key={`${cur}-${k}`} className={`lh-it${upTo >= k ? ' in' : live ? ' soon' : ''}${saying === k ? ' say' : ''}`}>{line(r, lang, cur === 0 ? side : undefined)}</div>)}</div>
-          </div>
-          <div className="lh-foot"><p>{live ? COPY.spoken[lang] : m.how[lang]}</p>
-            <button type="button" className="lh-pp" aria-label={stopped ? COPY.play[lang] : COPY.pause[lang]} onClick={() => { if (listen) { quiet(); return; } setStopped(!stopped); setStep(99); setCycle((c) => c + 1); }}>{stopped ? '▶' : '❚❚'}</button>
-          </div>
-        </div>
-      </div>
-      <div className={`lh-track${paused ? ' paused' : ''}`} ref={railRef}>
-        {MOMENTS.map((x, i) => (
-          <button key={x.t} type="button" className={`lh-st${i < cur ? ' done' : ''}${i === cur ? ' on' : ''}`} aria-current={i === cur} onClick={() => pick(i)}>
-            <i key={i === cur ? `${cur}-${cycle}` : 'x'} style={i === cur && !stopped ? { animationDuration: `${DUR}ms` } : undefined} />
-            <b>{x.t}</b><span>{x.title[lang]}</span>
-          </button>
-        ))}
       </div>
       <p className="lh-note">{COPY.sample[lang]}</p>
     </>

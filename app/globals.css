@@ -643,7 +643,7 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 /* Short home page (04.12.2026): the live first screen (lh-*, below) and the price box next to the start steps. */
 .hs-hero{padding:26px 0 8px;overflow:clip}
 .hs-hero h1{font-size:clamp(34px,4.5vw,60px);line-height:1.06;margin-top:0;letter-spacing:-.05em;text-wrap:balance}
-.hs-hero h1 em{font-style:normal;color:var(--orange)}
+.hs-hero h1 em{display:block;font-style:normal;color:var(--orange)}
 .hs-lead{margin-top:20px;font-size:18px;line-height:1.6;color:var(--text-muted);max-width:60ch}
 .hs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:28px}
 .hs-start-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:10px}
@@ -657,8 +657,31 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 @media(max-width:680px){.hs-hero{padding-top:28px}.hs-lead{font-size:16px}}
 
 
-/* Live first screen (HeroDay.tsx, 04.12.2026): text left, a working day passing on the right, the day's track below. */
-.lh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(28px,3.4vw,52px);align-items:center}
+/* Live first screen (HeroDay.tsx): the heading and six needs on the left, the chosen need on the screen to the right,
+   the buttons and the numbers under the needs. On a phone: heading, needs, screen, buttons. */
+.lh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-areas:"top day" "bot day";column-gap:clamp(28px,3.4vw,52px)}
+.lh-top{grid-area:top;align-self:end;min-width:0}.lh-bot{grid-area:bot;align-self:start;min-width:0}.lh-day{grid-area:day;align-self:center}
+.lh-ask{margin-top:22px}
+.lh-ask-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lh-ask-h p{font-size:15px;font-weight:600;color:var(--foreground)}
+.lh-ask-h a{font-size:14.5px;font-weight:600;color:var(--orange-dark);white-space:nowrap}
+.lh-ask-h a:hover{text-decoration:underline}
+.lh-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.lh-chip{position:relative;overflow:hidden;display:flex;align-items:center;gap:11px;min-height:54px;padding:7px 12px 7px 9px;border-radius:14px;background:#fff;color:inherit;text-align:left;box-shadow:inset 0 0 0 1px #dfe2e7;transition:box-shadow .2s,background .2s,transform .2s}
+.lh-chip:hover{box-shadow:inset 0 0 0 1.5px #14181f;transform:translateY(-1px)}
+.lh-chip:active{transform:scale(.98)}
+.lh-chip.on{background:#fff5ef;box-shadow:inset 0 0 0 2px var(--orange)}
+.lh-chip:focus-visible,.lh-more:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.lh-chip>i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:15px;color:#fff;flex:none}
+.lh-chip>span{min-width:0}
+.lh-chip b{display:block;font-size:15px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.lh-chip small{display:block;margin-top:2px;font-size:12.5px;line-height:1.25;color:var(--text-muted)}
+.lh-chip u{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--orange);animation:lh-fill linear forwards}
+.lh-chips.paused .lh-chip u{animation-play-state:paused}
+.lh-foot p{flex:1;min-width:0}
+.lh-more{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #ffffff73;background:#ffffff1f;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;flex:none}
+.lh-more:hover{background:#ffffff3d}
+.od-index{scroll-margin-top:84px}
 /* The listen button plays the sample call in place; the numbers under it are facts of the product (05.12.2026). */
 .lh-hear{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:7px 22px 7px 7px;border-radius:999px;background:#14181f;color:#fff;text-align:left;transition:background .2s,transform .2s}
 .lh-hear:hover{background:#000;transform:translateY(-1px)}
@@ -682,14 +705,8 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 .lh-rec{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:7px;animation:lh-blink 1s steps(2) infinite}
 @keyframes lh-wait{from{opacity:1}to{opacity:.45}}
 @keyframes lh-blink{50%{opacity:.25}}
-.lh-now{margin-top:24px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-.lh-now b{font-size:15px;color:var(--orange-dark);font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.lh-now b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);animation:lh-ping 1.6s ease-out infinite}
-.lh-now span{font-size:19px;font-weight:700;letter-spacing:-.02em;animation:lh-up .5s ease both}
 .lh-day{position:relative;border-radius:28px;overflow:hidden;padding:26px 26px 22px;color:#fff;min-height:596px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px #14181f66;isolation:isolate}
 .lh-sky{position:absolute;inset:0;z-index:-2;transition:opacity 1.2s ease}
-.lh-stars{position:absolute;inset:0;z-index:-1;transition:opacity 1.2s;pointer-events:none}
-.lh-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.7}
 .lh-orb{position:absolute;z-index:-1;left:calc(52% + var(--p,0)*40%);width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);transition:left 1.4s cubic-bezier(.4,0,.2,1),top 1.4s cubic-bezier(.4,0,.2,1),background-color 1.2s,box-shadow 1.2s}
 .lh-orb.sun{background:#ffd27a;box-shadow:0 0 0 14px #ffd27a26,0 0 60px 20px #ffd27a55}
 .lh-orb.moon{background:transparent;box-shadow:inset -11px -5px 0 0 #eef2ff}
@@ -727,17 +744,6 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 .lh-foot p{opacity:.92;max-width:34em;line-height:1.5}
 .lh-pp{border:1px solid #ffffff66;background:#ffffff1f;color:#fff;border-radius:999px;width:40px;height:40px;font-size:14px;flex:none}
 .lh-pp:hover{background:#ffffff38}
-.lh-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:22px}
-.lh-st{background:none;text-align:left;color:inherit;padding:14px 4px 0;position:relative;display:flex;flex-direction:column;align-self:start}
-.lh-st::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:#e6e8ec}
-.lh-st i{position:absolute;left:0;top:0;height:3px;border-radius:3px;background:var(--orange);width:0}
-.lh-st.done i{width:100%}
-.lh-st.on i{animation:lh-fill linear forwards}
-.lh-track.paused .lh-st.on i{animation-play-state:paused}
-.lh-st b{font-size:14px;font-variant-numeric:tabular-nums;color:var(--text-muted)}
-.lh-st span{font-size:14px;font-weight:600;line-height:1.35;color:var(--text-muted);margin-top:2px}
-.lh-st.on b{color:var(--orange-dark)}
-.lh-st.on span,.lh-st:hover span{color:var(--foreground)}
 .lh-note{color:var(--text-muted);font-size:13px;margin-top:16px}
 @keyframes lh-fill{to{width:100%}}
 @keyframes lh-ring{0%{box-shadow:0 0 0 0 #1d7a5266}100%{box-shadow:0 0 0 14px #1d7a5200}}
@@ -745,11 +751,12 @@ dialog.modal{position:relative;margin:0;border:0;max-width:none;inset:auto}
 @keyframes lh-w{0%,100%{height:5px}50%{height:20px}}
 @keyframes lh-up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:1360px) and (min-width:1061px){.lh-proof{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1060px){.lh-grid{grid-template-columns:minmax(0,1fr)}.lh-day{min-height:520px}}
-@media(max-width:720px){.lh-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:6px;scrollbar-width:none}.lh-st{flex:0 0 62%;scroll-snap-align:start}.lh-now{display:none}}
-/* Phone: the heading, one sentence and the listen button, then the scene at once; the demo button and the numbers follow it. */
-@media(max-width:720px){.lh-grid{display:flex;flex-direction:column;gap:0}.lh-copy,.lh-copy .hs-acts{display:contents}.hs-lead{margin-top:14px}.hs-lead span{display:none}.lh-hear{order:1;margin-top:20px;align-self:stretch}.lh-day{order:2;margin-top:16px}.lh-copy .cta{order:3;margin-top:18px;justify-content:space-between;align-self:stretch}.lh-mini{display:none}.lh-proof{order:4;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.lh-day{padding:18px 16px 16px;border-radius:22px;min-height:500px}.lh-sb{padding:14px}.lh-bub{font-size:14.5px}.lh-foot p{font-size:13.5px}}
+@media(max-width:1060px){.lh-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "day" "bot"}.lh-day{min-height:520px;margin-top:22px}}
+/* Phone: the heading, one sentence and the six needs, then the screen at once; the buttons and the numbers follow it. */
+@media(max-width:720px){.hs-lead{margin-top:14px}.hs-lead span{display:none}.lh-ask{margin-top:18px}.lh-chip{min-height:52px;gap:9px;padding:6px 9px 6px 7px}.lh-chip>i{width:30px;height:30px;font-size:13px}.lh-chip b{font-size:14px}.lh-chip small{font-size:12px}.lh-ask{display:flex;flex-direction:column}.lh-ask-h{display:contents}.lh-ask-h a{order:2;margin-top:12px;align-self:flex-start}.lh-day{margin-top:16px}.lh-foot{flex-wrap:wrap}.lh-foot p{flex:1 0 100%}.lh-more{margin-right:auto}.lh-bot .hs-acts{flex-direction:column;align-items:stretch;margin-top:18px}.lh-bot .cta{justify-content:space-between}.lh-mini{display:none}.lh-proof{margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* A laptop window about 700 px tall: the heading, the needs and the buttons all stay on the first screen. */
+@media(min-width:1061px) and (max-height:800px){.hs-hero h1{font-size:clamp(34px,3.4vw,50px)}.hs-lead{margin-top:14px;font-size:17px;line-height:1.5}.lh-ask{margin-top:18px}.hs-acts{margin-top:20px}.lh-proof{margin-top:20px;padding-top:16px}.lh-day{min-height:540px;padding:20px 24px 18px}.lh-clock{font-size:clamp(48px,4.4vw,62px)}.lh-scr{margin-top:14px}.lh-sh{padding:11px 18px}.lh-sb{padding:12px 18px;gap:8px}.lh-bub{padding:9px 14px}.lh-call{padding:10px 14px}.lh-kv{padding:8px 0}.lh-foot{margin-top:12px}}
+@media(max-width:520px){.lh-chip{min-height:46px}.lh-chip small{display:none}.lh-day{padding:18px 16px 16px;border-radius:22px;min-height:500px}.lh-sb{padding:14px}.lh-bub{font-size:14.5px}.lh-foot p{font-size:13.5px}}
 /* On a phone the clock takes half the card: the sun and moon travel the right half only. */
 @media(max-width:520px){.lh-orb{left:calc(64% + var(--p,0)*26%);width:38px;height:38px}}
-@media(prefers-reduced-motion:reduce){.lh-it{transition:none}.lh-ring,.lh-wave i,.lh-now b::before,.lh-now span,.lh-hear-disc,.lh-rec{animation:none}.lh-st.on i{animation:none;width:100%}.lh-orb,.lh-sky,.lh-stars{transition:none}}
+@media(prefers-reduced-motion:reduce){.lh-it{transition:none}.lh-ring,.lh-wave i,.lh-hear-disc,.lh-rec{animation:none}.lh-chip u{animation:none;width:0}.lh-orb,.lh-sky,.lh-stars{transition:none}}
