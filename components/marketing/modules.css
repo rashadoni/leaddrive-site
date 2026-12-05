@@ -127,6 +127,13 @@
 .mx-btn.main{background:var(--od-orange-dark);color:#fff;box-shadow:none}
 .mx-btn.main:hover{background:#a5330a}
 
+/* Six narrow columns: the name gets the whole row, the button sits under it. Beside the name, «Открыть» cut
+   long Russian names («Лояльност…») and pushed others onto three lines. */
+@media (min-width:1181px){
+  .mx-body{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding:8px 14px 14px}
+  .mx-body b{min-height:38px}
+  .mx-open{grid-column:1;grid-row:auto;justify-self:start}
+}
 @media (max-width:1180px){
   .mx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mx-line{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;align-self:start}
