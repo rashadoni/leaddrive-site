@@ -25,7 +25,7 @@ type CallData = { src: string; dur: number; env: readonly number[]; lines: reado
 type Dir = { id: string; label: string; chatTitle?: string; who: string; listen: string; did: readonly string[]; msgs?: readonly Msg[] };
 
 // Loudness (three bars per second) and line timings are measured from each file.
-const CALLS: Record<string, CallData> = {
+export const CALLS: Record<string, CallData> = {
   pharmacy: { src: '/media/ai-calls/aptek-sulafat.mp3', dur: 28.9, env: [0,91,83,75,70,57,43,73,14,82,82,73,9,41,79,74,52,56,46,6,70,73,58,32,0,0,51,41,14,86,83,75,68,66,61,71,60,4,76,39,0,0,66,92,81,84,100,75,69,63,17,74,83,74,84,55,67,19,0,5,91,85,80,77,52,85,68,72,76,59,1,0,8,85,39,57,93,82,58,52,4,64,84,76,65,0], lines: [
     { ai: true, a: 0.35, b: 8.04, az: 'Dərman anbarı, satış şöbəsi, salam! Nömrəniz «Mərkəzi aptek» kimi qeydə alınıb. Düzdürsə, sifarişinizi deyin.', ru: 'Аптечный склад, отдел продаж, здравствуйте! Ваш номер записан как «Mərkəzi aptek». Если верно — говорите заказ.', en: 'Pharmacy warehouse, sales desk, hello! Your number is on file as «Mərkəzi aptek». If that is right, go ahead with your order.' },
     { ai: false, a: 8.74, b: 13.35, az: 'Düzdür. Parasetamol beş yüz, on qutu.', ru: 'Верно. Парацетамол 500, десять коробок.', en: 'Right. Paracetamol 500, ten boxes.' },
@@ -173,7 +173,7 @@ function Chat({ msgs, ai }: { msgs: readonly Msg[]; ai: string }) {
  * CSP allows this (connect-src 'self'); a blob: or data: media URL would be blocked by media-src 'self'.
  * The analyser also gives the real loudness of the voice, which drives the orb.
  */
-function useCallAudio(src: string, duration: number) {
+export function useCallAudio(src: string, duration: number) {
   const ctx = useRef<AudioContext | null>(null);
   const buf = useRef<AudioBuffer | null>(null);
   const node = useRef<AudioBufferSourceNode | null>(null);
