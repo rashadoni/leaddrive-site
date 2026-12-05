@@ -11,6 +11,21 @@ const L = (az: string, ru: string, en: string): T3 => ({ az, ru, en });
  * `about` is optional: without it the card keeps the product-map paragraph.
  */
 export const MODULE_COPY: Record<string, { about?: T3; inside: T3[] }> = {
+  muqavile: {
+    about: L(
+      'Şablondan imza və ödənişə qədər: VÖEN yazırsınız — rekvizitlər özü dolur, müqavilə təsdiqdən keçir və imzalanır. SİMA və DocuSign ilə inteqrasiya var; şəxsi keçidlə, WhatsApp kodu ilə imza da mümkündür.',
+      'От шаблона до подписи и оплаты: пишете VÖEN — реквизиты заполняются сами, договор проходит согласование и подписывается. Есть интеграция с SİMA и DocuSign; можно подписать и по личной ссылке с кодом из WhatsApp.',
+      'From template to signature and payment: type the VÖEN and the details fill in, the contract passes approval and gets signed. It integrates with SİMA and DocuSign; signing by personal link with a WhatsApp code works too.',
+    ),
+    inside: [
+      L('Hazır şablonlar və VÖEN ilə usta', 'Готовые шаблоны и мастер по VÖEN', 'Ready templates and a wizard by VÖEN'),
+      L('SİMA və DocuSign ilə inteqrasiya', 'Интеграция с SİMA и DocuSign', 'Integration with SİMA and DocuSign'),
+      L('Keçidlə imza, WhatsApp kodu ilə', 'Подпись по ссылке с кодом из WhatsApp', 'Signing by link with a WhatsApp code'),
+      L('Bir toxunuşla və ya marşrutla təsdiq', 'Согласование в одно нажатие или по маршруту', 'Approval in one tap or by a route'),
+      L('Ödəniş qrafiki və uzadılma xatırlatmaları', 'График оплат и напоминания о продлении', 'Payment schedule and renewal reminders'),
+      L('Reyestr, qiymət protokolu və akt', 'Реестр, протокол цены и акт', 'Registry, price protocol and acceptance act'),
+    ],
+  },
   tabel: {
     about: L(
       'İşçi iş gününü telefonda bir düymə ilə başladır və bitirir. Kadrlar dərhal kimin işdə olduğunu, kimin gecikdiyini görür, ayın sonunda isə hazır tabel alır. Barmaq izi və üz toplanmır.',
