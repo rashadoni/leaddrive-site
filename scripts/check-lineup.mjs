@@ -42,6 +42,17 @@ for (const key of b.keys()) {
 }
 for (const key of grouped) if (!b.has(key)) problems.push(`the home page index lists "${key}", which is not in PRODUCT_LINEUP`);
 
+// Every tile of the home page board has its small picture and its opened card (ModuleMinis.tsx, ModuleDeck.tsx):
+// a module without them would silently drop out of the board.
+const minis = readFileSync(new URL('../components/marketing/ModuleMinis.tsx', import.meta.url), 'utf8');
+const deck = readFileSync(new URL('../components/marketing/ModuleDeck.tsx', import.meta.url), 'utf8');
+const pictured = new Set([...minis.matchAll(/^  ([a-z]+): <Svg>/gm)].map((m) => m[1]));
+const carded = new Set([...deck.matchAll(/^  ([a-z]+): \{ (?:scene|about|inside): /gm)].map((m) => m[1]));
+for (const key of b.keys()) {
+  if (!pictured.has(key)) problems.push(`PRODUCT_LINEUP entry "${b.get(key)}" (${key}) has no picture in ModuleMinis.tsx`);
+  if (!carded.has(key)) problems.push(`PRODUCT_LINEUP entry "${b.get(key)}" (${key}) has no card in ModuleDeck.tsx DETAIL`);
+}
+
 if (problems.length) fail(problems.join('\n'));
 console.log(`lineup: ${tiles.length} modules, the presentation and the site agree`);
 
