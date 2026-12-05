@@ -17,10 +17,11 @@ import { ease, span, useSceneClock } from './useSceneClock';
 type Variant = 'salon' | 'clinic';
 /** [column, start, minutes, client, service index] */
 type Ev = [number, string, number, string, number];
-type Data = { biz: string; ini: string; who: string; tel: string; staff: string[]; short: string[]; spec?: number[]; dur: number; ev: Ev[]; offer: [number, string][]; pick: number; addr: string };
+type Data = { earlier: number[]; biz: string; ini: string; who: string; tel: string; staff: string[]; short: string[]; spec?: number[]; dur: number; ev: Ev[]; offer: [number, string][]; pick: number; addr: string };
 
 const D: Record<Variant, Data> = {
   salon: {
+    earlier: [3, 12, 6, 9, 4],
     biz: 'Salon «Nərgiz»', ini: 'N', who: 'Aysel K.', tel: '+994 50 *** ** 27', staff: ['Leyla', 'Günay', 'Sevinc'], short: ['Leyla', 'Günay', 'Sevinc'], dur: 60, addr: 'Nizami küç. 41',
     ev: [[0, '09:30', 60, 'Nərmin A.', 0], [0, '12:30', 90, 'Səbinə R.', 3], [0, '14:30', 60, 'Ülviyyə H.', 0], [0, '17:00', 60, 'Lalə M.', 2],
       [1, '09:00', 60, 'Kamilə S.', 1], [1, '10:30', 60, 'Aytən Q.', 0], [1, '11:30', 60, 'Rəna D.', 2], [1, '14:30', 90, 'Röya N.', 3], [1, '16:30', 60, 'Gülnar İ.', 0],
@@ -28,6 +29,7 @@ const D: Record<Variant, Data> = {
     offer: [[0, '11:00'], [1, '13:00'], [0, '16:00']], pick: 1,
   },
   clinic: {
+    earlier: [6, 15, 9, 13, 7],
     biz: '«Mərcan Klinik»', ini: 'M', who: 'Fərid N.', tel: '+994 55 *** ** 63', staff: ['Dr. Nigar Ə.', 'Dr. Rauf H.', 'Dr. Səbinə Q.'], short: ['Dr. Nigar', 'Dr. Rauf', 'Dr. Səbinə'], spec: [0, 0, 1], dur: 30, addr: 'Təbriz küç. 18',
     ev: [[0, '09:00', 30, 'Vüqar M.', 0], [0, '09:30', 30, 'Səidə K.', 3], [0, '10:30', 30, 'Anar B.', 0], [0, '12:00', 60, 'Elmira H.', 0], [0, '14:00', 30, 'Lətafət Ş.', 3], [0, '15:00', 30, 'Ramin Ə.', 0], [0, '17:30', 60, 'Könül Y.', 0],
       [1, '09:00', 60, 'Zaur T.', 0], [1, '10:30', 60, 'İlahə P.', 3], [1, '11:30', 30, 'Murad S.', 0], [1, '13:30', 30, 'Gülşən A.', 0], [1, '14:30', 60, 'Emin R.', 3], [1, '16:00', 60, 'Nərgiz F.', 0],
@@ -36,24 +38,24 @@ const D: Record<Variant, Data> = {
   },
 };
 
-type Words = { ask: string; svc: string; svcs: string[]; spec: string[]; title: string; staffW: string; count: string };
+type Words = { ask: string; svc: string; svcs: string[]; spec: string[]; title: string; staffW: string; count: string; was: [string, string, number] };
 const W: Record<Variant, Record<Lang, Words>> = {
   salon: {
-    az: { ask: 'Salam! Sabah manikürə gəlmək olar?', svc: 'Manikür', svcs: ['Manikür', 'Saç kəsimi', 'Pedikür', 'Saç boyası'], spec: [], title: 'Yazılışlar', staffW: 'Usta', count: 'yazılış' },
-    ru: { ask: 'Здравствуйте! Можно завтра на маникюр?', svc: 'Маникюр', svcs: ['Маникюр', 'Стрижка', 'Педикюр', 'Окрашивание'], spec: [], title: 'Записи', staffW: 'Мастер', count: 'записей' },
-    en: { ask: 'Hi! Can I come in for a manicure tomorrow?', svc: 'Manicure', svcs: ['Manicure', 'Haircut', 'Pedicure', 'Hair colour'], spec: [], title: 'Bookings', staffW: 'Specialist', count: 'booked' },
+    az: { ask: 'Salam! Sabah manikürə gəlmək olar?', svc: 'Manikür', svcs: ['Manikür', 'Saç kəsimi', 'Pedikür', 'Saç boyası'], spec: [], title: 'Yazılışlar', staffW: 'Usta', count: 'yazılış', was: ['Salam! Cümə saç kəsiminə yer var?', 'Saç kəsimi', 0] },
+    ru: { ask: 'Здравствуйте! Можно завтра на маникюр?', svc: 'Маникюр', svcs: ['Маникюр', 'Стрижка', 'Педикюр', 'Окрашивание'], spec: [], title: 'Записи', staffW: 'Мастер', count: 'записей', was: ['Здравствуйте! В пятницу есть место на стрижку?', 'Стрижка', 0] },
+    en: { ask: 'Hi! Can I come in for a manicure tomorrow?', svc: 'Manicure', svcs: ['Manicure', 'Haircut', 'Pedicure', 'Hair colour'], spec: [], title: 'Bookings', staffW: 'Specialist', count: 'booked', was: ['Hi! Any time for a haircut on Friday?', 'Haircut', 0] },
   },
   clinic: {
-    az: { ask: 'Salam! Sabah terapevtə yazılmaq olar?', svc: 'Terapevt qəbulu', svcs: ['Terapevt', 'Kardioloq', 'EKQ', 'Təkrar qəbul'], spec: ['Terapevt', 'Kardioloq'], title: 'Qəbullar', staffW: 'Həkim', count: 'qəbul' },
-    ru: { ask: 'Здравствуйте! Можно к терапевту на завтра?', svc: 'Приём терапевта', svcs: ['Терапевт', 'Кардиолог', 'ЭКГ', 'Повторный'], spec: ['Терапевт', 'Кардиолог'], title: 'Приёмы', staffW: 'Врач', count: 'приёмов' },
-    en: { ask: 'Hello! Can I see a GP tomorrow?', svc: 'GP appointment', svcs: ['GP', 'Cardiology', 'ECG', 'Follow-up'], spec: ['GP', 'Cardiologist'], title: 'Appointments', staffW: 'Doctor', count: 'booked' },
+    az: { ask: 'Salam! Sabah terapevtə yazılmaq olar?', svc: 'Terapevt qəbulu', svcs: ['Terapevt', 'Kardioloq', 'EKQ', 'Təkrar qəbul'], spec: ['Terapevt', 'Kardioloq'], title: 'Qəbullar', staffW: 'Həkim', count: 'qəbul', was: ['Salam! Cümə EKQ-yə yazılmaq olar?', 'EKQ', 2] },
+    ru: { ask: 'Здравствуйте! Можно к терапевту на завтра?', svc: 'Приём терапевта', svcs: ['Терапевт', 'Кардиолог', 'ЭКГ', 'Повторный'], spec: ['Терапевт', 'Кардиолог'], title: 'Приёмы', staffW: 'Врач', count: 'приёмов', was: ['Здравствуйте! Можно в пятницу на ЭКГ?', 'ЭКГ', 2] },
+    en: { ask: 'Hello! Can I see a GP tomorrow?', svc: 'GP appointment', svcs: ['GP', 'Cardiology', 'ECG', 'Follow-up'], spec: ['GP', 'Cardiologist'], title: 'Appointments', staffW: 'Doctor', count: 'booked', was: ['Hello! Can I book an ECG on Friday?', 'ECG', 2] },
   },
 };
 
 const T = {
-  az: { dshort: '5 dekabr', min: 'dəq', tmr: 'Sabah', today: 'Bu gün', yest: 'Dünən', acc: 'Biznes hesabı', note: 'Bu biznes söhbət üçün Meta-nın təhlükəsiz xidmətindən istifadə edir.', free: 'Sabah boş vaxtlar:', hold: 'Vaxt 15 dəqiqə sizin üçün saxlanılır', booked: 'Yazıldınız ✅', addr: 'Ünvan', rem: 'Yazılışınızı xatırladırıq.', at: 'bu gün', tap: 'Bir düyməyə toxunun', btn: ['Gəlirəm', 'Vaxtı dəyişmək', 'Ləğv etmək'], thx: 'Gözləyirik ✅', typing: 'yazır…', msg: 'Mesaj', bot: 'Yazılış botu · WhatsApp', on: 'aktiv', botS: 'Vaxtı yalnız real təqvimdən təklif edir', chk: 'Təqvimə baxır · 3 boş vaxt', nb: 'Yeni yazılış · WhatsApp', card: 'Müştəri kartı yaradıldı', sent: 'Xatırlatma getdi · 10:00', sentS: '3 saat əvvəl · düymələrlə', came: '«Gəlirəm» dedi', cameS: 'Gəlişi təsdiqləndi', freeL: 'boş', newT: 'yeni', remT: 'xatırladıldı ✓', comeT: 'gəlir ✓', steps: ['Sual', 'Boş vaxtlar', 'Yazılış CRM-də', 'Xatırlatma'], label: 'Canlı nümunə: müştərinin WhatsApp-ı və CRM-də günün təqvimi' },
-  ru: { dshort: '5 декабря', min: 'мин', tmr: 'Завтра', today: 'Сегодня', yest: 'Вчера', acc: 'Бизнес-аккаунт', note: 'Этот бизнес ведёт чат через защищённый сервис Meta.', free: 'Завтра свободно:', hold: 'Держим время за вами 15 минут', booked: 'Вы записаны ✅', addr: 'Адрес', rem: 'Напоминаем о вашей записи.', at: 'сегодня', tap: 'Нажмите кнопку', btn: ['Приду', 'Перенести', 'Отменить'], thx: 'Ждём вас ✅', typing: 'печатает…', msg: 'Сообщение', bot: 'Бот записи · WhatsApp', on: 'включён', botS: 'Предлагает только время из календаря', chk: 'Смотрит календарь · 3 свободных', nb: 'Новая запись · WhatsApp', card: 'Создана карточка клиента', sent: 'Напоминание ушло · 10:00', sentS: 'за 3 часа · с кнопками', came: 'ответил(а) «Приду»', cameS: 'Визит подтверждён', freeL: 'свободно', newT: 'новая', remT: 'напомнили ✓', comeT: 'придёт ✓', steps: ['Вопрос', 'Свободное время', 'Запись в CRM', 'Напоминание'], label: 'Живой пример: WhatsApp клиента и календарь дня в CRM' },
-  en: { dshort: '5 Dec', min: 'min', tmr: 'Tomorrow', today: 'Today', yest: 'Yesterday', acc: 'Business account', note: 'This business uses a secure service from Meta to manage this chat.', free: 'Free tomorrow:', hold: 'We hold the time for you for 15 minutes', booked: 'You’re booked ✅', addr: 'Address', rem: 'A reminder about your visit.', at: 'today', tap: 'Tap a button', btn: ['Coming', 'Reschedule', 'Cancel'], thx: 'See you ✅', typing: 'typing…', msg: 'Message', bot: 'Booking bot · WhatsApp', on: 'on', botS: 'Offers only time free in the calendar', chk: 'Reading the calendar · 3 free', nb: 'New booking · WhatsApp', card: 'Client card created', sent: 'Reminder sent · 10:00', sentS: '3 hours ahead · with buttons', came: 'replied “Coming”', cameS: 'Visit confirmed', freeL: 'free', newT: 'new', remT: 'reminded ✓', comeT: 'coming ✓', steps: ['Question', 'Free times', 'Booked in CRM', 'Reminder'], label: 'Live sample: the customer’s WhatsApp and the day calendar in the CRM' },
+  az: { dshort: '5 dekabr', hd: ['12 noyabr', '15 noyabr', '15 noyabr, 11:00'], thanks: 'Təşəkkürlər! 🙏', earlier: [['Xatırlatma getdi · 17:00', '{w} · sabah {t}'], ['Yeni yazılış · Instagram', '{w} · sabah {t}'], ['Vaxtı dəyişdi · WhatsApp', '{w} · {t}-a keçdi'], ['Yeni yazılış · sayt', '{w} · sabah {t}'], ['Xatırlatma getdi · 16:00', '{w} · sabah {t}']], min: 'dəq', tmr: 'Sabah', today: 'Bu gün', yest: 'Dünən', acc: 'Biznes hesabı', note: 'Bu biznes söhbət üçün Meta-nın təhlükəsiz xidmətindən istifadə edir.', free: 'Sabah boş vaxtlar:', hold: 'Vaxt 15 dəqiqə sizin üçün saxlanılır', booked: 'Yazıldınız ✅', addr: 'Ünvan', rem: 'Yazılışınızı xatırladırıq.', at: 'bu gün', tap: 'Bir düyməyə toxunun', btn: ['Gəlirəm', 'Vaxtı dəyişmək', 'Ləğv etmək'], thx: 'Gözləyirik ✅', typing: 'yazır…', msg: 'Mesaj', bot: 'Yazılış botu · WhatsApp', on: 'aktiv', botS: 'Vaxtı yalnız real təqvimdən təklif edir', chk: 'Təqvimə baxır · 3 boş vaxt', nb: 'Yeni yazılış · WhatsApp', card: 'Müştəri kartı yaradıldı', sent: 'Xatırlatma getdi · 10:00', sentS: '3 saat əvvəl · düymələrlə', came: '«Gəlirəm» dedi', cameS: 'Gəlişi təsdiqləndi', freeL: 'boş', newT: 'yeni', remT: 'xatırladıldı ✓', comeT: 'gəlir ✓', steps: ['Sual', 'Boş vaxtlar', 'Yazılış CRM-də', 'Xatırlatma'], label: 'Canlı nümunə: müştərinin WhatsApp-ı və CRM-də günün təqvimi' },
+  ru: { dshort: '5 декабря', hd: ['12 ноября', '15 ноября', '15 ноября, 11:00'], thanks: 'Спасибо! 🙏', earlier: [['Напоминание ушло · 17:00', '{w} · завтра {t}'], ['Новая запись · Instagram', '{w} · завтра {t}'], ['Перенос · WhatsApp', '{w} · теперь {t}'], ['Новая запись · сайт', '{w} · завтра {t}'], ['Напоминание ушло · 16:00', '{w} · завтра {t}']], min: 'мин', tmr: 'Завтра', today: 'Сегодня', yest: 'Вчера', acc: 'Бизнес-аккаунт', note: 'Этот бизнес ведёт чат через защищённый сервис Meta.', free: 'Завтра свободно:', hold: 'Держим время за вами 15 минут', booked: 'Вы записаны ✅', addr: 'Адрес', rem: 'Напоминаем о вашей записи.', at: 'сегодня', tap: 'Нажмите кнопку', btn: ['Приду', 'Перенести', 'Отменить'], thx: 'Ждём вас ✅', typing: 'печатает…', msg: 'Сообщение', bot: 'Бот записи · WhatsApp', on: 'включён', botS: 'Предлагает только время из календаря', chk: 'Смотрит календарь · 3 свободных', nb: 'Новая запись · WhatsApp', card: 'Создана карточка клиента', sent: 'Напоминание ушло · 10:00', sentS: 'за 3 часа · с кнопками', came: 'ответил(а) «Приду»', cameS: 'Визит подтверждён', freeL: 'свободно', newT: 'новая', remT: 'напомнили ✓', comeT: 'придёт ✓', steps: ['Вопрос', 'Свободное время', 'Запись в CRM', 'Напоминание'], label: 'Живой пример: WhatsApp клиента и календарь дня в CRM' },
+  en: { dshort: '5 Dec', hd: ['12 Nov', '15 Nov', '15 Nov, 11:00'], thanks: 'Thank you! 🙏', earlier: [['Reminder sent · 17:00', '{w} · tomorrow {t}'], ['New booking · Instagram', '{w} · tomorrow {t}'], ['Rescheduled · WhatsApp', '{w} · moved to {t}'], ['New booking · website', '{w} · tomorrow {t}'], ['Reminder sent · 16:00', '{w} · tomorrow {t}']], min: 'min', tmr: 'Tomorrow', today: 'Today', yest: 'Yesterday', acc: 'Business account', note: 'This business uses a secure service from Meta to manage this chat.', free: 'Free tomorrow:', hold: 'We hold the time for you for 15 minutes', booked: 'You’re booked ✅', addr: 'Address', rem: 'A reminder about your visit.', at: 'today', tap: 'Tap a button', btn: ['Coming', 'Reschedule', 'Cancel'], thx: 'See you ✅', typing: 'typing…', msg: 'Message', bot: 'Booking bot · WhatsApp', on: 'on', botS: 'Offers only time free in the calendar', chk: 'Reading the calendar · 3 free', nb: 'New booking · WhatsApp', card: 'Client card created', sent: 'Reminder sent · 10:00', sentS: '3 hours ahead · with buttons', came: 'replied “Coming”', cameS: 'Visit confirmed', freeL: 'free', newT: 'new', remT: 'reminded ✓', comeT: 'coming ✓', steps: ['Question', 'Free times', 'Booked in CRM', 'Reminder'], label: 'Live sample: the customer’s WhatsApp and the day calendar in the CRM' },
 } as const;
 
 // The loop, in ms.
@@ -88,6 +90,14 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
 
   // The customer's chat, oldest first; each line knows when it appears.
   const chat: Line[] = [
+    // An earlier visit: the chat is never empty, the customer has booked here before.
+    { at: -1, chip: c.hd[0] },
+    { at: -1, me: true, body: w.was[0], time: '18:05' },
+    { at: -1, body: <><b>{c.booked}</b><br />{w.was[1]} · {c.hd[2]}<br />{w.staffW}: {d.staff[w.was[2]]}</>, time: '18:05' },
+    { at: -1, me: true, body: c.thanks, time: '18:06' },
+    { at: -1, chip: c.hd[1] },
+    { at: -1, body: <><b>{c.rem}</b><br />{w.was[1]} · {c.at} 11:00 · {d.short[w.was[2]]}</>, time: '08:00' },
+    { at: -1, me: true, body: c.btn[0], time: '08:03' },
     { at: 0, chip: nextDay ? c.yest : c.today },
     { at: ASK, me: true, body: w.ask, time: '18:40' },
     { at: OFFER, body: <><b>{c.free}</b><br />{w.svc}, {d.dur} {c.min}<small>{c.hold}</small></>, time: '18:40', btns: [0, 1, 2].map(btn), hit: d.pick, hitAt: TAP },
@@ -108,7 +118,6 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
     { at: COME + 300, k: 'ok', h: `${d.who} ${c.came}`, s: c.cameS },
   ];
   const last = log.filter((e) => t >= e.at).length - 1;
-  const todo = [c.bot, c.steps[2], c.steps[3], c.cameS];
 
   return (
     <div className="ls" ref={ref} {...bind}>
@@ -124,7 +133,7 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
             {d.staff.map((s, i) => <span key={s} className="bk-sh"><i style={{ background: HUES[i] }}>{s.replace('Dr. ', '').slice(0, 1)}</i><span><b>{s}</b>{d.spec && <em>{w.spec[d.spec[i]]}</em>}</span></span>)}
           </div>
           <div className="bk-grid">
-            <div className="bk-hrs">{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ top: `${i * 10}%` }}>{String(9 + i).padStart(2, '0')}:00</span>)}</div>
+            <div className="bk-hrs">{Array.from({ length: 10 }, (_, i) => <span key={i} style={{ top: `${i * 10}%`, opacity: i === 1 ? 1 - skipK : 1 }}>{String(9 + i).padStart(2, '0')}:00</span>)}</div>
             {d.staff.map((s, ci) => (
               <div key={s} className="bk-col">
                 {d.ev.filter((e) => e[0] === ci).map((e) => (
@@ -135,7 +144,7 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
                 ))}
                 {booked && pc === ci && (
                   <div className={`bk-ev bk-new ${d.dur < 60 ? 'sm' : ''} ${coming ? 'ok' : ''}`} style={{ ...pos(ptime, d.dur), opacity: bk, transform: `scale(${0.92 + 0.08 * bk})` }}>
-                    <b>{d.who}</b><span>{coming ? c.comeT : t >= REM ? c.remT : `${w.svc} · ${c.newT}`}</span>
+                    <b>{d.who}</b><span>{coming ? c.comeT : t >= REM ? c.remT : d.dur < 60 ? c.newT : <><em className="bk-svc">{w.svc} · </em>{c.newT}</>}</span>
                   </div>
                 )}
               </div>
@@ -145,10 +154,8 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
         </div>
 
         <div className="bk-log">
-          {log.map((e, i) => { const k = e.at ? ease(span(t, e.at, e.at + 380)) : 1; return i > last ? (
-            <div key={e.k} className="bk-feed todo"><div><div className="bk-fh">{todo[i]}</div><div className="bk-fs">—</div></div></div>
-          ) : (
-            <div key={e.k} className={`bk-feed k-${e.k} ${i === last ? 'last' : ''}`} style={{ opacity: 0.35 + 0.65 * k, transform: `translateY(${(1 - k) * 6}px)` }}>
+          {[log[0], ...log.slice(1, last + 1).reverse()].map((e, j) => { const i = log.indexOf(e); const k = e.at ? ease(span(t, e.at, e.at + 380)) : 1; return (
+            <div key={e.k} className={`bk-feed k-${e.k} ${i === last ? 'last' : ''} ${j ? '' : 'pin'}`} style={{ opacity: 0.35 + 0.65 * k, transform: `translateY(${(1 - k) * 6}px)` }}>
               <i className="bk-fi" aria-hidden="true" />
               <div>
                 <div className="bk-fh">{e.h}{e.k === 'bot' && <em>{c.on}</em>}</div>
@@ -157,6 +164,7 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
               </div>
             </div>
           ); })}
+          {c.earlier.map(([h, f], i) => <div key={h} className={`bk-feed k-${['bell', 'new', 'ok', 'new', 'bell'][i]} bk-old`}><i className="bk-fi" aria-hidden="true" /><div><div className="bk-fh">{h}</div><div className="bk-fs">{f.replace('{w}', d.ev[d.earlier[i]][3]).replace('{t}', d.ev[d.earlier[i]][1])}</div></div></div>)}
         </div>
 
         <div className="bk-ph"><div className="bk-scr">
@@ -165,7 +173,7 @@ export function BookingScene({ lang, variant }: { lang: Lang; variant?: string }
           <div className="bk-chat">
             <div className="bk-note">{c.note}</div>
             {chat.filter((m) => t >= m.at).map((m, i) => m.chip ? <div key={'c' + i} className="bk-chip">{m.chip}</div> : (
-              <div key={i} className={`bk-m ${m.me ? 'me' : ''}`} style={fade(t, m.at)}>
+              <div key={i} className={`bk-m ${m.me ? 'me' : ''}`} style={m.at < 0 ? undefined : fade(t, m.at)}>
                 <div className="bk-b">{m.body}<span className="bk-tm">{m.time}{m.me && <i>✓✓</i>}</span></div>
                 {m.btns && <div className="bk-btns">{m.btns.map((b, k) => <span key={b} className={m.hit === k && press(m.hitAt ?? 0) ? 'press' : m.hit === k && t >= (m.hitAt ?? 0) ? 'used' : ''}>↩ {b}</span>)}</div>}
               </div>
