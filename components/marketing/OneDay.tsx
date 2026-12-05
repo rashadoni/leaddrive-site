@@ -10,8 +10,9 @@
  * winner and birthday points that never fired (leaddrive-site#61).
  */
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { ArrowRight, CalendarDays, ChevronDown, CreditCard, FileText, MapPin, MessageCircle, Mic, Phone } from 'lucide-react';
+import { CalendarDays, ChevronDown, CreditCard, FileText, MapPin, MessageCircle, Mic, Phone } from 'lucide-react';
 import { TypedH2 } from './Typewriter';
+import { ModuleDeck, type DeckEntry, type DeckGroup } from './ModuleDeck';
 import { PRODUCT_LINEUP, publicDomains, type Lang } from '@/lib/product-map';
 import { solutionPath } from '@/lib/solutions';
 
@@ -220,13 +221,13 @@ const MOMENTS: Moment[] = [
 
 /** The module index, keyed by the presentation scene (PRODUCT_LINEUP.live). scripts/check-lineup.mjs fails the build
  * when a lineup module has no place here, so the index always lists the same tiles as the presentation. */
-const GROUPS: { title: T3; sep?: true; live: string[] }[] = [
+const GROUPS: DeckGroup[] = [
   { title: L('Satış və müştəri', 'Продажи и клиенты', 'Sales and clients'), live: ['satis', 'techizat', 'muqavile', 'gorus', 'maliyye', 'loyalliq'] },
   { title: L('Ünsiyyət', 'Общение', 'Communication'), live: ['omni', 'zeng', 'destek', 'brend', 'marketinq'] },
   { title: L('Komanda və nəzarət', 'Команда и контроль', 'Team and control'), live: ['lovhe', 'sahe', 'tabel', 'analitika'] },
   { title: L('Ayrıca məhsullar', 'Отдельные продукты', 'Separate products'), sep: true, live: ['ziyaretci', 'qiymet', 'satinalma'] },
 ];
-const INDEX: Record<string, { name: T3; line: T3; href: (lang: Lang) => string }> = {
+const INDEX: Record<string, DeckEntry> = {
   satis: { name: L('Satış', 'Продажи', 'Sales'), line: L('Satış qıfı, təkliflər, proqnoz və menecer reytinqi', 'Воронка, предложения, прогноз и рейтинг менеджеров', 'Pipeline, proposals, forecast and a manager ranking'), href: sol('sales-crm') },
   techizat: { name: L('Təchizat', 'Закупки под заказ', 'Purchasing'), line: L('Sövdələşmədən alış sorğusu, təchizatçı təklifləri, sifariş və marja', 'Заявка из сделки, предложения поставщиков, заказ и маржа', 'A request from the deal, supplier quotes, the order and the margin'), href: map('supply') },
   muqavile: { name: L('Müqavilələr', 'Договоры', 'Contracts'), line: L('Öz Word faylınızdan; VÖEN rekvizitləri doldurur; keçidlə imza; müddətlər və uzadılma', 'Из вашего Word; VÖEN заполняет реквизиты; подпись по ссылке; сроки и продление', 'From your own Word file; the VÖEN fills in the details; signing by link; dates and renewals'), href: sol('contract-management') },
@@ -389,18 +390,7 @@ export function OneDay({ lang, demoHref, children, day = true }: { lang: Lang; d
       <section className="od-index wrap" aria-labelledby="od-idx-h">
         <h2 id="od-idx-h">{COPY.idxA[lang]}</h2>
         <p className="od-index-intro">{COPY.idxIntro(lineup.length)[lang]}</p>
-        <div className="od-groups">
-          {GROUPS.map((g) => (
-            <div key={g.title.az} className={`od-grp${g.sep ? ' sep' : ''}`}>
-              <h3>{g.title[lang]}</h3>
-              <ul>
-                {g.live.filter((k) => lineup.includes(k) && INDEX[k]).map((k) => (
-                  <li key={k}><a href={INDEX[k].href(lang)}><b>{INDEX[k].name[lang]}<ArrowRight size={16} aria-hidden="true" /></b><span>{INDEX[k].line[lang]}</span></a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <ModuleDeck lang={lang} groups={GROUPS} index={INDEX} lineup={lineup} demoHref={demoHref} />
         <div className="od-index-foot">
           <button type="button" className="od-more" aria-expanded={mapOpen} aria-controls="od-map" onClick={toggleMap}>{mapOpen ? COPY.hide[lang] : COPY.details(domains)[lang]}<ChevronDown size={18} aria-hidden="true" /></button>
         </div>
