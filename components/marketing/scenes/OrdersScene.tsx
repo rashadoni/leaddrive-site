@@ -70,7 +70,7 @@ const STILL = 15000;
 
 // Today's earlier orders: [number, shop, sum, status, time]; status 3 = in 1C, 1 = in review, 4 = cancelled on the call.
 const QUEUE: [string, string, number, number, string][] = [
-  ['1283', 'Market «Araz»', 86.4, 3, '11:02'],
+  ['1283', 'Market «Səma»', 86.4, 3, '11:02'],
   ['1282', 'Mağaza «Ev üçün»', 214, 1, '10:47'],
   ['1281', 'Kafe «Çay evi»', 57.2, 3, '10:31'],
   ['1280', 'Market «Günəş»', 132.9, 3, '10:12'],

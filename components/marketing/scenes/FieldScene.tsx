@@ -21,7 +21,7 @@ const DAY: Record<'retail' | 'utility', Stop[]> = {
     { p: [212, 256], n: 'Market «Günəş»', a: 'Nəsimi, Füzuli küç.', t: '09:40', ph: 'shelf' },
     { p: [299, 168], n: 'Kafe «Çay evi»', a: 'Nərimanov, Təbriz küç.', t: '10:30', ph: 'fridge' },
     { p: [362, 300], n: 'Mağaza «Ev üçün»', a: 'Xətai, Babək pr.', t: '11:20', ph: 'shelf' },
-    { p: [262, 380], n: 'Market «Araz»', a: 'Xətai, Nobel pr.', t: '12:10', ph: 'fridge' },
+    { p: [262, 380], n: 'Market «Səma»', a: 'Xətai, Nobel pr.', t: '12:10', ph: 'fridge' },
   ],
   utility: [
     { p: [60, 150], n: 'Şərifzadə 14, mən. 22', a: 'Yasamal', t: '09:00', ph: 'meter' },

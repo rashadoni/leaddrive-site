@@ -1,0 +1,157 @@
+/* Visitors scene: the customer's cabinet with the entrance camera of the branch overlapping its left edge. Every class starts with `va-`. */
+.va{position:relative;aspect-ratio:640/548;width:100%;font-family:inherit;color:#182d45;--va-row:36px;--va-x0:104px;--va-y0:62.9%;--va-x1:246px;--va-y1:15.6%;--va-x2:152px;--va-y2:88.5%}
+.va-win{position:absolute;left:56px;top:0;right:0;bottom:28px;background:#f3f6f8;border:1px solid #e6e8ec;border-radius:22px;box-shadow:0 30px 60px -38px #14181f55;overflow:hidden;display:flex}
+.va-side{width:150px;flex:none;background:#153956;color:#fff;padding:13px 10px 0;box-sizing:border-box}
+.va-brand{display:flex;align-items:center;gap:8px;margin:0 4px 12px}
+.va-brand i{width:28px;height:30px;border:1.5px solid #80cfcd;border-radius:7px;display:grid;place-items:center;flex:none}
+.va-brand svg{width:18px;height:18px}
+.va-brand b{font-size:11.5px;line-height:1.25;font-weight:700}
+.va-nl{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:#8eafc6;margin:0 8px 4px}
+.va-ni{display:flex;align-items:center;justify-content:space-between;height:25px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:600;color:#c4d6e3;transition:background .25s,transform .15s}
+.va-ni.on{background:#245a7c;color:#fff}
+.va-ni.press{transform:scale(.95);background:#2c6a90}
+.va-ni em{font-style:normal;font-size:10.5px;font-weight:800;min-width:17px;height:17px;border-radius:9px;background:#e9a23b;color:#3a2500;display:grid;place-items:center;animation:va-ping 1.2s infinite}
+.va-main{position:relative;flex:1;min-width:0}
+.va-page{position:absolute;inset:0;padding:11px 16px 0 14px;box-sizing:border-box;opacity:0;transition:opacity .35s;pointer-events:none}
+.va-page.on{opacity:1}
+.va-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:36px;margin-bottom:8px}
+.va-head p{margin:0 0 2px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#087e80;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.va-head h3{margin:0;font-size:16px;line-height:1.2;font-weight:800;color:#163b60;letter-spacing:-.01em}
+.va-btn{flex:none;background:#163b60;color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:8px 13px;transition:transform .15s}
+.va-btn.press{transform:scale(.93)}
+.va-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.va-kpis>div{background:#fff;border:1px solid #dce5eb;border-radius:10px;padding:7px 11px 7px;height:76px;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;transition:border-color .3s,box-shadow .3s}
+.va-kpis>div.hit{border-color:#087e80;box-shadow:0 0 0 3px #087e8022}
+.va-kpis span{font-size:10.5px;color:#5e7184;line-height:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.va-kpis b{font-size:22px;line-height:24px;font-weight:800;letter-spacing:-.02em;color:#163b60;font-variant-numeric:tabular-nums;transform-origin:left center}
+.va-kpis b.txt{font-size:18px}
+.va-kpis small{font-size:10.5px;line-height:13px;color:#5e7184;white-space:nowrap;font-variant-numeric:tabular-nums}
+.va-kpis small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f9d6f;margin-right:5px}
+.va-kpis small.ok{color:#0b7a55}
+.va-kpis small.warn{color:#8a5a12}
+.va-kpis small.warn i{background:#c88a1c}
+.va-kpis small.up{color:#0c7a3e;font-weight:700}
+.va-kpis small.dn{color:#b3402c;font-weight:700}
+.va-chart,.va-jr,.va-panel{background:#fff;border:1px solid #dce5eb;border-radius:10px;padding:9px 11px;margin-top:8px}
+.va-ch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1px 8px}
+.va-ch b{font-size:12.5px;color:#163b60;white-space:nowrap}
+.va-ch span{font-size:10.5px;color:#5e7184;white-space:nowrap}
+.va-lg{display:flex;gap:12px;margin-top:4px;font-size:10.5px;color:#5e7184;white-space:nowrap}
+.va-lg span{display:flex;align-items:center;gap:5px}
+.va-lg i{width:10px;height:10px;border-radius:2px;box-sizing:border-box;flex:none}
+.va-lg .t,.va-t{background:#087e80}
+.va-lg .y,.va-y{background:#c9d5de}
+.va-lg .r,.va-t.run{background:repeating-linear-gradient(45deg,#d6eeee 0 3px,#087e80 3px 4.5px);border:1px solid #087e80}
+.va-lg .b,.va-band{background:#eaf0f4;border:1px dashed #8aa1b3}
+.va-plot{display:grid;grid-template-columns:repeat(12,1fr);height:82px;margin-top:8px;border-bottom:1px solid #c7d4df}
+.va-slot{position:relative}
+.va-slot>i{position:absolute;bottom:0;box-sizing:border-box}
+.va-band{left:1px;right:1px;border-left:0;border-right:0}
+.va-y{left:14%;width:32%;border-radius:2px 2px 0 0}
+.va-t{left:52%;width:34%;border-radius:2px 2px 0 0;transition:height .5s}
+.va-t u,.va-gap u{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);text-decoration:none;font-style:normal;font-size:10.5px;font-weight:800;color:#163b60;padding-bottom:1px;font-variant-numeric:tabular-nums}
+.va-gap{left:6%;right:6%;top:15px;background:repeating-linear-gradient(45deg,#f3f6f8 0 3px,#b9c7d2 3px 4.5px);border:1px solid #b9c7d2;border-bottom:0;border-radius:2px 2px 0 0}
+.va-gap u{left:0;transform:none;color:#5e7184;white-space:nowrap;font-weight:700}
+.va-xs{display:grid;grid-template-columns:repeat(12,1fr);font-size:10.5px;color:#5e7184;text-align:center;margin-top:2px;font-variant-numeric:tabular-nums}
+.va-xs .now{color:#087e80;font-weight:800}
+.va-fn{margin:3px 0 0;font-size:10.5px;color:#5e7184}
+.va-rows{height:calc(var(--va-row) * 2);overflow:hidden;margin-top:3px}
+.va-inc{display:flex;align-items:center;justify-content:space-between;gap:8px;height:var(--va-row);box-sizing:border-box;border-top:1px solid #e6edf2;transition:background .4s}
+.va-inc.new{background:linear-gradient(90deg,#fdf3e1,#fff 70%)}
+.va-inc div{min-width:0;display:grid}
+.va-inc b{font-size:11.5px;color:#163b60;white-space:nowrap}
+.va-inc span{font-size:10.5px;color:#5e7184;white-space:nowrap;font-variant-numeric:tabular-nums}
+.va-inc em{flex:none;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.va-inc em::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.va-inc .open{color:#b3402c}
+.va-inc .rec{color:#0b7a55}
+.va-tabs{display:flex;gap:16px;border-bottom:1px solid #dce5eb;font-size:11.5px;font-weight:600;color:#5e7184}
+.va-tabs span{padding-bottom:6px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.va-tabs .on{color:#163b60;border-color:#087e80;font-weight:800}
+.va-q{margin:7px 0 0;font-size:11px;color:#5e7184;line-height:1.35}
+.va-rank{display:grid;grid-template-columns:14px 98px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #e6edf2;font-size:11.5px}
+.va-rank:first-of-type{margin-top:7px}
+.va-rank>b{color:#087e80;font-size:14px}
+.va-rank>span{font-weight:700;color:#163b60;white-space:nowrap}
+.va-rank>div{background:#f1f4f6;border-radius:5px;height:22px}
+.va-rank i{display:block;height:100%;box-sizing:border-box;background:#087e80;border-radius:5px;color:#fff;font-style:normal;font-weight:700;font-size:11px;line-height:22px;padding:0 8px;white-space:nowrap}
+.va-rank em{font-style:normal;font-size:10.5px;color:#5e7184;white-space:nowrap}
+.va-out{margin:6px 0 0;padding-top:6px;border-top:1px solid #e6edf2;font-size:10.5px;color:#5e7184;line-height:1.35}
+.va-out b{color:#163b60}
+.va-tr{display:grid;grid-template-columns:38px minmax(0,1.3fr) 58px 48px 62px 78px;gap:6px;align-items:center;height:26px;border-top:1px solid #e6edf2;font-size:11px;font-variant-numeric:tabular-nums}
+.va-tr span{white-space:nowrap;text-align:right}
+.va-tr span:nth-child(-n+2){text-align:left}
+.va-tr span:nth-child(2){font-weight:700;color:#163b60}
+.va-th{height:auto;min-height:24px;padding:3px 0;margin-top:5px;border-top:0;font-size:10.5px;color:#5e7184;font-weight:700;line-height:1.15;align-items:end}
+.va-th span{white-space:normal}
+.va-th span:nth-child(2){font-weight:700;color:#5e7184}
+.va-same{margin:9px 0 0;font-size:11px;color:#5e7184}
+.va-file{position:absolute;z-index:3;right:14px;bottom:6px;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6e8ec;border-radius:14px;padding:9px 14px 9px 10px;box-shadow:0 18px 34px -18px #14181f77}
+.va-file i{width:34px;height:40px;border-radius:6px;background:#1d7a55;color:#fff;font-style:normal;font-size:9.5px;font-weight:800;display:grid;place-items:center;letter-spacing:.02em}
+.va-file b{display:block;font-size:12px;color:#14181f}
+.va-file span{display:block;font-size:10.5px;color:#1d7a55;font-weight:700}
+.va-cam{position:absolute;z-index:2;left:0;bottom:0;width:208px;box-sizing:border-box;background:#111418;border-radius:22px;padding:6px;box-shadow:0 34px 60px -30px #14181f99}
+.va-vid{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:196/228;background:#0a0e13}
+.va-vid>svg{display:block;width:100%;height:100%}
+.va-box{fill:none;stroke:#35e0e6;stroke-width:1.6;transition:stroke .2s}
+.va-box.in{stroke:#49e58b;stroke-width:2.6}
+.va-box.out{stroke:#d9dee3;stroke-width:2.6}
+.va-line .l{stroke:#12b5bd;transition:stroke .25s}
+.va-line .p{fill:#12b5bd;stroke:#fff;stroke-width:1.6;transition:fill .25s}
+.va-line.in .l{stroke:#22c76a}.va-line.in .p{fill:#22c76a}
+.va-line.out .l{stroke:#8d98a3}.va-line.out .p{fill:#8d98a3}
+.va-lost{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;color:#fff;padding:0 14px}
+.va-lost svg{width:34px;height:34px;color:#e9a23b;margin-bottom:4px}
+.va-lost b{font-size:13px;line-height:1.25}
+.va-lost span{font-size:10.5px;color:#aab6c2}
+.va-pc{padding:9px 8px 6px;color:#fff}
+.va-ps{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.va-ps b{font-size:12px}
+.va-ps span{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.va-ps span::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.va-ps .ok{color:#4fd69a}
+.va-ps .bad{color:#f0b24d}
+.va-cnt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.va-cnt div{background:#1d232b;border-radius:9px;padding:5px 9px 6px}
+.va-cnt span{display:block;font-size:10.5px;color:#aab6c2}
+.va-cnt b{font-size:17px;line-height:1.15;font-variant-numeric:tabular-nums}
+.va-pc p{margin:7px 1px 0;font-size:10.5px;line-height:1.35;color:#aab6c2}
+.va-fly{position:absolute;z-index:4;left:calc(var(--va-x0) + (var(--va-x1) - var(--va-x0)) * var(--k));top:calc(var(--va-y0) + (var(--va-y1) - var(--va-y0)) * var(--k) - 26px * var(--a));transform:translate(-50%,-50%);font-size:13px;font-weight:800;line-height:1;color:#fff;background:#087e80;border:2px solid #fff;border-radius:999px;padding:4px 8px;box-shadow:0 6px 14px -6px #087e80;pointer-events:none}
+.va-fly.out{left:calc(var(--va-x0) + (var(--va-x2) - var(--va-x0)) * var(--k));top:calc(var(--va-y0) + (var(--va-y2) - var(--va-y0)) * var(--k));background:#7b8794;box-shadow:none;font-size:11.5px;padding:3px 7px}
+@keyframes va-ping{0%{box-shadow:0 0 0 0 #e9a23b99}80%,100%{box-shadow:0 0 0 7px #e9a23b00}}
+@media(prefers-reduced-motion:reduce){.va-page,.va-ni,.va-t,.va-inc,.va-box,.va-line .l,.va-line .p{transition:none}.va-ni em{animation:none}}
+@media(max-width:560px){
+.va{aspect-ratio:auto;height:786px;--va-row:35px;--va-x0:86px;--va-y0:126px;--va-x1:42px;--va-y1:338px;--va-x2:306px;--va-y2:74px}
+.va-cam{left:0;right:0;top:0;bottom:auto;width:auto;display:grid;grid-template-columns:160px minmax(0,1fr);border-radius:18px}
+.va-vid{aspect-ratio:auto;height:186px;border-radius:13px}
+.va-pc{padding:0 6px 0 12px;display:flex;flex-direction:column;justify-content:center}
+.va-cnt b{font-size:21px}
+.va-pc p{margin-top:9px}
+.va-win{left:0;top:208px;bottom:0;border-radius:18px;flex-direction:column}
+.va-side{width:auto;display:flex;align-items:center;gap:3px;padding:7px 8px}
+.va-brand{margin:0 5px 0 0}
+.va-brand i{width:24px;height:26px}
+.va-brand b,.va-nl{display:none}
+.va-ni{height:26px;padding:0 7px;font-size:11px;gap:5px}
+.va-page{padding:10px 10px 0}
+.va-head{height:34px}
+.va-head p{font-size:10px;letter-spacing:.02em}
+.va-head h3{font-size:15px}
+.va-kpis{gap:6px}
+.va-kpis>div{padding:7px 9px;height:76px}
+.va-basis{display:none}
+.va-chart,.va-jr,.va-panel{padding:8px 9px;margin-top:6px}
+.va-lg{flex-wrap:wrap;gap:1px 10px}
+.va-plot{height:86px;margin-top:6px}
+.va-q{display:none}
+.va-rank{grid-template-columns:14px minmax(0,1fr) auto;gap:3px 8px;padding:4px 0}
+.va-rank>div{grid-column:1/-1;grid-row:2;height:20px}
+.va-rank i{line-height:20px}
+.va-rank em{grid-column:3;grid-row:1}
+.va-tr{grid-template-columns:40px minmax(0,1fr) 54px 72px;height:25px}
+.va-tr span:nth-child(4),.va-tr span:nth-child(6){display:none}
+.va-th{height:auto}
+.va-same{margin-top:16px}
+.va-file{right:10px;bottom:4px;padding:7px 12px 7px 8px}
+.va-file i{width:30px;height:35px}
+}

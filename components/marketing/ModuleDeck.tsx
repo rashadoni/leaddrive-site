@@ -8,8 +8,9 @@
  * - Every tile plays a small picture of what its module does (ModuleMinis.tsx).
  * - A tile opens as a card over the page: nothing navigates, the page stays where it was. The card closes by the
  *   big button in its corner, by a click outside it and by Esc; ← → walk through the modules without closing.
- * - A module with a live scene (the ones of the solution pages) plays it in the card; the others show their picture
- *   large. The text in the card is product-map copy, so the card never promises more than the map does.
+ * - Every module plays its live scene in the card (the picture stays as the fallback while the scene loads). The
+ *   scene does not pause under the pointer here: the card opens under the cursor, and a paused scene reads as a
+ *   picture. The text is product-map copy, or moduleCopy.ts where the map says too little to explain the module.
  * - Tiles stay links to the module's page: without JavaScript, and for search engines, the index works as before.
  */
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent } from 'react';
@@ -17,6 +18,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus, X } from 'lucide-reac
 import { DOMAINS, MODULES, type Lang } from '@/lib/product-map';
 import type { LiveKind } from './scenes/LiveScene';
 import { MINI } from './ModuleMinis';
+import { MODULE_COPY } from './moduleCopy';
 
 const LiveScene = lazy(() => import('./scenes/LiveScene').then((m) => ({ default: m.LiveScene })));
 
@@ -29,23 +31,23 @@ export type DeckEntry = { name: T3; line: T3; href: (lang: Lang) => string };
  * `about` is a module id or `d:<domain id>` of lib/product-map.ts; `inside` are module ids (one id → its capabilities). */
 const DETAIL: Record<string, { scene?: { kind: LiveKind; variant?: string }; about?: string; inside: string[] }> = {
   satis: { scene: { kind: 'sales' }, about: 'd:sales', inside: ['leads', 'deals', 'quotes', 'sequences', 'forecast', 'sales-settings', 'web-to-lead'] },
-  techizat: { about: 'd:supply', inside: ['purchase-requests', 'purchase-orders', 'deal-margin', 'purchasing-reports'] },
+  techizat: { scene: { kind: 'supply' }, about: 'd:supply', inside: ['purchase-requests', 'purchase-orders', 'deal-margin', 'purchasing-reports'] },
   muqavile: { scene: { kind: 'contract' }, about: 'd:contracts', inside: ['contract-registry', 'contract-templates', 'contract-requests', 'contract-signing', 'contract-after', 'contract-lifecycle'] },
   gorus: { scene: { kind: 'booking' }, about: 'd:booking', inside: ['booking-link', 'booking-whatsapp', 'booking-day'] },
   maliyye: { scene: { kind: 'invoice' }, about: 'd:finance', inside: ['invoices', 'profitability'] },
-  loyalliq: { inside: ['loyalty-builder', 'loyalty-dashboard'] },
+  loyalliq: { scene: { kind: 'loyalty' }, inside: ['loyalty-builder', 'loyalty-dashboard'] },
   omni: { scene: { kind: 'inbox' }, about: 'd:omni', inside: ['inbox', 'channels', 'auto-replies', 'business-hours', 'web-chat', 'ai-agent-settings', 'ai-training', 'inbox-analytics'] },
   zeng: { scene: { kind: 'orders' }, about: 'phone-orders', inside: ['voip-journal', 'call-insights', 'phone-orders'] },
   destek: { scene: { kind: 'support' }, about: 'd:support', inside: ['service-desk', 'sla-routing', 'complaints', 'agent-workspace', 'knowledge-portal'] },
-  brend: { about: 'd:social', inside: ['social-sources', 'social-findings', 'social-reports'] },
+  brend: { scene: { kind: 'brand' }, about: 'd:social', inside: ['social-sources', 'social-findings', 'social-reports'] },
   marketinq: { scene: { kind: 'marketing' }, about: 'd:marketing', inside: ['campaigns', 'email', 'ad-conversions', 'events', 'surveys', 'abm'] },
-  lovhe: { about: 'tasks-projects', inside: ['tasks-projects'] },
+  lovhe: { scene: { kind: 'tasks' }, about: 'tasks-projects', inside: ['tasks-projects'] },
   sahe: { scene: { kind: 'field' }, about: 'd:field', inside: ['field-routes', 'field-points', 'field-control'] },
-  tabel: { about: 'workforce', inside: ['workforce'] },
-  analitika: { about: 'd:analytics', inside: ['reports', 'kpi-arena', 'davinci-center'] },
-  ziyaretci: { about: 'visitor-analytics', inside: ['visitor-analytics'] },
-  qiymet: { about: 'price-monitoring', inside: ['price-monitoring'] },
-  satinalma: { about: 'procurement', inside: ['procurement'] },
+  tabel: { scene: { kind: 'time' }, about: 'workforce', inside: ['workforce'] },
+  analitika: { scene: { kind: 'analytics' }, about: 'd:analytics', inside: ['reports', 'kpi-arena', 'davinci-center'] },
+  ziyaretci: { scene: { kind: 'visitors' }, about: 'visitor-analytics', inside: ['visitor-analytics'] },
+  qiymet: { scene: { kind: 'price' }, about: 'price-monitoring', inside: ['price-monitoring'] },
+  satinalma: { scene: { kind: 'tender' }, about: 'procurement', inside: ['procurement'] },
 };
 
 const UI = {
@@ -65,11 +67,15 @@ const UI = {
 
 const byId = new Map(MODULES.map((m) => [m.id, m]));
 const aboutOf = (key: string, lang: Lang) => {
+  const own = MODULE_COPY[key]?.about;
+  if (own) return own[lang];
   const a = DETAIL[key]?.about;
   if (!a) return '';
   return a.startsWith('d:') ? DOMAINS.find((d) => d.id === a.slice(2))?.summary[lang] ?? '' : byId.get(a)?.description[lang] ?? '';
 };
 const insideOf = (key: string, lang: Lang) => {
+  const own = MODULE_COPY[key]?.inside;
+  if (own) return own.map((x) => x[lang]);
   const ids = DETAIL[key]?.inside ?? [];
   if (ids.length === 1) return byId.get(ids[0])?.capabilities.map((c) => c[lang]) ?? [];
   return ids.map((id) => byId.get(id)?.title[lang]).filter((x): x is string => !!x);
@@ -243,7 +249,7 @@ export function ModuleDeck({ lang, groups, index, lineup, demoHref }: { lang: La
               <button type="button" className="mx-x" onClick={close}><span>{UI.close[lang]}</span><X size={26} aria-hidden="true" /></button>
             </header>
             <div className={`mx-main${dir > 0 ? ' fwd' : dir < 0 ? ' back' : ''}`} key={open}>
-              <div className={`mx-stage${det?.scene ? ' has-scene' : ''}`}>
+              <div className={`mx-stage${det?.scene ? ' has-scene' : ''}`} data-nohover="">
                 {det?.scene
                   ? <Suspense fallback={<div className="mx-bigart">{MINI[open]}</div>}><LiveScene kind={det.scene.kind} variant={det.scene.variant} lang={lang} /></Suspense>
                   : <div className="mx-bigart">{MINI[open]}</div>}
