@@ -11,8 +11,18 @@ import { InvoiceScene } from './InvoiceScene';
 import { MarketingScene } from './MarketingScene';
 import { AiScene } from './AiScene';
 import { OrdersScene } from './OrdersScene';
+import { TimeScene } from './TimeScene';
+import { LoyaltyScene } from './LoyaltyScene';
+import { BrandScene } from './BrandScene';
+import { TasksScene } from './TasksScene';
+import { AnalyticsScene } from './AnalyticsScene';
+import { VisitorsScene } from './VisitorsScene';
+import { PriceScene } from './PriceScene';
+import { TenderScene } from './TenderScene';
+import { SupplyScene } from './SupplyScene';
 
-export type LiveKind = 'field' | 'inbox' | 'booking' | 'sales' | 'support' | 'contract' | 'invoice' | 'marketing' | 'ai' | 'orders';
+export type LiveKind = 'field' | 'inbox' | 'booking' | 'sales' | 'support' | 'contract' | 'invoice' | 'marketing' | 'ai' | 'orders'
+  | 'time' | 'loyalty' | 'brand' | 'tasks' | 'analytics' | 'visitors' | 'price' | 'tender' | 'supply';
 
 /**
  * The live first-screen picture of each solution page: the thing the module does, happening.
@@ -49,5 +59,14 @@ export function LiveScene({ kind, lang, variant }: { kind: LiveKind; lang: Lang;
   if (kind === 'marketing') return <MarketingScene lang={lang} variant={variant} />;
   if (kind === 'ai') return <AiScene lang={lang} variant={variant} />;
   if (kind === 'orders') return <OrdersScene lang={lang} variant={variant} />;
+  if (kind === 'time') return <TimeScene lang={lang} variant={variant} />;
+  if (kind === 'loyalty') return <LoyaltyScene lang={lang} variant={variant} />;
+  if (kind === 'brand') return <BrandScene lang={lang} variant={variant} />;
+  if (kind === 'tasks') return <TasksScene lang={lang} variant={variant} />;
+  if (kind === 'analytics') return <AnalyticsScene lang={lang} variant={variant} />;
+  if (kind === 'visitors') return <VisitorsScene lang={lang} variant={variant} />;
+  if (kind === 'price') return <PriceScene lang={lang} variant={variant} />;
+  if (kind === 'tender') return <TenderScene lang={lang} variant={variant} />;
+  if (kind === 'supply') return <SupplyScene lang={lang} variant={variant} />;
   return null;
 }

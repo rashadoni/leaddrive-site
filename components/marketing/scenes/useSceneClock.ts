@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from 'react';
  * server render, the reduced-motion view and every frame come from the same function.
  * - `still` is the moment shown before JavaScript runs and when the visitor turned animation off:
  *   pick a moment where the whole story is visible.
- * - The clock only runs while the scene is on screen, the pointer is not on it and it is not paused.
+ * - The clock only runs while the scene is on screen, the pointer is not on it and it is not paused. Inside a
+ *   `data-nohover` container (the module card, which opens under the cursor) the pointer does not pause it.
  */
 export function useSceneClock(total: number, still: number) {
   const ref = useRef<HTMLDivElement>(null);
@@ -59,7 +60,7 @@ export function useSceneClock(total: number, still: number) {
   }, []);
 
   const toggle = () => { stoppedRef.current = !stoppedRef.current; setStopped(stoppedRef.current); };
-  const bind = { onMouseEnter: () => { hover.current = true; }, onMouseLeave: () => { hover.current = false; } };
+  const bind = { onMouseEnter: () => { hover.current = !ref.current?.closest('[data-nohover]'); }, onMouseLeave: () => { hover.current = false; } };
   return { ref, t, stopped: stopped || reduced, reduced, toggle, bind };
 }
 
